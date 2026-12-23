@@ -41,8 +41,9 @@ nav = [
 [project.theme]
 # variant = "classic"
 # custom_dir = "overrides"
-# favicon = "images/favicon.png"
 language = "es"
+logo = "images/logo.png"
+favicon = "images/favicon.png"
 features = [
   "announce.dismiss",
   # "content.action.edit",
