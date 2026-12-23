@@ -1,0 +1,138 @@
+[project]
+# Cambia la URL cuando publiques el sitio en GitHub Pages
+site_url = "https://aitor-medrano.github.io/ingenieria-datos/"
+site_name = "Ingeniería de datos para profesorado"
+site_description = "Curso de 35 h de formación del profesorado: guía, hojas de ruta por sesión y diapositivas"
+site_author = "Aitor Medrano"
+
+# copyright = "Copyright &copy; 2026 Your name"
+
+repo_url = "https://github.com/aitor-medrano/ingenieria-datos"
+repo_name = "aitor-medrano/ingenieria-datos"
+# edit_uri = "edit/main/docs/"
+
+nav = [
+  { "Inicio" = "index.md" },
+  { "Semana 1" = [
+    { "1. Stack, ciclo de vida y formatos" = "sesiones/sesion-01.md" },
+    { "2. SQL analítico con DuckDB" = "sesiones/sesion-02.md" },
+  ] },
+  { "Semana 2" = [
+    { "3. Modelado dimensional" = "sesiones/sesion-03.md" },
+    { "4. Almacenamiento de objetos" = "sesiones/sesion-04.md" },
+  ] },
+  { "Semana 3" = [
+    { "5. Extracción y carga con dlt" = "sesiones/sesion-05.md" },
+    { "6. Transformación con dbt" = "sesiones/sesion-06.md" },
+  ] },
+  { "Semana 4" = [
+    { "7. Calidad y orquestación con Airflow" = "sesiones/sesion-07.md" },
+    { "8. Lakehouse con Iceberg" = "sesiones/sesion-08.md" },
+  ] },
+  { "Semana 5" = [
+    { "9. Spark: fundamentos, DataFrames y fuentes" = "sesiones/sesion-09.md" },
+    { "10. Medallion con Spark" = "sesiones/sesion-10.md" },
+  ] },
+]
+
+# extra_css = ["stylesheets/extra.css"]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "es"
+features = [
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  "navigation.sections",
+  # "navigation.tabs",
+  # "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  # "toc.follow",
+  # "toc.integrate",
+]
+
+# logo = "assets/logo.png"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Cambiar a modo claro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Cambiar a modo oscuro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Usar la preferencia del sistema"
+
+# [[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/aitor-medrano"
+
+# [[project.extra.social]]
+# icon = "fontawesome/brands/mastodon"
+# link = "https://fosstodon.org/@user"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
