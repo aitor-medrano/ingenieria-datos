@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1010" width="400" height="1010" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">Ciclo del dato que se practica en el curso</title>
+<desc id="d">Los datos de MySQL, MongoDB, APIs y ficheros se cargan en crudo con dlt, se transforman con dbt en un modelo en estrella, se prueban y se consultan con DuckDB. Airflow orquesta la ingesta, la transformación y las pruebas. Después se repite el recorrido con Iceberg y Spark.</desc>
+<!--
+  Paleta IABD:
+    #466a85 azul gris  origen y consumo
+    #7d5ba6 morado     motores y herramientas de transformación
+    #c0603f terracota  datos / almacenamiento
+    #2f6fed azul       ingesta y flechas de datos
+    #4f8a6d verde      Airflow / orquestación
+    #3fa39b teal       pruebas de calidad
+-->
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fed"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#4f8a6d"/></marker>
+</defs>
+<rect width="400" height="1010" rx="12" fill="#ffffff"/>
+<rect x="10" y="10" width="380" height="136" rx="12" fill="#eef3f7" stroke="#a9bac7" stroke-width="1.5"/>
+<text x="24" y="38" font-size="19" fill="#2b3a42" text-anchor="start" font-weight="bold">Orígenes</text>
+<rect x="302" y="20" width="75" height="22" rx="11" fill="#ffffff" stroke="#466a85" stroke-width="1.2"/><text x="339.5" y="36" font-size="13" fill="#466a85" text-anchor="middle" font-weight="bold">Sesión 1</text>
+<rect x="20" y="50" width="176" height="40" rx="7" fill="#466a85"/>
+<text x="29" y="76" font-size="15" fill="#ffffff" text-anchor="start" font-weight="bold">MySQL</text>
+<text x="104" y="76" font-size="13" fill="#ffffff" text-anchor="start">relacional</text>
+<rect x="204" y="50" width="176" height="40" rx="7" fill="#466a85"/>
+<text x="213" y="76" font-size="15" fill="#ffffff" text-anchor="start" font-weight="bold">MongoDB</text>
+<text x="288" y="76" font-size="13" fill="#ffffff" text-anchor="start">documental</text>
+<rect x="20" y="96" width="176" height="40" rx="7" fill="#466a85"/>
+<text x="29" y="122" font-size="15" fill="#ffffff" text-anchor="start" font-weight="bold">API REST</text>
+<text x="104" y="122" font-size="13" fill="#ffffff" text-anchor="start">servicios web</text>
+<rect x="204" y="96" width="176" height="40" rx="7" fill="#466a85"/>
+<text x="213" y="122" font-size="15" fill="#ffffff" text-anchor="start" font-weight="bold">Ficheros</text>
+<text x="288" y="122" font-size="13" fill="#ffffff" text-anchor="start">CSV, JSON…</text>
+<rect x="10" y="176" width="190" height="500" rx="12" fill="#eef3f0" stroke="#4f8a6d" stroke-width="2"/>
+<text x="24" y="204" font-size="18" fill="#3a6b53" text-anchor="start" font-weight="bold">Orquestación</text>
+<text x="24" y="225" font-size="15" fill="#3a6b53" text-anchor="start">con Airflow</text>
+<rect x="24" y="236" width="75" height="22" rx="11" fill="#ffffff" stroke="#4f8a6d" stroke-width="1.2"/><text x="61.5" y="252" font-size="13" fill="#4f8a6d" text-anchor="middle" font-weight="bold">Sesión 7</text>
+<rect x="238" y="176" width="152" height="500" rx="12" fill="#fbf4f2" stroke="#e3bfb2" stroke-width="1.5"/>
+<text x="250" y="204" font-size="18" fill="#a34a2c" text-anchor="start" font-weight="bold">Almacén</text>
+<text x="250" y="225" font-size="15" fill="#a34a2c" text-anchor="start">DuckDB y S3</text>
+<rect x="250" y="236" width="75" height="22" rx="11" fill="#ffffff" stroke="#c0603f" stroke-width="1.2"/><text x="287.5" y="252" font-size="13" fill="#c0603f" text-anchor="middle" font-weight="bold">Sesión 4</text>
+<rect x="20" y="270" width="170" height="122" rx="9" fill="#2f6fed"/>
+<text x="34" y="298" font-size="19" fill="#ffffff" text-anchor="start" font-weight="bold">Ingesta</text>
+<text x="34" y="320" font-size="15" fill="#ffffff" text-anchor="start">dlt extrae y carga</text>
+<text x="34" y="340" font-size="15" fill="#ffffff" text-anchor="start">sin transformar</text>
+<rect x="34" y="360" width="75" height="22" rx="11" fill="#ffffff" stroke="#2f6fed" stroke-width="1.2"/><text x="71.5" y="376" font-size="13" fill="#2f6fed" text-anchor="middle" font-weight="bold">Sesión 5</text>
+<rect x="20" y="410" width="170" height="122" rx="9" fill="#7d5ba6"/>
+<text x="34" y="438" font-size="19" fill="#ffffff" text-anchor="start" font-weight="bold">Transformación</text>
+<text x="34" y="460" font-size="15" fill="#ffffff" text-anchor="start">dbt modela con SQL</text>
+<text x="34" y="480" font-size="15" fill="#ffffff" text-anchor="start">dentro del motor</text>
+<rect x="34" y="500" width="75" height="22" rx="11" fill="#ffffff" stroke="#7d5ba6" stroke-width="1.2"/><text x="71.5" y="516" font-size="13" fill="#7d5ba6" text-anchor="middle" font-weight="bold">Sesión 6</text>
+<rect x="20" y="550" width="170" height="116" rx="9" fill="#2c7f78"/>
+<text x="34" y="578" font-size="19" fill="#ffffff" text-anchor="start" font-weight="bold">Calidad</text>
+<text x="34" y="600" font-size="15" fill="#ffffff" text-anchor="start">dbt test decide</text>
+<text x="34" y="620" font-size="15" fill="#ffffff" text-anchor="start">si se publica</text>
+<rect x="34" y="634" width="75" height="22" rx="11" fill="#ffffff" stroke="#2c7f78" stroke-width="1.2"/><text x="71.5" y="650" font-size="13" fill="#2c7f78" text-anchor="middle" font-weight="bold">Sesión 7</text>
+<rect x="248" y="270" width="132" height="122" rx="9" fill="#c0603f"/>
+<text x="262" y="298" font-size="19" fill="#ffffff" text-anchor="start" font-weight="bold">En crudo</text>
+<text x="262" y="320" font-size="15" fill="#ffffff" text-anchor="start">tal como</text>
+<text x="262" y="340" font-size="15" fill="#ffffff" text-anchor="start">llegan</text>
+<rect x="248" y="450" width="132" height="216" rx="9" fill="#c0603f"/>
+<text x="262" y="478" font-size="19" fill="#ffffff" text-anchor="start" font-weight="bold">Estrella</text>
+<text x="262" y="500" font-size="15" fill="#ffffff" text-anchor="start">hechos y</text>
+<text x="262" y="520" font-size="15" fill="#ffffff" text-anchor="start">dimensiones</text>
+<rect x="262" y="634" width="75" height="22" rx="11" fill="#ffffff" stroke="#c0603f" stroke-width="1.2"/><text x="299.5" y="650" font-size="13" fill="#c0603f" text-anchor="middle" font-weight="bold">Sesión 3</text>
+<path d="M160 146 V267" fill="none" stroke="#2f6fed" stroke-width="2.4" marker-end="url(#ad)"/>
+<path d="M105 392 V407" fill="none" stroke="#4f8a6d" stroke-width="2.4" marker-end="url(#ao)"/>
+<path d="M105 532 V547" fill="none" stroke="#4f8a6d" stroke-width="2.4" marker-end="url(#ao)"/>
+<path d="M190 331 H245" fill="none" stroke="#2f6fed" stroke-width="2.4" marker-end="url(#ad)"/>
+<path d="M314 392 V430 H193" fill="none" stroke="#2f6fed" stroke-width="2.4" marker-end="url(#ad)"/>
+<path d="M190 490 H245" fill="none" stroke="#2f6fed" stroke-width="2.4" marker-end="url(#ad)"/>
+<path d="M190 608 H245" fill="none" stroke="#2f6fed" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ad)"/>
+<path d="M314 666 V703" fill="none" stroke="#2f6fed" stroke-width="2.4" marker-end="url(#ad)"/>
+<rect x="10" y="706" width="380" height="86" rx="12" fill="#eef3f7" stroke="#a9bac7" stroke-width="1.5"/>
+<text x="24" y="734" font-size="19" fill="#2b3a42" text-anchor="start" font-weight="bold">Análisis</text>
+<rect x="302" y="716" width="75" height="22" rx="11" fill="#ffffff" stroke="#466a85" stroke-width="1.2"/><text x="339.5" y="732" font-size="13" fill="#466a85" text-anchor="middle" font-weight="bold">Sesión 2</text>
+<text x="24" y="758" font-size="15" fill="#2b3a42" text-anchor="start">Preguntas de negocio respondidas</text>
+<text x="24" y="778" font-size="15" fill="#2b3a42" text-anchor="start">con SQL y DuckDB</text>
+<rect x="10" y="812" width="380" height="188" rx="12" fill="#f2eef7" stroke="#d3c8e4" stroke-width="1.5"/>
+<text x="24" y="840" font-size="18" fill="#7d5ba6" text-anchor="start" font-weight="bold">El mismo recorrido en un lakehouse</text>
+<rect x="20" y="852" width="360" height="40" rx="9" fill="#c0603f"/>
+<text x="32" y="878" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">Iceberg</text>
+<text x="130" y="878" font-size="15" fill="#ffffff" text-anchor="start">transacciones</text>
+<rect x="296" y="861" width="75" height="22" rx="11" fill="#ffffff" stroke="#c0603f" stroke-width="1.2"/><text x="333.5" y="877" font-size="13" fill="#c0603f" text-anchor="middle" font-weight="bold">Sesión 8</text>
+<rect x="20" y="900" width="360" height="40" rx="9" fill="#7d5ba6"/>
+<text x="32" y="926" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">Spark</text>
+<text x="130" y="926" font-size="15" fill="#ffffff" text-anchor="start">distribuido</text>
+<rect x="296" y="909" width="75" height="22" rx="11" fill="#ffffff" stroke="#7d5ba6" stroke-width="1.2"/><text x="333.5" y="925" font-size="13" fill="#7d5ba6" text-anchor="middle" font-weight="bold">Sesión 9</text>
+<rect x="20" y="948" width="360" height="40" rx="9" fill="#7d5ba6"/>
+<text x="32" y="974" font-size="17" fill="#ffffff" text-anchor="start" font-weight="bold">Medallion</text>
+<text x="130" y="974" font-size="15" fill="#ffffff" text-anchor="start">por capas</text>
+<rect x="289" y="957" width="83" height="22" rx="11" fill="#ffffff" stroke="#7d5ba6" stroke-width="1.2"/><text x="330.5" y="973" font-size="13" fill="#7d5ba6" text-anchor="middle" font-weight="bold">Sesión 10</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowOWY2M2MxNi03MDJmLTQxMWEtYTEzNC1lZjAwZWQ2M2MxMjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBNJH3hB+sOm1/F6epsKs2YAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplNmE1MWM5MC02MGM2LTQwMGYtOTAwOS00ZGM1ZmVlOThlZDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZcDj3bbvNGrox0GdMx2QGgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggKjBCihgyjo4IzcBimIpye4RSjffcLxEUHv4k9nl0PjSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEpfBxkElTvfI4Bq80kD9bIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIG7LP4lNGZbP4/Jqk2TpCq+/IY94sTxQJuG0awnkLTTrZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSW6Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA5ZjYzYzE2LTcwMmYtNDExYS1hMTM0LWVmMDBlZDYzYzEyOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk5OGJiMmNmLWQ1ZWUtNDI1OC1hMzk1LWZmNmY0ZGY0ODc0N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAqMEKKGDKOjgjNwGKYinJ7hFKN99wvERQe/iT2eXQ+NKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+24zF2iflwnZ2zG/7Ji1Oqsmk8r7KqeyXGg4dz392p2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggILc5P/wVj9i5YNgzPzvoMLzoikvmtRXcl5VoqsmUdg90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBIjVbXD3ezUMbHMPnogX0ztUYcZ7auBZAEqbLTTTjOtVQ1cDC1PuuWMgLSm6JX2kcllLGFFsKEtJA25+oj6FUk=</c2pa:manifest></metadata></svg>
