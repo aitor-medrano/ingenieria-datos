@@ -1,7 +1,7 @@
 [project]
 # Cambia la URL cuando publiques el sitio en GitHub Pages
 site_url = "https://aitor-medrano.github.io/ingenieria-datos/"
-site_name = "Ingeniería de datos para profesorado"
+site_name = "Ingeniería de Datos para Profesorado"
 site_description = "Curso de 35 h de formación del profesorado: guía, hojas de ruta por sesión y diapositivas"
 site_author = "Aitor Medrano"
 
@@ -75,12 +75,9 @@ features = [
   # "toc.integrate",
 ]
 
-# [project.theme.icon]
-# logo = "lucide/smile"
-
 # [project.theme.font]
-# text = "Inter"
-# code = "Jetbrains Mono"
+text = "Roboto"
+code = "Jetbrains Mono"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"

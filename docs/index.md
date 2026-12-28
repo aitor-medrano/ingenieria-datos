@@ -38,7 +38,7 @@ Durante el curso construiremos este recorrido completo. En ELT cargamos primero 
 
 ## Organización
 
-El curso tiene una duración de 35 h, repartidas en cinco semanas con una carga estimada de 6 h, repartidas en dos sesiones de 3 h, y una última semana de 5 h para resolver dudas y hacer terminar el proyecto del curso.
+El curso tiene una duración de 35 h, repartidas en cinco semanas con una carga estimada de 6 h, repartidas en dos sesiones de 3 h, y una última semana de 5 h para resolver dudas y terminar el proyecto del curso (el cual se desarrollará a lo largo de las sesiones).
 
 | Semana | Fechas | Sesiones |
 | --- | --- | --- |

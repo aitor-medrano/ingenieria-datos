@@ -102,8 +102,7 @@ for tabla, columna in [("products", "product_price"),
     ```sql
     CREATE OR REPLACE TABLE referencia AS
     SELECT ...
-
-    -- FROM referencia ORDER BY ingresos DESC
+    ...
     -- ┌──────────────┬───────────────┐
     -- │ departamento │   ingresos    │
     -- │   varchar    │ decimal(38,2) │
