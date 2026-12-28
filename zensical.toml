@@ -75,9 +75,9 @@ features = [
   # "toc.integrate",
 ]
 
-# [project.theme.font]
+[project.theme.font]
 text = "Roboto"
-code = "Jetbrains Mono"
+code = "JetBrains Mono"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
