@@ -5,9 +5,16 @@ description: "De HDFS a S3: buckets, claves y prefijos, acceso con Python y Duck
 
 # Sesión 4. Almacenamiento de objetos
 
-Semana 2 · 3 h
-
 En esta sesión sacamos los datos del disco del portátil y los llevamos a un almacén de objetos compatible con S3. Los subimos con Python, los consultamos con DuckDB sin descargarlos y medimos qué ocurre cuando los repartimos en demasiados ficheros.
+
+## Objetivos
+
+Al terminar la sesión, serás capaz de:
+
+- Explicar qué problema resolvió HDFS y por qué hoy se separan el cómputo y el almacenamiento.
+- Distinguir un objeto de un fichero, y un prefijo de una carpeta.
+- Subir y consultar objetos con `boto3` y DuckDB, sin escribir credenciales en el código.
+- Particionar un conjunto de datos y comprobar qué ficheros lee una consulta.
 
 ## Dónde estamos
 
@@ -19,38 +26,19 @@ En esta sesión sacamos los datos del disco del portátil y los llevamos a un al
   <figcaption>En color, lo que trabajamos hoy. En tono suave, lo que ya hemos visto. En gris, lo que veremos más adelante.</figcaption>
 </figure>
 
-## Objetivos
-
-Al terminar la sesión, serás capaz de:
-
-- Explicar qué problema resolvió HDFS y por qué hoy se separan el cómputo y el almacenamiento.
-- Distinguir un objeto de un fichero, y un prefijo de una carpeta.
-- Subir y consultar objetos con `boto3` y DuckDB, sin escribir credenciales en el código.
-- Particionar un conjunto de datos y comprobar qué ficheros lee una consulta.
-
 ## Plan de la sesión
+
+Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, y se hace en un cuaderno *Jupyter* nuevo, dentro de `/workspace/notebooks`.
+
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 10 min | Repaso de la sesión 3 |
-| 30 min | Del disco a HDFS y de HDFS a los objetos |
-| 30 min | *Buckets*, claves y zonas del lago: subir datos con Python |
-| 15 min | Pausa |
-| 25 min | DuckDB sobre S3 y particionado |
-| 25 min | Actividad |
-| 10 min | ¿Y con IA? |
-| 30 min | Traslado al aula de la semana 2 |
-| 5 min | Cierre y trabajo hasta la próxima sesión |
-
-## Ideas clave
-
-1. HDFS reparte cada fichero en bloques y guarda varias copias en máquinas distintas. El fallo de un disco deja de ser un problema grave.
-2. HDFS une cómputo y almacenamiento en las mismas máquinas. Al separarlos, cada parte crece cuando hace falta y varios motores leen la misma copia.
-3. Un objeto es una clave, un contenido y unos metadatos. Las carpetas que muestra la consola son prefijos de esa clave.
-4. Un objeto no se modifica ni se renombra: se escribe de nuevo. Por eso existen los formatos de tabla como Iceberg, que veremos en la sesión 8.
-5. El lago se organiza en zonas: los datos llegan a `raw-data` y no se tocan, se trabajan en `processed` y se sirven desde `warehouse`.
-6. Programamos contra la API de S3. El mismo código sirve para el stack y para AWS si cambiamos la dirección y las credenciales.
-7. Particionar evita leer ficheros, siempre que filtremos por la columna de partición. Si las particiones son demasiado pequeñas, el resultado empeora.
+| 25 min | Del disco a HDFS y de HDFS a los objetos |
+| 40 min | *Buckets*, claves y zonas del lago: subir datos con Python |
+| 40 min | DuckDB sobre S3 y particionado |
+| 60 min | Actividad |
+| 15 min | ¿Y con IA? |
 
 ## Antes de empezar
 
@@ -62,12 +50,45 @@ docker compose --profile fuentes up -d
 
 Entra en la consola, en <http://localhost:9001>, con `minioadmin` y `minioadmin123`. Deben aparecer los *buckets* `raw-data`, `processed` y `warehouse`.
 
-En un cuaderno nuevo, preparamos los dos clientes que vamos a usar. Las credenciales están en las variables de entorno del contenedor `lab`:
+Para la actividad necesitas los ficheros *Parquet* de las tres sesiones anteriores, que deben estar en `/workspace/notebooks/proyecto`: las seis tablas de la tienda, `referencia` y las tres tablas de la estrella que guardaste en la [actividad de la sesión 3](sesion-03.md#actividad-de-la-sesion).
+
+!!! info "MinIO y Silo"
+    El servicio se llama `minio`, pero el stack usa Silo, un *fork* que mantiene la misma API. Los apuntes explican [por qué se cambió](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio).
+
+## Orden de lectura
+
+Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después.
+
+Comenzaremos con el problema que resolvió HDFS, repartir los datos entre varias máquinas, y con los motivos por los que hoy se separan el cómputo y el almacenamiento. De HDFS nos quedamos con las ideas, sin ejecutar los comandos. A continuación, veremos qué es un objeto y cómo se organiza el lago en tres zonas, y subiremos ficheros con *Python*. Finalmente, conectaremos *DuckDB* con el almacén para consultar los datos sin descargarlos, y los particionaremos para leer solo los ficheros necesarios.
+
+| Apuntes | En la sesión | Para profundizar |
+| --- | --- | --- |
+| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos), [HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs), solo las ideas, y [de HDFS al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema Hadoop](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) |
+| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [MinIO y Python](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo S3A](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [S3 en AWS](https://aitor-medrano.github.io/iabd/cloud/s3.html) |
+| [DuckDB con MinIO](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [El secreto de conexión](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) y [particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) |
+
+## Ideas clave
+
+1. HDFS reparte cada fichero en bloques y guarda varias copias en máquinas distintas. El fallo de un disco deja de ser un problema grave.
+2. HDFS une cómputo y almacenamiento en las mismas máquinas. Al separarlos, cada parte crece cuando hace falta y varios motores leen la misma copia.
+3. Un objeto es una clave, un contenido y unos metadatos. Las carpetas que muestra la consola son prefijos de esa clave.
+4. Un objeto no se modifica ni se renombra: se escribe de nuevo. Por eso existen los formatos de tabla como Iceberg, que veremos en la sesión 8.
+5. El lago se organiza en zonas: los datos llegan a `raw-data` y no se tocan, se trabajan en `processed` y se sirven desde `warehouse`.
+6. Programamos contra la API de S3. El mismo código sirve para el stack y para AWS si cambiamos la dirección y las credenciales.
+7. Particionar evita leer ficheros, siempre que filtremos por la columna de partición. Si las particiones son demasiado pequeñas, el resultado empeora.
+
+## Actividad de la sesión
+
+Hasta ahora el proyecto vive en una carpeta de nuestro equipo. Lo llevamos al almacén de objetos y lo repartimos por zonas, para que otras herramientas puedan leerlo.
+
+Crea el cuaderno `/workspace/notebooks/sesion-04.ipynb` y prepara los dos clientes que vamos a usar. Las credenciales están en las variables de entorno del contenedor `lab`:
 
 ```python
 import os
 import boto3
 import duckdb
+
+PROYECTO = "/workspace/notebooks/proyecto"
 
 s3 = boto3.client("s3")
 
@@ -83,50 +104,28 @@ con.sql(f"""
         USE_SSL false
     )
 """)
-
-for b in s3.list_buckets()["Buckets"]:
-    print(b["Name"])
-# processed
-# raw-data
-# warehouse
 ```
 
-!!! info "MinIO y Silo"
-    El servicio se llama `minio`, pero el stack usa Silo, un *fork* que mantiene la misma API. Los apuntes explican [por qué se cambió](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio).
+!!! warning "Usa el prefijo `proyecto/`"
+    Todas las claves de la actividad empiezan por `proyecto/`. Así no se mezclan estos ficheros con los de los apuntes, que se vuelven a usar en otras sesiones.
 
-## Qué leer
-
-| Apuntes | En la sesión | Para profundizar |
-| --- | --- | --- |
-| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html) | [HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs), solo las ideas, y [de HDFS al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema Hadoop](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) |
-| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [MinIO y Python](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo S3A](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [S3 en AWS](https://aitor-medrano.github.io/iabd/cloud/s3.html) |
-| [DuckDB con MinIO](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [Particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) |
-
-## Actividad de la sesión
-
-Hasta ahora el proyecto vive en una carpeta de nuestro equipo. Lo llevamos al almacén de objetos y lo repartimos por zonas, para que otras herramientas puedan leerlo.
-
-```python
-PROYECTO = "/workspace/notebooks/proyecto"
-```
-
-1. Sube a la zona de aterrizaje las seis tablas de la sesión 1, sin modificarlas:
+1. Sube a la zona de aterrizaje las seis tablas de la sesión 1, sin modificarlas, y lista las claves que se han creado:
 
     ```python
     for tabla in ["departments", "categories", "products",
                   "customers", "orders", "order_items"]:
         s3.upload_file(f"{PROYECTO}/{tabla}.parquet",
                        "raw-data", f"proyecto/{tabla}.parquet")
+    ...
     ```
 
     La tabla de clientes lleva nombres y direcciones. ¿Quién debería poder leer ese *bucket*?
 
-2. Con DuckDB, escribe en `processed` una copia de los pedidos particionada por año y mes:
+2. Con DuckDB, lee los pedidos de `raw-data` y escribe en `processed` una copia particionada por año y mes. Tendrás que crear las dos columnas en la consulta:
 
     ```sql
     COPY (
-        SELECT *, year(order_date) AS anyo, month(order_date) AS mes
-        FROM 's3://raw-data/proyecto/orders.parquet'
+        SELECT ...
     )
     TO 's3://processed/proyecto/orders_mes'
     (FORMAT parquet, PARTITION_BY (anyo, mes), OVERWRITE_OR_IGNORE);
@@ -134,43 +133,37 @@ PROYECTO = "/workspace/notebooks/proyecto"
 
     Búscala en la consola. ¿Cuántas carpetas ves? ¿Existen de verdad?
 
-3. Cuenta los pedidos de enero de 2014 de dos maneras y añade `EXPLAIN ANALYZE` delante de cada una. Fíjate en cuántos ficheros se leen:
+3. Cuenta los pedidos de enero de 2014 de dos maneras. Las dos deben devolver el mismo número:
 
     ```sql
     SELECT count(*) FROM 's3://processed/proyecto/orders_mes/**/*.parquet'
     WHERE anyo = 2014 AND mes = 1;
-    -- 5908   (Total Files Read: 1)
 
     SELECT count(*) FROM 's3://processed/proyecto/orders_mes/**/*.parquet'
     WHERE order_date >= '2014-01-01' AND order_date < '2014-02-01';
-    -- 5908   (Total Files Read: 13)
     ```
 
-    ¿Por qué la segunda consulta tiene que abrir los trece ficheros?
+    Añade `EXPLAIN ANALYZE` delante de cada una y busca `Total Files Read` en el resultado. ¿Cuántos ficheros lee cada consulta? ¿A qué se debe la diferencia?
 
-4. Sube la estrella de la sesión 3 y la referencia a la zona desde la que se sirven los datos, y vuelve a responder a la pregunta sin usar ningún fichero local:
+4. Sube a `warehouse`, la zona desde la que se sirven los datos, las tres tablas de la estrella y la referencia. Después, vuelve a calcular los ingresos por departamento y compáralos con la referencia, sin usar ningún fichero local:
 
-    ```python
-    for tabla in ["dim_producto", "dim_cliente", "fact_ventas", "referencia"]:
-        s3.upload_file(f"{PROYECTO}/{tabla}.parquet",
-                       "warehouse", f"proyecto/{tabla}.parquet")
-
-    con.sql("""
-        SELECT dp.departamento, sum(f.importe) AS ingresos
-        FROM 's3://warehouse/proyecto/fact_ventas.parquet' f
-        JOIN 's3://warehouse/proyecto/dim_producto.parquet' dp
-          ON dp.producto_sk = f.producto_sk
-        GROUP BY ALL
-        EXCEPT
-        FROM 's3://warehouse/proyecto/referencia.parquet'
-    """).show()
-    # 0 filas
+    ```sql
+    SELECT ...
+    FROM 's3://warehouse/proyecto/fact_ventas.parquet' f
+    ...
+    EXCEPT
+    FROM 's3://warehouse/proyecto/referencia.parquet';
     ```
 
-5. Haz una lista de los pasos que has dado a mano desde la sesión 1 para llegar hasta aquí. ¿Qué tendrías que repetir mañana si entran pedidos nuevos? Es lo que automatizaremos con *dlt*, *dbt* y *Airflow*.
+    ¿Hace falta que `dim_cliente` lleve el nombre del cliente en esta zona?
 
-!!! warning "Usa el prefijo `proyecto/`"
-    Así no se mezclan estos ficheros con los de los apuntes, que se vuelven a usar en otras sesiones.
+5. Amplía la ficha del origen en una celda *Markdown*:
+    - Qué has guardado en cada zona y quién debería poder leerlo.
+    - Los pasos que has dado a mano desde la sesión 1 para llegar hasta aquí. ¿Cuáles tendrías que repetir mañana si entran pedidos nuevos? Es lo que automatizaremos con *dlt*, *dbt* y *Airflow*.
+
+!!! example "Para ir más allá"
+    - Calcula con `list_objects_v2` cuántos objetos tiene el proyecto en cada zona y cuánto ocupan.
+    - Consulta con `head_object` la fecha y el *ETag* de `proyecto/orders.parquet`. Vuelve a subir el mismo fichero y repite la consulta. ¿Qué ha cambiado y qué no? ¿Te serviría para saber si un origen trae datos nuevos?
 
 ## ¿Y con IA?
 
@@ -220,20 +213,4 @@ Repite la petición sin decirle el número de filas y compara las dos respuestas
     - Particionar por una columna con muchos valores distintos.
     - Modificar los datos de `raw-data`.
 
-    En los 30 minutos finales, cada participante elige una actividad de la semana, la adapta a su módulo y anota qué RA y CE evaluaría con ella.
-
-## Hasta la próxima sesión
-
-Lee los [patrones de ingesta](https://aitor-medrano.github.io/iabd/de/dlt.html#patrones-de-ingesta) en Extracción y carga con dlt, y deja la receta parada:
-
-```bash
-docker compose --profile fuentes stop
-```
-
-## Diapositivas
-
-Por publicar.
-
----
-
-[Sesión 3](sesion-03.md) · [Sesión 5](sesion-05.md)
+    Para cerrar la semana 2, elige una de las actividades de estas dos sesiones, adáptala a tu módulo y anota qué RA y CE evaluarías con ella.
