@@ -191,7 +191,7 @@ Compara su propuesta con lo que has anotado en la ficha del origen.
 ### Qué revisar
 
 - ¿Llama anonimizar a lo que es seudonimizar? Aplicar un *hash* al identificador no convierte el dato en anónimo.
-- ¿Propone un *hash* sin sal? Los identificadores son números consecutivos, así que basta con probarlos todos para deshacerlo, como se demuestra en [los apuntes](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar).
+- ¿Propone un *hash* sin *salt*? Los identificadores son números consecutivos, así que basta con probarlos todos para deshacerlo, como se demuestra en [los apuntes](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar).
 - ¿Trata el código postal como identificador indirecto? En nuestros datos hay tres códigos postales con un único cliente:
 
     ```python
