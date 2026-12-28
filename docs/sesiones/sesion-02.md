@@ -9,6 +9,16 @@ Semana 1 · 3 h
 
 En esta sesión respondemos preguntas de negocio sobre `retail_db` con DuckDB. La pregunta principal, los ingresos por departamento, volverá a aparecer cuando transformemos los datos con dbt y con Spark.
 
+## Dónde estamos
+
+<figure markdown="1">
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/02ciclo-dato-movil.svg">
+    <img src="../images/02ciclo-dato.svg" alt="Ciclo del dato del curso, con la parte de esta sesión resaltada: Análisis">
+  </picture>
+  <figcaption>En color, lo que trabajamos hoy. En tono suave, lo que ya hemos visto. En gris, lo que veremos más adelante.</figcaption>
+</figure>
+
 ## Objetivos
 
 Al terminar la sesión, serás capaz de:
@@ -26,7 +36,8 @@ Al terminar la sesión, serás capaz de:
 | 35 min | SQL amigable, combinaciones y agregaciones |
 | 15 min | Pausa |
 | 35 min | Funciones de ventana: *ranking*, desplazamiento y acumulados |
-| 40 min | Actividad, con una consulta generada con IA |
+| 25 min | Actividad |
+| 15 min | ¿Y con IA? De la pregunta a la consulta |
 | 30 min | Traslado al aula de la semana 1 |
 | 5 min | Cierre y trabajo hasta la próxima sesión |
 
@@ -47,22 +58,28 @@ Usamos la misma receta que en la sesión 1:
 docker compose --profile fuentes up -d
 ```
 
-En un cuaderno nuevo de JupyterLab, cargamos las seis tablas en una base de datos persistente:
+En un cuaderno nuevo de *JupyterLab*, cargamos en una base de datos persistente los ficheros que guardamos en la sesión 1. Es el momento de corregir el tipo de los importes:
 
 ```python
 import duckdb
 
-ORIGEN = "/sample-data/retail_db"
-con = duckdb.connect("/workspace/notebooks/retail.duckdb")
+PROYECTO = "/workspace/notebooks/proyecto"
+con = duckdb.connect(f"{PROYECTO}/retail.duckdb")
 
 for tabla in ["departments", "categories", "products",
               "customers", "orders", "order_items"]:
     con.sql(f"""
         CREATE OR REPLACE TABLE {tabla} AS
-        FROM '{ORIGEN}/retail_db_{tabla}.csv'
+        FROM '{PROYECTO}/{tabla}.parquet'
     """)
 
-con.sql("SHOW TABLES").show()
+for tabla, columna in [("products", "product_price"),
+                       ("order_items", "order_item_subtotal"),
+                       ("order_items", "order_item_product_price")]:
+    con.sql(f"ALTER TABLE {tabla} ALTER {columna} TYPE DECIMAL(10,2)")
+
+con.sql("SELECT sum(order_item_subtotal) FROM order_items").show()
+# 34322619.93
 ```
 
 ## Qué leer
@@ -75,19 +92,23 @@ con.sql("SHOW TABLES").show()
 
 ## Actividad de la sesión
 
-1. Calcula los ingresos por departamento, de mayor a menor. Guarda el resultado, porque lo usaremos de referencia en las sesiones de dbt y Spark.
+Seguimos con el proyecto. Ya conocemos los orígenes, así que ahora respondemos a la pregunta que nos acompañará hasta el final del curso: cuánto ingresa cada departamento.
+
+1. Calcula los ingresos por departamento y guarda el resultado en una tabla:
 
     ```sql
-    SELECT d.department_name,
-           round(sum(oi.order_item_subtotal), 2) AS ingresos
+    CREATE OR REPLACE TABLE referencia AS
+    SELECT d.department_name AS departamento,
+           sum(oi.order_item_subtotal) AS ingresos
     FROM order_items oi
     JOIN products p    ON p.product_id = oi.order_item_product_id
     JOIN categories c  ON c.category_id = p.product_category_id
     JOIN departments d ON d.department_id = c.category_department_id
-    GROUP BY ALL
-    ORDER BY ingresos DESC;
+    GROUP BY ALL;
+
+    FROM referencia ORDER BY ingresos DESC;
     -- Fan Shop    17107765.88
-    -- Apparel      7323700.2
+    -- Apparel      7323700.20
     -- Golf         4609028.22
     -- Footwear     4006498.77
     -- Outdoors      995582.72
@@ -96,15 +117,54 @@ con.sql("SHOW TABLES").show()
 
 2. Comprueba que la suma de los departamentos coincide con el total de `order_items`. ¿Qué habría pasado con el total si alguna línea de pedido tuviera un producto sin departamento?
 
-3. Obtén los tres clientes con más ingresos mediante `rank()` y `QUALIFY`. Los importes deben ser 10524.17, 9299.03 y 9296.14.
+3. Guarda la referencia en un fichero. En las próximas sesiones cambiaremos de herramienta varias veces y siempre comprobaremos que el resultado es este:
+
+    ```python
+    con.sql(f"COPY referencia TO '{PROYECTO}/referencia.parquet'")
+    ```
+
+4. Obtén los tres clientes con más ingresos mediante `rank()` y `QUALIFY`. Los importes deben ser 10524.17, 9299.03 y 9296.14.
 
     !!! tip "Agrupa antes en una CTE"
         DuckDB todavía no permite combinar `QUALIFY` con `GROUP BY ALL` en la misma consulta. Calcula primero los ingresos por cliente en una CTE y aplica el *ranking* después.
 
-4. Pide a un asistente de IA la variación mensual de los ingresos, dándole solo los nombres de las tablas y sus columnas. Después:
-    - Compara el resultado con el del [caso 1](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) de los apuntes.
-    - Anota qué ha supuesto el asistente sin decírtelo, por ejemplo, qué estados de pedido cuentan como venta.
-    - Escribe la comprobación que le pedirías a tu alumnado para aceptar la consulta.
+5. Añade a la ficha del origen qué hemos contado como ingreso. ¿Incluye los pedidos cancelados?
+
+## ¿Y con IA?
+
+### Qué se hace hoy
+
+Traducir una pregunta a SQL (*text-to-SQL*) es uno de los usos más extendidos de la IA en analítica. Se puede hacer copiando el esquema en un asistente o conectándolo a la base de datos mediante MCP, un protocolo abierto que le permite consultar las tablas y ejecutar él mismo el SQL. DuckDB tiene un [servidor MCP](https://github.com/motherduckdb/mcp-server-motherduck) que trabaja con ficheros locales y, por defecto, en modo de solo lectura.
+
+El asistente suele acertar con la sintaxis. Lo que no conoce es el negocio: qué cuenta como venta, qué estados de pedido se descartan o qué mes está incompleto.
+
+### Pruébalo
+
+Dale a tu asistente los nombres de las seis tablas y sus columnas, sin explicarle nada más, y pídele:
+
+```text
+Escribe una consulta para DuckDB que calcule los ingresos de cada mes y su
+variación porcentual respecto al mes anterior.
+```
+
+Ejecútala y compara el resultado con el del [caso 1](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) de los apuntes.
+
+### Qué revisar
+
+- ¿Qué pedidos ha contado como venta? Si se suman todos, los ingresos son de 34,3 millones. Si solo contamos los completados y cerrados, se quedan en 15 millones. Las dos consultas funcionan, pero responden a preguntas distintas:
+
+    ```sql
+    SELECT round(sum(oi.order_item_subtotal), 2) AS todos,
+           round(sum(oi.order_item_subtotal)
+                 FILTER (o.order_status IN ('COMPLETE', 'CLOSED')), 2) AS cobrados
+    FROM orders o
+    JOIN order_items oi ON oi.order_item_order_id = o.order_id;
+    -- todos: 34322619.93   cobrados: 15012982.48
+    ```
+
+- ¿Te ha avisado de lo que ha supuesto o lo has descubierto tú?
+- ¿Ha tenido en cuenta que el primer mes solo tiene datos desde el día 25?
+- Escribe la comprobación que le pedirías a tu alumnado antes de aceptar la consulta.
 
 ## En tu aula
 

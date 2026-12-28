@@ -36,7 +36,7 @@ nav = [
 ]
 
 # extra_css = ["stylesheets/extra.css"]
-# extra_javascript = ["javascripts/extra.js"]
+extra_javascript = ["js/enlaces-externos.js"]
 
 [project.theme]
 # variant = "classic"
