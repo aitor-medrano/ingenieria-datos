@@ -1,0 +1,31 @@
+/* Menú lateral: menos espacio y un recuadro por semana.
+   Solo en pantallas anchas; el menú desplegable del móvil no cambia. */
+@media screen and (min-width: 76.25em) {
+
+  /* Menos espacio entre los elementos */
+  .md-nav--primary .md-nav__list {
+    gap: 0;
+  }
+
+  .md-nav--primary .md-nav__link {
+    padding: 0.2rem 0.4rem 0.2rem 0.6rem;
+  }
+
+  /* «Inicio», alineado con el texto de los recuadros */
+  .md-nav--primary > .md-nav__list > .md-nav__item:not(.md-nav__item--section) {
+    margin: 0 0.25rem;
+  }
+
+  /* Recuadro que agrupa las sesiones de cada semana */
+  .md-nav--primary > .md-nav__list > .md-nav__item--section {
+    margin: 0.4rem 0.2rem 0;
+    padding: 0.2rem 0;
+    border: 0.05rem solid var(--md-default-fg-color--lightest);
+    border-radius: 0.4rem;
+  }
+
+  /* La semana en la que estamos, con el borde más marcado */
+  .md-nav--primary > .md-nav__list > .md-nav__item--section.md-nav__item--active {
+    border-color: var(--md-default-fg-color--light);
+  }
+}
