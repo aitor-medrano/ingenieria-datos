@@ -10,44 +10,56 @@ MCP (*Model Context Protocol*) es un protocolo abierto que permite a un asistent
 
 <figure markdown="span">
   ![El asistente envía el SQL al servidor MCP, que lee retail.duckdb y devuelve las filas](../images/extra-mcp-duckdb.svg)
-  <figcaption>El servidor se ejecuta en nuestro equipo, pero las filas que devuelve llegan al modelo.</figcaption>
+  <figcaption>OpenCode y el servidor se ejecutan en nuestro equipo, pero las filas que devuelve llegan al modelo.</figcaption>
 </figure>
 
-Instalaremos el servidor dentro del contenedor `lab`. Así no hay que instalar *Python* en el equipo, la ruta del fichero es la misma para todos y la versión de *DuckDB* coincide con la del *stack* (1.5.6).
+Trabajaremos en el [contenedor `sdd`](https://aitor-medrano.github.io/iabd/sdd/stack-docker-sdd.html#el-nodo-sdd) del *stack*, que ya incluye *OpenCode*, un agente que se maneja desde el terminal. El servidor se ejecutará en ese mismo contenedor. Así no hay que instalar nada en el equipo, y el agente trabaja con un usuario sin privilegios que solo ve la carpeta `workspace`. El fichero está en la misma ruta que en `lab` y la versión de *DuckDB* también coincide (1.5.6).
+
+Si prefieres usar *Claude Desktop*, *Claude Code* o *VS Code* desde tu equipo, el servidor es el mismo. En ese caso, el asistente queda fuera del contenedor.
 
 ## Antes de empezar
 
 Necesitas:
 
-- La receta de la sesión 2 arrancada:
+- El fichero `/workspace/notebooks/proyecto/retail.duckdb`, que creaste en la [actividad de la sesión 2](../sesiones/sesion-02.md#actividad-de-la-sesion).
+- El contenedor `sdd` arrancado. La primera vez se construye la imagen, que tarda unos minutos:
 
     ```bash
-    docker compose --profile fuentes up -d
+    docker compose --profile sdd up -d
     ```
 
-- El fichero `/workspace/notebooks/proyecto/retail.duckdb`, que creaste en la [actividad de la sesión 2](../sesiones/sesion-02.md#actividad-de-la-sesion).
-- Un asistente que admita servidores MCP locales. Aquí se explican *Claude Desktop*, *Claude Code* y *VS Code* con *Copilot*. Las versiones web no pueden lanzar un programa en tu equipo.
+- Un modelo configurado en *OpenCode*. En los apuntes se explica [cómo conectarlo](https://aitor-medrano.github.io/iabd/sdd/stack-docker-sdd.html#los-agentes), con los modelos gratuitos que ofrece o con *Ollama* en tu equipo.
 
-Cierra también la conexión del cuaderno con `con.close()` o reinicia su *kernel*. Mientras un cuaderno tenga el fichero abierto para escribir, el servidor no podrá leerlo.
+No hace falta que `lab` esté en marcha. Si lo tienes abierto, cierra la conexión del cuaderno con `con.close()` o reinicia su *kernel*. Mientras un cuaderno tenga el fichero abierto para escribir, el servidor no podrá leerlo.
 
-## 1. Instalar uv en el contenedor
+## 1. Comprobar que uv está instalado
 
-El servidor se publica como paquete de *Python*. Lo ejecutaremos con `uvx`, una utilidad de [uv](https://docs.astral.sh/uv/) que descarga un paquete en un entorno aislado y lo lanza. De esta manera no modifica las librerías que ya tiene `lab`.
+El servidor se publica como paquete de *Python*. Lo ejecutaremos con `uvx`, una utilidad de [uv](https://docs.astral.sh/uv/) que descarga un paquete en un entorno aislado y lo lanza. De esta manera no modifica las librerías que ya tiene el contenedor.
 
-Desde la carpeta del *stack*:
+La imagen de `sdd` ya incluye `uv`. Entramos en el contenedor desde la carpeta del *stack* y lo comprobamos:
 
 ```bash
-docker compose exec lab pip install uv
+docker compose exec sdd bash
+uv --version
+# uv 0.14.0 (x86_64-unknown-linux-gnu)
 ```
 
-!!! note "Si eliminas el contenedor"
-    `uv` se queda en el contenedor aunque lo detengas con `docker compose stop`. Si lo eliminas con `docker compose down`, tendrás que repetir este paso.
+Tu versión puede ser posterior. Las órdenes de los dos apartados siguientes se ejecutan en este mismo terminal, dentro del contenedor.
+
+!!! note "Si no encuentra uv"
+    Tu imagen es anterior a que se añadiera `uv`. Sal del contenedor con `exit`, actualiza el *stack* y vuelve a construirla:
+
+    ```bash
+    git pull
+    docker compose build sdd
+    docker compose --profile sdd up -d
+    ```
 
 ## 2. Probar el servidor sin el asistente
 
 Antes de configurar el asistente, comprobamos que el servidor funciona. Así, si después algo falla, sabremos que el problema está en la configuración.
 
-Abre un terminal en *JupyterLab* (*File → New → Terminal*) y guarda en una variable la orden que lanza el servidor:
+Guarda en una variable la orden que lanza el servidor:
 
 ```bash
 SERVIDOR="uvx mcp-server-motherduck==1.1.1 --db-path /workspace/notebooks/proyecto/retail.duckdb"
@@ -89,15 +101,15 @@ uvx fastmcp@4.2.11 call --command "$SERVIDOR" --target execute_query \
 # }
 ```
 
-La respuesta es un JSON con las columnas, sus tipos y las filas. La primera ejecución tarda unos segundos más, porque descarga los paquetes. Si no aparece nada, quita `2>/dev/null` para ver el error.
+La respuesta es un JSON con las columnas, sus tipos y las filas. La primera ejecución tarda unos segundos más, porque descarga los paquetes, así que necesita conexión a internet. Después quedan guardados en el volumen del contenedor y se conservan aunque lo elimines con `docker compose down`. Si no aparece nada, quita `2>/dev/null` para ver el error.
 
 ## 3. Limitar lo que puede hacer
 
-Por defecto, el servidor abre la base de datos en modo de solo lectura. Con ello protege las tablas, pero no el resto de los ficheros. Esta consulta escribe en la carpeta del proyecto aunque la base de datos sea de solo lectura:
+Por defecto, el servidor abre la base de datos en modo de solo lectura. Con ello protege las tablas, pero no el resto de los ficheros. Esta consulta crea un fichero en `/workspace/sdd` aunque la base de datos sea de solo lectura:
 
 ```bash
 uvx fastmcp@4.2.11 call --command "$SERVIDOR" --target execute_query \
-  --input-json '{"sql": "COPY orders TO '\''/workspace/notebooks/proyecto/prueba.csv'\''"}' 2>/dev/null
+  --input-json '{"sql": "COPY orders TO '\''/workspace/sdd/prueba.csv'\''"}' 2>/dev/null
 # {
 #   "result": "{\n  \"success\": true,\n  \"columns\": [\n    \"Count\"\n  ],\n  \"columnTypes\": [\n    \"BIGINT\"\n  ],\n  \"rows\": [\n    [\n      68883\n    ]\n  ],\n  \"rowCount\": 1\n}"
 # }
@@ -108,12 +120,11 @@ De la misma forma podría sobrescribir un *Parquet* o leer cualquier fichero del
 ```bash
 SERVIDOR="$SERVIDOR --init-sql 'SET enable_external_access = false'"
 uvx fastmcp@4.2.11 call --command "$SERVIDOR" --target execute_query \
-  --input-json '{"sql": "COPY orders TO '\''/workspace/notebooks/proyecto/prueba.csv'\''"}' 2>/dev/null
+  --input-json '{"sql": "COPY orders TO '\''/workspace/sdd/prueba.csv'\''"}' 2>/dev/null
 # Error: Error calling tool 'execute_query': {
 #   "success": false,
-#   "error": "Permission Error: Cannot access file
-# \"/workspace/notebooks/proyecto/prueba.csv\" - file system operations are
-# disabled by configuration",
+#   "error": "Permission Error: Cannot access file \"/workspace/sdd/prueba.csv\" -
+# file system operations are disabled by configuration",
 #   "errorType": "PermissionException"
 # }
 ```
@@ -122,9 +133,56 @@ Esta es la configuración que usaremos en el asistente. Ya puedes borrar `prueba
 
 ## 4. Conectar el asistente
 
-El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `docker exec -i`, que lanza el servidor dentro de `lab` y mantiene abierta la entrada estándar, por la que se comunican. La configuración es la misma en *Windows*, *macOS* y *Linux*.
+Elige la pestaña del asistente que vayas a usar. Con *OpenCode* todo queda dentro del contenedor.
+
+=== "OpenCode"
+
+    1. En el terminal del contenedor, crea una carpeta para trabajar con la base de datos:
+
+        ```bash
+        mkdir -p /workspace/sdd/mcp-duckdb
+        cd /workspace/sdd/mcp-duckdb
+        ```
+
+    2. Crea en ella el fichero `opencode.json`. En tu equipo, la carpeta es `workspace/sdd/mcp-duckdb` dentro del *stack*, así que puedes hacerlo con tu editor:
+
+        ```json
+        {
+          "$schema": "https://opencode.ai/config.json",
+          "permissions": [
+            { "action": "shell", "resource": "*", "effect": "ask" },
+            { "action": "edit", "resource": "*", "effect": "ask" },
+            { "action": "duckdb_*", "resource": "*", "effect": "ask" }
+          ],
+          "mcp": {
+            "servers": {
+              "duckdb": {
+                "type": "local",
+                "command": [
+                  "uvx", "mcp-server-motherduck==1.1.1",
+                  "--db-path", "/workspace/notebooks/proyecto/retail.duckdb",
+                  "--init-sql", "SET enable_external_access = false"
+                ]
+              }
+            }
+          }
+        }
+        ```
+
+    3. Comprueba que se conecta. Al principio puede responder `No MCP servers configured` o `pending`. Repite la orden a los pocos segundos:
+
+        ```bash
+        opencode mcp list
+        # ✓ duckdb  connected
+        ```
+
+    4. Abre el agente con `opencode`, siempre desde esta carpeta, porque la configuración solo se aplica en ella.
+
+    El apartado `permissions` es importante. *OpenCode* también puede ejecutar órdenes y modificar ficheros, y [por defecto lo hace sin preguntar](https://opencode.ai/docs/permissions/). Podría abrir la base de datos con *Python*, sin pasar por el servidor MCP y sin sus límites. Con estas reglas pide permiso antes de usar el terminal, de editar un fichero y de lanzar cada consulta.
 
 === "Claude Desktop"
+
+    El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `docker exec -i`, que lanza el servidor dentro de `sdd` y mantiene abierta la entrada estándar, por la que se comunican.
 
     1. En los ajustes de la aplicación, entra en *Developer* y pulsa *Edit Config*. La configuración está en el fichero `claude_desktop_config.json`.
     2. Añade el servidor. Si el fichero ya tiene contenido, incorpora la clave `mcpServers` sin borrar lo demás:
@@ -135,7 +193,7 @@ El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `d
             "duckdb": {
               "command": "docker",
               "args": [
-                "exec", "-i", "iabd-de-lab",
+                "exec", "-i", "iabd-de-sdd",
                 "uvx", "mcp-server-motherduck==1.1.1",
                 "--db-path", "/workspace/notebooks/proyecto/retail.duckdb",
                 "--init-sql", "SET enable_external_access = false"
@@ -148,7 +206,58 @@ El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `d
     3. Cierra la aplicación por completo, también desde el icono de la bandeja del sistema, y vuelve a abrirla.
     4. En el botón *+* del cuadro de texto, dentro de *Connectors*, debe aparecer `duckdb` con sus cuatro herramientas.
 
-=== "Claude Code y VS Code"
+=== "VS Code"
+
+    En *VS Code* el asistente es *GitHub Copilot*. Se ejecuta en tu equipo y lanza el servidor en el contenedor con `docker exec -i`. Por eso *VS Code* se abre de forma normal: no hace falta conectarlo al contenedor ni instalar una extensión de *DuckDB*.
+
+    Necesitas *VS Code* actualizado y haber [iniciado sesión en *Copilot*](https://code.visualstudio.com/docs/copilot/setup), desde *Sign In* en la barra de título. Si tu cuenta no tiene un plan, se activa el gratuito, que incluye una cantidad limitada de uso al mes.
+
+    **Crear la configuración**
+
+    1. En la carpeta del *stack*, crea `workspace/sdd/mcp-duckdb` y ábrela en *VS Code* con *File → Open Folder*. Abre esa carpeta y no el *stack* completo, porque la configuración se busca en la raíz de la carpeta abierta.
+    2. Cuando pregunte si confías en los autores de los ficheros, responde que sí. En el modo restringido, el servidor no arranca.
+    3. Crea en esa carpeta el fichero `.mcp.json`, con el punto delante:
+
+        ```json
+        {
+          "mcpServers": {
+            "duckdb": {
+              "type": "stdio",
+              "command": "docker",
+              "args": [
+                "exec", "-i", "iabd-de-sdd",
+                "uvx", "mcp-server-motherduck==1.1.1",
+                "--db-path", "/workspace/notebooks/proyecto/retail.duckdb",
+                "--init-sql", "SET enable_external_access = false"
+              ],
+              "tools": ["*"]
+            }
+          }
+        }
+        ```
+
+        La línea `tools` indica que el asistente puede usar todas las herramientas del servidor.
+
+    **Comprobar la conexión**
+
+    1. Abre la paleta de comandos con ++ctrl+shift+p++ (++cmd+shift+p++ en *macOS*) y ejecuta *Chat: Open Customizations*.
+    2. Entra en *MCP Servers*. Debe aparecer `duckdb` y estar activado.
+    3. Si no arranca, abre su menú *...* y elige *Show Output* para leer el error. Cuando lo corrijas, usa *Restart Server* en ese mismo menú.
+
+    **Preguntar**
+
+    1. Abre el chat y crea una conversación con *New Chat* (*+*).
+    2. En el desplegable *Session Target*, elige *Copilot*.
+    3. Comprueba que el selector de permisos del cuadro de texto está en *Manual permissions*, que es el valor inicial. Así te preguntará antes de actuar.
+    4. Escribe la pregunta del paso 5. Cuando quiera usar una herramienta de `duckdb`, revisa el SQL y pulsa *Allow Once* para permitir solo esa llamada, o *Skip* para rechazarla.
+    5. Despliega la llamada en la conversación para ver la consulta y las filas que ha recibido. Si no hay ninguna llamada a `duckdb`, el asistente ha respondido sin consultar la base de datos.
+
+    !!! note "Si encuentras ejemplos con .vscode/mcp.json"
+        Es el formato anterior de *VS Code*, que usa la clave `servers` en lugar de `mcpServers`. *Copilot* no lee ese fichero directamente, así que usa `.mcp.json`. Las diferencias están en su [referencia de configuración](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+
+=== "Claude Code"
+
+    Aquí también se ejecuta el asistente en tu equipo y el servidor en el contenedor, unidos por `docker exec -i`.
 
     1. Crea un fichero `.mcp.json` en la raíz de la carpeta desde la que trabajas:
 
@@ -159,7 +268,7 @@ El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `d
               "type": "stdio",
               "command": "docker",
               "args": [
-                "exec", "-i", "iabd-de-lab",
+                "exec", "-i", "iabd-de-sdd",
                 "uvx", "mcp-server-motherduck==1.1.1",
                 "--db-path", "/workspace/notebooks/proyecto/retail.duckdb",
                 "--init-sql", "SET enable_external_access = false"
@@ -169,8 +278,8 @@ El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `d
         }
         ```
 
-    2. Abre esa carpeta con *Claude Code* o con *VS Code* y acepta el servidor cuando te pregunte si confías en él.
-    3. Comprueba que está conectado. En *Claude Code*, con la orden `/mcp`. En *VS Code*, con *Chat: Open Customizations* de la paleta de comandos, en el apartado *MCP Servers*.
+    2. Abre *Claude Code* en esa carpeta y acepta el servidor cuando te pregunte si confías en él.
+    3. Comprueba con la orden `/mcp` que está conectado.
 
 Si usas otro asistente, busca en su documentación dónde se configuran los servidores MCP locales (también llamados *stdio*). La orden y los argumentos son los mismos.
 
@@ -184,7 +293,7 @@ Calcúlalo a partir de las líneas de pedido, sin usar la tabla referencia,
 y muéstrame la consulta que has ejecutado.
 ```
 
-El asistente pedirá permiso antes de usar cada herramienta. Lee el SQL antes de aceptarlo y, mientras lo pruebas, no elijas la opción de permitir siempre.
+El asistente pedirá permiso antes de usar cada herramienta. Lee el SQL antes de aceptarlo y, mientras lo pruebas, no elijas la opción de permitir siempre. Si *OpenCode* te pide permiso para usar el terminal, recházalo y recuérdale que use las herramientas de `duckdb`.
 
 El resultado debe coincidir con la tabla `referencia` que calculaste en la sesión 2, cuyo total es 34.322.619,93. Si no coincide, revisa las combinaciones de la consulta.
 
@@ -204,7 +313,7 @@ Invalid Input Error: Cannot execute statement of type "DELETE" on database "reta
 
 ## Qué datos salen de tu equipo
 
-El fichero no se sube a ningún sitio, pero el resultado de cada consulta se envía al proveedor del modelo como parte de la conversación. Si el asistente ejecuta `FROM customers LIMIT 100`, esas cien filas salen de tu equipo.
+El fichero no se sube a ningún sitio, pero el resultado de cada consulta se envía al proveedor del modelo como parte de la conversación. Si el asistente ejecuta `FROM customers LIMIT 100`, esas cien filas salen de tu equipo. Ocurre igual con los modelos gratuitos de *OpenCode*, así que revisa sus condiciones de uso. En el plan gratuito de *Copilot*, el uso de tus datos para mejorar el producto está activado por defecto y se cambia en *Copilot Settings*, en *GitHub*. Los resultados solo se quedan en tu equipo si el modelo también está en él, por ejemplo con *Ollama*.
 
 Con `retail_db` no hay problema, porque los datos son ficticios. No conectes de esta forma una base de datos con datos personales, como un listado de alumnado, sin seudonimizarla antes y sin comprobar qué permite tu centro.
 
@@ -214,7 +323,7 @@ El servidor devuelve como máximo 1.024 filas por consulta. Puedes reducirlas a�
 
 Para consultar otra base de datos, cambia la ruta de `--db-path`. Debe estar dentro de `/workspace`, que es la carpeta `workspace` del *stack* en tu equipo.
 
-Si necesitas tener dos bases de datos a la vez, añade otra entrada dentro de `mcpServers` con un nombre distinto.
+Si necesitas tener dos bases de datos a la vez, añade otra entrada con un nombre distinto junto a `duckdb`. En *OpenCode*, añade también su regla en `permissions`.
 
 !!! example "Para ir más allá"
     El asistente solo conoce los nombres de las tablas y de las columnas. Desde un cuaderno, documenta con [`COMMENT ON`](https://duckdb.org/docs/1.5/sql/statements/comment_on) qué significa `order_status` y qué pedidos cuentan como venta. El servidor envía esos comentarios al asistente. Cierra la conexión, repite las preguntas en una conversación nueva y compara las respuestas.
@@ -223,9 +332,10 @@ Si necesitas tener dos bases de datos a la vez, añade otra entrada dentro de `m
 
 | Qué ocurre | Qué revisar |
 | --- | --- |
-| El servidor aparece como desconectado | Que `lab` esté arrancado (`docker compose ps`) y que `uv` siga instalado (paso 1) |
+| El servidor aparece como desconectado | Que `sdd` esté arrancado (`docker compose ps`) y que `uv` esté instalado (paso 1). Si es la primera vez, repite el paso 2 para que descargue los paquetes antes de abrir el asistente |
+| *OpenCode* sigue mostrando `No MCP servers configured` | Que estés en la carpeta de `opencode.json` y que el servidor esté dentro de `mcp.servers`. En la versión 1 de *OpenCode* iba directamente en `mcp`, y muchos ejemplos de internet siguen así |
 | `Could not set lock on file` | Un cuaderno tiene el fichero abierto para escribir. Ejecuta `con.close()` o reinicia el *kernel* |
-| `spawn docker ENOENT` | El asistente no encuentra `docker`. Escribe su ruta completa en `command`: la obtienes con `where docker` en el símbolo del sistema de *Windows* y con `which docker` en *macOS* y *Linux* |
+| `spawn docker ENOENT` | *Claude Desktop* o *VS Code* no encuentran `docker`. Escribe su ruta completa en `command`: la obtienes con `where docker` en el símbolo del sistema de *Windows* y con `which docker` en *macOS* y *Linux* |
 | *Claude Desktop* no muestra el servidor | Que el JSON sea válido y que hayas cerrado la aplicación por completo. En algunas instalaciones de *Windows* se ha notificado que [*Edit Config* abre un fichero distinto del que lee la aplicación](https://github.com/anthropics/claude-code/issues/26073) |
 
 El error se puede ver al repetir el paso 2, sin `2>/dev/null`, y en los registros del asistente. Los de *Claude Desktop* están en ficheros `mcp-server-duckdb.log`.
