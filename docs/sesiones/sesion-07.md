@@ -191,18 +191,13 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
         PERFIL = "/workspace/dbt/iabd"
         ```
 
-    1. La tarea `extraer` lanza `carga.py`. El *script* busca sus credenciales y su base de datos en la carpeta desde la que se ejecuta, así que hay que indicarla en `cwd`. Las dos variables de entorno reducen la memoria que necesita *dlt*: carga ficheros más pequeños y de uno en uno. Sin ellas, la tarea puede superar el límite del contenedor de *Airflow* y terminar con `return code -9`:
+    1. La tarea `extraer` lanza `carga.py`. El *script* busca sus credenciales y su base de datos en la carpeta desde la que se ejecuta, así que hay que indicarla en `cwd`:
 
         ```python
         extraer = BashOperator(
             task_id="extraer",
             bash_command="$ELT_BIN/python carga.py",
             cwd=PROYECTO,
-            env={
-                "NORMALIZE__DATA_WRITER__FILE_MAX_ITEMS": "20000",
-                "LOAD__WORKERS": "1",
-            },
-            append_env=True,
         )
         ```
 
