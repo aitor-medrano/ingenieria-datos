@@ -187,4 +187,4 @@ Ejecútala y compara el resultado con el del [caso 1](https://aitor-medrano.gith
     - Usar `LAG` sin `ORDER BY` dentro de la ventana.
     - Entregar una consulta generada con IA sin haberla contrastado.
 
-    Para cerrar la semana 1, elige una de las actividades de estas dos sesiones, adáptala a tu módulo y anota qué RA y CE evaluarías con ella.
+    (opcional) Para cerrar la semana 1, elige una de las actividades de estas dos sesiones, adáptala a tu módulo y anota qué RA y CE evaluarías con ella.
