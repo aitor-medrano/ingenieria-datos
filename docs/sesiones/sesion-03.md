@@ -38,8 +38,9 @@ La sesión está planificada para 3h de duración, con tiempo para la lectura y 
 | 35 min | De OLTP a OLAP, los cuatro pasos de Kimball y el grano |
 | 45 min | Dimensiones, tabla de hechos y esquema en estrella |
 | 30 min | Dimensiones que cambian: SCD tipo 1 y tipo 2 |
-| 55 min | Actividad |
-| 15 min | ¿Y con IA? |
+| 70 min | Actividad |
+
+La cápsula [¿Y con IA?](../ia/sesion-03.md) es opcional y no cuenta en las 3 h.
 
 ## Antes de empezar
 
@@ -131,40 +132,8 @@ con.sql("SHOW TABLES").show()
     - Crea [`dim_fecha`](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y averigua qué día de la semana se ingresa más.
     - Construye `dim_cliente_hist` con el [histórico de clientes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales). Compara los ingresos de cada provincia según dónde vivía el cliente al comprar y según dónde vive ahora. ¿Cambia el total? ¿Qué provincia varía más?
 
-## ¿Y con IA?
-
-### Qué se hace hoy
-
-A partir de las tablas de origen, un asistente propone un esquema en estrella en segundos. Es un buen primer borrador y sirve para comparar alternativas. Lo que no puede decidir es el grano, porque depende de las preguntas que quiera hacer el negocio, ni qué cambios de un cliente merece la pena conservar.
-
-### Pruébalo
-
-Dale a tu asistente los nombres de las seis tablas y sus columnas, y pídele:
-
-```text
-Diseña un esquema en estrella para analizar las ventas de esta tienda.
-Indica el grano de cada tabla de hechos, sus métricas y sus dimensiones.
-Quiero poder consultar las ventas según la provincia en la que vivía el
-cliente cuando compró.
-```
-
-Después, discútelo con él. Pregúntale qué preguntas no se podrían responder con ese grano.
-
-### Qué revisar
-
-- ¿Ha declarado el grano con una frase del negocio, como "una línea de un pedido"? Si propone una fila por pedido, ya no podrás analizar los productos.
-- ¿Ha añadido el total del pedido a la tabla de líneas? Se repetiría en cada línea y, al sumarlo, los ingresos pasarían de 34,3 a 125,7 millones.
-- ¿Ha elegido una SCD tipo 2 para la provincia? Si lo ha hecho, comprueba cómo enlaza las ventas. Al combinar solo por el identificador del cliente, sin las fechas de vigencia, las ventas de quien se ha mudado se cuentan varias veces. Con `dim_cliente_hist`, la dimensión que se construye en [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales):
-
-    ```sql
-    SELECT count(*) AS lineas, round(sum(f.importe), 2) AS importe
-    FROM fact_ventas f
-    JOIN dim_cliente c      ON c.cliente_sk = f.cliente_sk
-    JOIN dim_cliente_hist h ON h.cliente_id = c.cliente_id;
-    -- 186186   37107714.09
-    ```
-
-    Si añadimos `AND f.fecha_id BETWEEN h.valido_desde AND h.valido_hasta`, volvemos a tener 172.198 líneas y 34.322.619,93.
+!!! example "¿Y con IA? (opcional, 15-20 min)"
+    Pide a un asistente que diseñe el esquema en estrella y discute con él el grano que propone. Está en la cápsula [Discutir un modelo con un asistente](../ia/sesion-03.md).
 
 ## En tu aula
 

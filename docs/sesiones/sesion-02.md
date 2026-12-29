@@ -38,8 +38,9 @@ La sesión está planificada para 3h de duración, con tiempo para la lectura y 
 | 45 min | DuckDB: cuándo basta con él, carga de datos y SQL amigable |
 | 30 min | Agrupar y combinar: agregaciones y CTE |
 | 35 min | Funciones de ventana: *ranking* y desplazamiento |
-| 55 min | Actividad |
-| 15 min | ¿Y con IA? |
+| 70 min | Actividad |
+
+La cápsula [¿Y con IA?](../ia/sesion-02.md) es opcional y no cuenta en las 3 h.
 
 ## Antes de empezar
 
@@ -53,15 +54,15 @@ Para la actividad necesitas los seis ficheros *Parquet* que guardaste en la [act
 
 ## Orden de lectura
 
-Igual que en la sesión 1, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después.
+Igual que en la sesión 1, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después. En la columna "Cuaderno" tienes todo el código de los apuntes, para seguir la sesión sin copiar y pegar.
 
 Comenzaremos con un caso que no cabe en una hoja de cálculo, para entender qué aporta *DuckDB* y cuándo basta con él. A continuación, veremos cómo carga datos desde ficheros y desde *MySQL*, que es lo que hicimos en la sesión anterior, cómo guarda las tablas en disco y qué atajos añade a SQL. Con esa base, combinaremos y agregaremos tablas, comprobando siempre qué le ocurre al número de filas, y ordenaremos las consultas largas mediante CTE. Finalmente, pasaremos a las funciones de ventana, que permiten comparar cada fila con su grupo sin perder el detalle.
 
-| Apuntes | En la sesión | Para profundizar |
-| --- | --- | --- |
-| [SQL analítico: DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#duckdb) | [Caso 0](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-0-cuando-los-datos-no-caben-en-excel), [primeros pasos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#primeros-pasos), [cargando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), [guardando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#guardando-datos) y [SQL amigable](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sql-amigable) | [Ficheros grandes](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) |
-| [Agrupar y combinar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-2-agrupar-y-combinar) | [Combinaciones y agregaciones](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#combinaciones-y-agregaciones) y [CTE](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cte) | [Agregaciones multinivel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregaciones-multinivel) y [pivotar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#pivotar) |
-| [Funciones de ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-3-funciones-de-ventana) | [Sintaxis](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sintaxis), [*ranking*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#funciones-de-ranking) y [desplazamiento](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#desplazamiento) | [Agregados como ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregados-como-ventana) y [caso 1: analítica de ventas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) |
+| Apuntes | En la sesión | Para profundizar | Cuaderno |
+| --- | --- | --- | --- |
+| [SQL analítico: DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#duckdb) | [Caso 0](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-0-cuando-los-datos-no-caben-en-excel), [primeros pasos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#primeros-pasos), [cargando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), [guardando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#guardando-datos) y [SQL amigable](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sql-amigable) | [Ficheros grandes](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | [sql-analitico.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/sql-analitico.ipynb) |
+| [Agrupar y combinar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-2-agrupar-y-combinar) | [Combinaciones y agregaciones](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#combinaciones-y-agregaciones) y [CTE](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cte) | [Agregaciones multinivel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregaciones-multinivel) y [pivotar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#pivotar) | El mismo |
+| [Funciones de ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-3-funciones-de-ventana) | [Sintaxis](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sintaxis), [*ranking*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#funciones-de-ranking) y [desplazamiento](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#desplazamiento) | [Agregados como ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregados-como-ventana) y [caso 1: analítica de ventas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) | El mismo |
 
 ## Ideas clave
 
@@ -137,41 +138,8 @@ for tabla, columna in [("products", "product_price"),
     - Añade a la referencia el porcentaje que supone cada departamento sobre el total, con una única consulta y sin escribir el total a mano.
     - ¿Cuántos productos del catálogo no se han vendido nunca?
 
-## ¿Y con IA?
-
-### Qué se hace hoy
-
-Traducir una pregunta a SQL (*text-to-SQL*) es uno de los usos más extendidos de la IA en analítica. Se puede hacer copiando el esquema en un asistente o conectándolo a la base de datos mediante MCP, un protocolo abierto que le permite consultar las tablas y ejecutar él mismo el SQL. DuckDB tiene un [servidor MCP](https://github.com/motherduckdb/mcp-server-motherduck) que trabaja con ficheros locales y, por defecto, en modo de solo lectura. Si quieres montarlo con los ficheros del proyecto, sigue la página extra [Consultar DuckDB desde un asistente con MCP](../extras/mcp-duckdb.md).
-
-El asistente suele acertar con la sintaxis. Lo que no conoce es el negocio: qué cuenta como venta, qué estados de pedido se descartan o qué mes está incompleto.
-
-### Pruébalo
-
-Dale a tu asistente los nombres de las seis tablas y sus columnas, sin explicarle nada más, y pídele:
-
-```text
-Escribe una consulta para DuckDB que calcule los ingresos de cada mes y su
-variación porcentual respecto al mes anterior.
-```
-
-Ejecútala y compara el resultado con el del [caso 1](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) de los apuntes.
-
-### Qué revisar
-
-- ¿Qué pedidos ha contado como venta? Si se suman todos, los ingresos son de 34,3 millones. Si solo contamos los completados y cerrados, se quedan en 15 millones. Las dos consultas funcionan, pero responden a preguntas distintas:
-
-    ```sql
-    SELECT round(sum(oi.order_item_subtotal), 2) AS todos,
-           round(sum(oi.order_item_subtotal)
-                 FILTER (o.order_status IN ('COMPLETE', 'CLOSED')), 2) AS cobrados
-    FROM orders o
-    JOIN order_items oi ON oi.order_item_order_id = o.order_id;
-    -- todos: 34322619.93   cobrados: 15012982.48
-    ```
-
-- ¿Te ha avisado de lo que ha supuesto o lo has descubierto tú?
-- ¿Ha tenido en cuenta que el primer mes solo tiene datos desde el día 25 y el último, hasta el 24?
-- Escribe la comprobación que le pedirías a tu alumnado antes de aceptar la consulta.
+!!! example "¿Y con IA? (opcional, 15-20 min)"
+    Pide a un asistente la evolución mensual de los ingresos y averigua qué pedidos ha contado como venta. Está en la cápsula [Preguntar a los datos en lenguaje natural](../ia/sesion-02.md).
 
 ## En tu aula
 

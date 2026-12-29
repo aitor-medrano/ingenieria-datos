@@ -31,6 +31,18 @@ nav = [
     { "9. Spark: fundamentos, DataFrames y fuentes" = "sesiones/sesion-09.md" },
     { "10. Medallion con Spark" = "sesiones/sesion-10.md" },
   ] },
+  { "¿Y con IA?" = [
+    { "1. Qué datos puedo darle a un asistente" = "ia/sesion-01.md" },
+    { "2. Preguntar a los datos en lenguaje natural" = "ia/sesion-02.md" },
+    { "3. Discutir un modelo con un asistente" = "ia/sesion-03.md" },
+    { "4. Organizar el lago con ayuda de un asistente" = "ia/sesion-04.md" },
+    { "5. Un pipeline de dlt escrito por un asistente" = "ia/sesion-05.md" },
+    { "6. Pruebas de dbt escritas por un asistente" = "ia/sesion-06.md" },
+    { "7. Un DAG escrito por un asistente" = "ia/sesion-07.md" },
+    { "8. Qué permisos le doy a un agente" = "ia/sesion-08.md" },
+    { "9. Traducir SQL a PySpark y comprobarlo" = "ia/sesion-09.md" },
+    { "10. Un agente que construye el pipeline" = "ia/sesion-10.md" },
+  ] },
   { "Extras" = [
     { "Consultar DuckDB desde un asistente con MCP" = "extras/mcp-duckdb.md" },
   ] },

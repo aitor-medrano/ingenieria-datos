@@ -13,7 +13,7 @@ Cada página de apuntes está organizada de la misma manera: explicaciones con e
 
 Por ello, en cada sesión, se enlazan los apartados de los apuntes que se van a cubrir, aunque siempre que se pueda, conviene leerlos todos para tener una visión completa de la sesión y del curso.
 
-Finalmente, hemos añadido un apartado *¿Y con IA?* que plantea qué uso se puede hacer con *IA* en cada sesión, y que puede servir de inspiración para trasladar los contenidos del curso al aula.
+Finalmente, cada sesión tiene una cápsula opcional, *¿Y con IA?*, de 15-20 minutos, que plantea qué uso se puede hacer con *IA* de lo que se ha visto en ella. No cuenta en la duración de la sesión. Están reunidas en su propio apartado del menú, y pueden servir de inspiración para trasladar los contenidos del curso al aula.
 
 ## Objetivos
 

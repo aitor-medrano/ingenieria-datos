@@ -15,7 +15,7 @@ Al terminar la sesión, serás capaz de:
 - Arrancar, comprobar, parar y reiniciar una receta del stack, y resolver los fallos más habituales.
 - Situar cada herramienta del curso en una fase del ciclo de vida del dato.
 - Explicar la diferencia entre ETL y ELT.
-- Comprobar si dos orígenes contienen los mismos datos
+- Comprobar si dos orígenes contienen los mismos datos.
 - Elegir entre CSV, JSON y Parquet según el uso que se le vaya a dar al dato.
 - Leer datos de MySQL y de CSV, y guardarlos en Parquet con DuckDB desde Python.
 - Identificar los datos personales de un origen y decidir cuáles se pueden compartir.
@@ -42,8 +42,9 @@ La sesión está planificada para 3h de duración, con tiempo para la lectura y 
 | 30 min | Stack Docker: recetas, prueba de humo y fallos típicos |
 | 25 min | Ciclo de vida del dato, ETL frente a ELT y arquitecturas |
 | 50 min | Formatos: filas frente a columnas, Parquet y compresión |
-| 60 min | Actividad |
-| 15 min | ¿Y con IA? |
+| 75 min | Actividad |
+
+La cápsula [¿Y con IA?](../ia/sesion-01.md) es opcional y no cuenta en las 3 h.
 
 ## Antes de empezar
 
@@ -69,7 +70,7 @@ A continuación, se indican los apartados de los apuntes que se van a cubrir en 
 
 Comenzaremos con el stack para ponerlo en marcha y entender cómo está montado el entorno. A continuación, conoceremos el ciclo de vida del dato, incidiendo en las diferentes fases, destacando el cambio de paradigma de ETL hacia ELT y el uso de arquitecturas de un solo nodo para procesar grandes volúmenes de datos. Una vez que ya tenemos el *stack* funcionando y conocemos el ciclo de vida del dato, volveremos al *stack* para concretar en tecnologías y contenedores los elementos que hemos visto en el ciclo de vida del dato. Finalmente, pasaremos a los formatos de datos, comparando CSV, JSON y *Parquet*, y viendo cómo se leen y escriben con *DuckDB* desde *Python*.
 
-| Apuntes | En la sesión | Para profundizar | Cuaderno
+| Apuntes | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
 | [Stack Docker](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html) | [Recetas](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#recetas) y [pruebas de humo](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#pruebas-de-humo) | | |
 | [Ciclo de vida del dato](https://aitor-medrano.github.io/iabd/de/ciclo.html) | [Fases](https://aitor-medrano.github.io/iabd/de/ciclo.html#fases-del-ciclo-de-vida), [ETL vs ELT](https://aitor-medrano.github.io/iabd/de/ciclo.html#etl-vs-elt) y [lakehouse de nodo único](https://aitor-medrano.github.io/iabd/de/ciclo.html#arquitectura-de-referencia-lakehouse-de-nodo-unico) | [Arquitecturas de datos](https://aitor-medrano.github.io/iabd/de/ciclo.html#arquitecturas-de-datos) y [estado de la industria](https://aitor-medrano.github.io/iabd/de/ciclo.html#estado-actual-de-la-industria) | |
@@ -91,10 +92,11 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 5. Un único equipo basta para la mayoría de los volúmenes con los que trabajan las empresas. Distribuir es una decisión, no el punto de partida.
 6. CSV y JSON sirven para intercambiar datos. *Parquet* sirve para analizarlos: guarda el esquema, comprime por columnas y permite leer solo lo necesario.
 7. Seudonimizar no es anonimizar. Si alguien puede reconstruir la correspondencia, el dato sigue siendo personal.
+8. A un asistente de IA se le pasa el esquema de los datos, no filas con datos personales. Para ayudarnos con el código, casi siempre le basta.
 
 ## Actividad de la sesión
 
-Empezamos el proyecto del curso: vamos a construir la plataforma de datos de `retail_db`, una tienda de artículos deportivos. Antes de construir nada hay que conocer los orígenes. La tienda guarda sus datos en *MySQL*, y además nos ha pasado una copia en CSV. Y llega la primera pregunta que queremos resolver ¿Son los mismos datos?
+Empezamos el proyecto del curso: vamos a construir la plataforma de datos de `retail_db`, una tienda de artículos deportivos. Antes de construir nada hay que conocer los orígenes. La tienda guarda sus datos en *MySQL*, y además nos ha pasado una copia en CSV. Y llega la primera pregunta que queremos resolver: ¿son los mismos datos?
 
 Crea el cuaderno `/workspace/notebooks/sesion-01.ipynb` y conéctate a los dos orígenes. *DuckDB* puede [leer directamente de *MySQL*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), como veremos con más detalle en la sesión 2:
 
@@ -161,52 +163,13 @@ con.sql(f"""
     - Compara el resto de tablas con `EXCEPT`. Cuatro son idénticas y en `products` no coincide ninguna fila. Además del precio, hay otra columna que cambia. ¿Cuál es?
     - Prepara una versión de los clientes que se pueda compartir, tal como se explica en [Seudonimizar al exportar](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar).
 
-## ¿Y con IA?
-
-### Qué se hace hoy
-
-Los modelos de lenguaje ya no aparecen solo al final del ciclo, en forma de chatbot. Generan datos de prueba, extraen información de documentos durante la ingesta, escriben transformaciones y consultan los datos en nombre de una persona. Los apuntes recogen un ejemplo de cada fase en [LLMs everywhere](https://aitor-medrano.github.io/iabd/de/ciclo.html#llms-everywhere).
-
-Esto abre una pregunta que conviene resolver desde el primer día: qué datos podemos enviar a un asistente. Para pedir ayuda con el código casi nunca necesita las filas. Le basta con el esquema.
-
-### Pruébalo
-
-Obtén el esquema del fichero de clientes:
-
-```python
-con.sql(f"DESCRIBE FROM '{ORIGEN}/retail_db_customers.csv'").show()
-```
-
-Pégalo en tu asistente (*Claude*, *ChatGPT*, *Gemini*, ...), sin ninguna fila, junto con esta petición:
-
-```text
-Este es el esquema de una tabla de clientes. Quiero compartirla con otro
-departamento para analizar las ventas por zona. Clasifica cada columna como
-identificador directo, identificador indirecto o dato no personal, y propón
-qué hacer con cada una. Justifica cada decisión.
-```
-
-Compara su propuesta con lo que has anotado en la ficha del origen.
-
-### Qué revisar
-
-- ¿Llama anonimizar a lo que es seudonimizar? Aplicar un *hash* al identificador no convierte el dato en anónimo.
-- ¿Propone un *hash* sin *salt*? Los identificadores son números consecutivos, así que basta con probarlos todos para deshacerlo, como se demuestra en [los apuntes](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar).
-- ¿Trata el código postal como identificador indirecto? En nuestros datos hay tres códigos postales con un único cliente:
-
-    ```python
-    con.sql("""
-        SELECT customer_zipcode, count(*) AS total
-        FROM tienda.customers
-        GROUP BY ALL
-        HAVING total = 1
-    """).show()
-    ```
+!!! example "¿Y con IA? (opcional, 15-20 min)"
+    Pide a un asistente que clasifique las columnas de la tabla de clientes y comprueba si distingue entre anonimizar y seudonimizar. Está en la cápsula [Qué datos puedo darle a un asistente](../ia/sesion-01.md).
 
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.ETL01 (a, e), RA.ETL06 (b, c, d), RA.ETL07 (b, c, e) y RA.BDA01 (c).
+    - RA y CE: RA.ETL01 (a, e), RA.ETL06 (b, c, d), RA.ETL07 (b, c, e) y RA.BDA01 \(c).
     - Secuenciación: con el alumnado, estos contenidos ocupan unas 8 h, 4 h de ciclo de vida y 4 h de formatos. Reserva además tiempo para instalar el stack.
     - Actividades para el alumnado: las del [ciclo de vida](https://aitor-medrano.github.io/iabd/de/ciclo.html#actividades) y las de [formatos](https://aitor-medrano.github.io/iabd/de/formatos.html#actividades).
 

@@ -1,6 +1,6 @@
 # Consultar DuckDB desde un asistente con MCP
 
-En la [sesión 2](../sesiones/sesion-02.md#y-con-ia) copiábamos el esquema de las tablas en un asistente de IA y ejecutábamos nosotros la consulta que nos proponía. En esta página conectamos el asistente a nuestra base de datos, para que consulte las tablas y ejecute él mismo el SQL.
+En la cápsula [¿Y con IA? de la sesión 2](../ia/sesion-02.md) copiábamos el esquema de las tablas en un asistente de IA y ejecutábamos nosotros la consulta que nos proponía. En esta página conectamos el asistente a nuestra base de datos, para que consulte las tablas y ejecute él mismo el SQL.
 
 Es un contenido extra: ninguna sesión depende de él.
 
