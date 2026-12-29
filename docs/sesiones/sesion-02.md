@@ -100,29 +100,38 @@ for tabla, columna in [("products", "product_price"),
 
 1. Calcula los ingresos por departamento y guárdalos en una tabla llamada `referencia`, con las columnas `departamento` e `ingresos`. Tendrás que combinar cuatro tablas. Al final del bloque tienes el resultado que deberías obtener:
 
-    ```sql
-    CREATE OR REPLACE TABLE referencia AS
-    SELECT ...
-    ...
-    -- ┌──────────────┬───────────────┐
-    -- │ departamento │   ingresos    │
-    -- │   varchar    │ decimal(38,2) │
-    -- ├──────────────┼───────────────┤
-    -- │ Fan Shop     │   17107765.88 │
-    -- │ Apparel      │    7323700.20 │
-    -- │ Golf         │    4609028.22 │
-    -- │ Footwear     │    4006498.77 │
-    -- │ Outdoors     │     995582.72 │
-    -- │ Fitness      │     280044.14 │
-    -- └──────────────┴───────────────┘
+    ```python
+    con.sql("""
+        CREATE OR REPLACE TABLE referencia AS
+        ...
+    """)
+    con.sql("FROM referencia ORDER BY ingresos DESC").show()
+    # ┌──────────────┬───────────────┐
+    # │ departamento │   ingresos    │
+    # │   varchar    │ decimal(38,2) │
+    # ├──────────────┼───────────────┤
+    # │ Fan Shop     │   17107765.88 │
+    # │ Apparel      │    7323700.20 │
+    # │ Golf         │    4609028.22 │
+    # │ Footwear     │    4006498.77 │
+    # │ Outdoors     │     995582.72 │
+    # │ Fitness      │     280044.14 │
+    # └──────────────┴───────────────┘
     ```
 
-2. Antes de dar por bueno el resultado, comprueba que la suma de todos los departamentos coincide con el total de `order_items`. En la sesión 1 vimos que hay productos con una categoría que no existe. ¿Por qué no han afectado al total? ¿Qué pasaría si mañana se vendiera uno de ellos?
+2. Antes de dar por bueno el resultado, comprueba que la suma de todos los departamentos coincide con el total de `order_items`.
 
-3. Guarda la referencia en un fichero. En las próximas sesiones cambiaremos de herramienta varias veces, y siempre comprobaremos que el resultado es este:
+    1. ¿Coinciden? ¿Por qué?
+
+    1. En la sesión 1 vimos que hay productos con una categoría que no existe. ¿Por qué no han afectado al total?
+
+    1. ¿Qué pasaría si mañana se vendiera uno de esos productos? ¿Preferirías que la consulta lo descartara o que lo mostrara aparte? Justifica la respuesta.
+
+3. Guarda la referencia en un fichero y muestra su contenido. En las próximas sesiones cambiaremos de herramienta varias veces, y siempre comprobaremos que el resultado es este:
 
     ```python
     con.sql(f"COPY referencia TO '{PROYECTO}/referencia.parquet'")
+    con.sql(f"SELECT count(*) AS filas, sum(ingresos) AS total FROM '{PROYECTO}/referencia.parquet'").show()
     ```
 
 4. Obtén los tres clientes con más ingresos mediante `rank()` y `QUALIFY`. ¿Obtendrías lo mismo con `ORDER BY` y `LIMIT 3`? ¿En qué caso no?
@@ -135,8 +144,32 @@ for tabla, columna in [("products", "product_price"),
     - Qué correcciones hemos aplicado a los datos en crudo.
 
 !!! abstract "Para ir más allá"
-    - Añade a la referencia el porcentaje que supone cada departamento sobre el total, con una única consulta y sin escribir el total a mano.
+    - Muestra `referencia` con el porcentaje que supone cada departamento sobre el total, con una única consulta y sin escribir el total a mano.
+
+        ```sql
+        -- ┌──────────────┬───────────────┬────────────┐
+        -- │ departamento │   ingresos    │ porcentaje │
+        -- │   varchar    │ decimal(38,2) │   double   │
+        -- ├──────────────┼───────────────┼────────────┤
+        -- │ Fan Shop     │   17107765.88 │       49.8 │
+        -- │ Apparel      │    7323700.20 │       21.3 │
+        -- │ Golf         │    4609028.22 │       13.4 │
+        -- │ Footwear     │    4006498.77 │       11.7 │
+        -- │ Outdoors     │     995582.72 │        2.9 │
+        -- │ Fitness      │     280044.14 │        0.8 │
+        -- └──────────────┴───────────────┴────────────┘
+        ```
+
     - ¿Cuántos productos del catálogo no se han vendido nunca?
+
+        ```sql
+        -- ┌────────────┬──────────┐
+        -- │ sin_ventas │ catalogo │
+        -- │   int64    │  int64   │
+        -- ├────────────┼──────────┤
+        -- │       1245 │     1345 │
+        -- └────────────┴──────────┘
+        ```
 
 !!! example "¿Y con IA? (opcional, 15-20 min)"
     Pide a un asistente la evolución mensual de los ingresos y averigua qué pedidos ha contado como venta. Está en la cápsula [Preguntar a los datos en lenguaje natural](../ia/sesion-02.md).
