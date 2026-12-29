@@ -46,15 +46,6 @@ uv --version
 
 Tu versión puede ser posterior. Las órdenes de los dos apartados siguientes se ejecutan en este mismo terminal, dentro del contenedor.
 
-!!! note "Si no encuentra uv"
-    Tu imagen es anterior a que se añadiera `uv`. Sal del contenedor con `exit`, actualiza el *stack* y vuelve a construirla:
-
-    ```bash
-    git pull
-    docker compose build sdd
-    docker compose --profile sdd up -d
-    ```
-
 ## 2. Probar el servidor sin el asistente
 
 Antes de configurar el asistente, comprobamos que el servidor funciona. Así, si después algo falla, sabremos que el problema está en la configuración.
@@ -65,9 +56,11 @@ Guarda en una variable la orden que lanza el servidor:
 SERVIDOR="uvx mcp-server-motherduck==1.1.1 --db-path /workspace/notebooks/proyecto/retail.duckdb"
 ```
 
-Para llamarlo utilizamos la línea de comandos de *FastMCP*, la librería con la que está hecho. Con `list` vemos las herramientas que ofrece:
+Para llamarlo utilizamos la línea de comandos de *FastMCP*, la librería con la que está hecho.
 
-```bash
+Con `list` vemos las herramientas que ofrece:
+
+```bash linenums="1" hl_lines="4 10 14 18"
 uvx fastmcp@4.2.11 list --command "$SERVIDOR" 2>/dev/null
 # Tools (4)
 #
@@ -91,6 +84,9 @@ uvx fastmcp@4.2.11 list --command "$SERVIDOR" 2>/dev/null
 # database/schema are not specified, uses the current database/schema.
 ```
 
+!!! info "Paciencia..."
+    La primera ejecución tarda unos segundos más, porque descarga los paquetes, así que necesita conexión a internet. Después quedan guardados en el volumen del contenedor y se conservan aunque lo elimines con `docker compose down`. Si no aparece nada, quita `2>/dev/null` para ver el error.
+
 El asistente recibirá esta misma lista. Cuando le hagamos una pregunta, consultará primero las tablas y sus columnas, y después escribirá la consulta y la ejecutará con `execute_query`. Podemos hacer esa llamada a mano:
 
 ```bash
@@ -101,7 +97,7 @@ uvx fastmcp@4.2.11 call --command "$SERVIDOR" --target execute_query \
 # }
 ```
 
-La respuesta es un JSON con las columnas, sus tipos y las filas. La primera ejecución tarda unos segundos más, porque descarga los paquetes, así que necesita conexión a internet. Después quedan guardados en el volumen del contenedor y se conservan aunque lo elimines con `docker compose down`. Si no aparece nada, quita `2>/dev/null` para ver el error.
+La respuesta es un JSON con las columnas, sus tipos y las filas. 
 
 ## 3. Limitar lo que puede hacer
 
@@ -115,7 +111,9 @@ uvx fastmcp@4.2.11 call --command "$SERVIDOR" --target execute_query \
 # }
 ```
 
-De la misma forma podría sobrescribir un *Parquet* o leer cualquier fichero del contenedor. Para evitarlo, el parámetro `--init-sql` ejecuta una sentencia al abrir cada conexión, y con ella desactivamos el [acceso externo](https://duckdb.org/docs/1.5/operations_manual/securing_duckdb/overview) de *DuckDB*:
+De la misma forma podría sobrescribir un *Parquet* o leer cualquier fichero del contenedor.
+
+Para evitarlo, el parámetro `--init-sql` ejecuta una sentencia al abrir cada conexión, y con ella desactivamos el [acceso externo](https://duckdb.org/docs/1.5/operations_manual/securing_duckdb/overview) de *DuckDB*:
 
 ```bash
 SERVIDOR="$SERVIDOR --init-sql 'SET enable_external_access = false'"
@@ -146,7 +144,7 @@ Elige la pestaña del asistente que vayas a usar. Con *OpenCode* todo queda dent
 
     2. Crea en ella el fichero `opencode.json`. En tu equipo, la carpeta es `workspace/sdd/mcp-duckdb` dentro del *stack*, así que puedes hacerlo con tu editor:
 
-        ```json
+        ```json title="opencode.json"
         {
           "$schema": "https://opencode.ai/config.json",
           "permissions": [
@@ -184,7 +182,7 @@ Elige la pestaña del asistente que vayas a usar. Con *OpenCode* todo queda dent
 
     El asistente se ejecuta en tu equipo y el servidor, en el contenedor. Los une `docker exec -i`, que lanza el servidor dentro de `sdd` y mantiene abierta la entrada estándar, por la que se comunican.
 
-    1. En los ajustes de la aplicación, entra en *Developer* y pulsa *Edit Config*. La configuración está en el fichero `claude_desktop_config.json`.
+    1. En los ajustes de la aplicación, entra en *Aplicación de escritorio", abajo del todo, tras entrar en "Extensiones"y en "Servidores MCP locales" y pulsa en *Editar configuración*. La configuración está en el fichero `claude_desktop_config.json`.
     2. Añade el servidor. Si el fichero ya tiene contenido, incorpora la clave `mcpServers` sin borrar lo demás:
 
         ```json
@@ -203,8 +201,19 @@ Elige la pestaña del asistente que vayas a usar. Con *OpenCode* todo queda dent
         }
         ```
 
-    3. Cierra la aplicación por completo, también desde el icono de la bandeja del sistema, y vuelve a abrirla.
+    3. Cierra la aplicación por completo, también desde el icono de la bandeja del sistema, y vuelve a abrirla. Si vuelves a entrar en *Gestionar extensiones*, verás que ya aparece `duckdb` en *Servidores MCP locales*:
+
+      <figure markdown="span">
+        ![Servidor MCP local en Claude Desktop](../images/claude-desktop-duckdb.png)
+        <figcaption>Servidor MCP local en Claude Desktop</figcaption>
+      </figure>
+
     4. En el botón *+* del cuadro de texto, dentro de *Connectors*, debe aparecer `duckdb` con sus cuatro herramientas.
+
+      <figure markdown="span">
+        ![Connector DuckDB en Claude Desktop](../images/claude-desktop-duckdb-connector.png)
+        <figcaption>Connector DuckDB en Claude Desktop</figcaption>
+      </figure>
 
 === "VS Code"
 
@@ -293,9 +302,14 @@ Calcúlalo a partir de las líneas de pedido, sin usar la tabla referencia,
 y muéstrame la consulta que has ejecutado.
 ```
 
-El asistente pedirá permiso antes de usar cada herramienta. Lee el SQL antes de aceptarlo y, mientras lo pruebas, no elijas la opción de permitir siempre. Si *OpenCode* te pide permiso para usar el terminal, recházalo y recuérdale que use las herramientas de `duckdb`.
+El asistente pedirá permiso antes de usar cada herramienta. Lee el SQL antes de aceptarlo y, mientras lo pruebas, no elijas la opción de permitir siempre (lo hará cada vez que vaya a ejecutar alguna *tool*). Si *OpenCode* te pide permiso para usar el terminal, recházalo y recuérdale que use las herramientas de `duckdb`.
 
 El resultado debe coincidir con la tabla `referencia` que calculaste en la sesión 2, cuyo total es 34.322.619,93. Si no coincide, revisa las combinaciones de la consulta.
+
+<figure markdown="span">
+  ![Prompt en OpenCode y resultado del MCP de DuckDB](../images/opencode-duckdb.png)
+  <figcaption>Prompt en OpenCode y resultado del MCP de DuckDB</figcaption>
+</figure>
 
 Después, prueba con preguntas menos concretas:
 
