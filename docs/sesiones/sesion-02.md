@@ -134,7 +134,7 @@ for tabla, columna in [("products", "product_price"),
     - Qué hemos contado como ingreso. ¿Incluye los pedidos cancelados?
     - Qué correcciones hemos aplicado a los datos en crudo.
 
-!!! example "Para ir más allá"
+!!! abstract "Para ir más allá"
     - Añade a la referencia el porcentaje que supone cada departamento sobre el total, con una única consulta y sin escribir el total a mano.
     - ¿Cuántos productos del catálogo no se han vendido nunca?
 

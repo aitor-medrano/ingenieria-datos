@@ -162,7 +162,7 @@ con.sql(f"""
     - Qué has guardado en cada zona y quién debería poder leerlo.
     - Los pasos que has dado a mano desde la sesión 1 para llegar hasta aquí. ¿Cuáles tendrías que repetir mañana si entran pedidos nuevos? Es lo que automatizaremos con *dlt*, *dbt* y *Airflow*.
 
-!!! example "Para ir más allá"
+!!! abstract "Para ir más allá"
     - Calcula con `list_objects_v2` cuántos objetos tiene el proyecto en cada zona y cuánto ocupan.
     - Consulta con `head_object` la fecha y el *ETag* de `proyecto/orders.parquet`. Vuelve a subir el mismo fichero y repite la consulta. ¿Qué ha cambiado y qué no? ¿Te serviría para saber si un origen trae datos nuevos?
 

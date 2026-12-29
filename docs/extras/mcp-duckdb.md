@@ -325,7 +325,7 @@ Para consultar otra base de datos, cambia la ruta de `--db-path`. Debe estar den
 
 Si necesitas tener dos bases de datos a la vez, añade otra entrada con un nombre distinto junto a `duckdb`. En *OpenCode*, añade también su regla en `permissions`.
 
-!!! example "Para ir más allá"
+!!! abstract "Para ir más allá"
     El asistente solo conoce los nombres de las tablas y de las columnas. Desde un cuaderno, documenta con [`COMMENT ON`](https://duckdb.org/docs/1.5/sql/statements/comment_on) qué significa `order_status` y qué pedidos cuentan como venta. El servidor envía esos comentarios al asistente. Cierra la conexión, repite las preguntas en una conversación nueva y compara las respuestas.
 
 ## Si algo falla

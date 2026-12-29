@@ -128,7 +128,7 @@ con.sql("SHOW TABLES").show()
     - El grano y las métricas de `fact_ventas`, y cuáles se pueden sumar.
     - De los datos de un cliente, ¿en cuáles conservarías la historia y en cuáles basta con el último valor?
 
-!!! example "Para ir más allá"
+!!! abstract "Para ir más allá"
     - Crea [`dim_fecha`](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y averigua qué día de la semana se ingresa más.
     - Construye `dim_cliente_hist` con el [histórico de clientes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales). Compara los ingresos de cada provincia según dónde vivía el cliente al comprar y según dónde vive ahora. ¿Cambia el total? ¿Qué provincia varía más?
 
