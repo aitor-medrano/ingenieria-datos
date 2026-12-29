@@ -117,14 +117,38 @@ con.sql(f"""
 """)
 ```
 
-1. Investiga la base de datos. ¿Qué tablas hay, cuántas filas tienen y qué restricciones declara MySQL? Mira también los tipos de `order_items`:
+1. Investiga la base de datos.
 
-    ```python
-    con.sql("SHOW TABLES FROM tienda").show()
-    ...
-    ```
+    1. ¿Qué tablas hay, cuántas filas tienen y qué restricciones declara *MySQL*?
 
-    ¿Hay alguna clave ajena? ¿Quién garantiza entonces que cada producto tenga una categoría que existe?
+        ```python
+        con.sql("SHOW TABLES FROM tienda").show()
+        ...
+        ```
+
+    1. Mira también los tipos de `order_items` y sus claves ajenas.
+
+        ```python
+        con.sql("DESCRIBE tienda.order_items").show()
+        ```
+
+    1. Compara lo que has obtenido con lo que responde *MySQL* si le preguntas directamente. Hazlo en un terminal de tu equipo, desde la carpeta del *stack*, y repítelo con la tabla `products`:
+
+        ```bash
+        docker compose exec mysql-retail mysql -u iabd -piabd retail_db -e "SHOW CREATE TABLE order_items"
+        ```
+
+    1. ¿Hay alguna clave ajena? ¿Quién garantiza entonces que cada producto tenga una categoría que existe? Comprueba si se da el caso y cuenta cuántos productos no tienen categoría:
+
+        ```python
+        con.sql("""
+            SELECT count(*) AS sin_categoria
+            FROM tienda.products p
+            LEFT JOIN tienda.categories c
+            ON p.product_category_id = c.category_id
+            WHERE c.category_id IS NULL
+        """).show()
+        ```
 
 2. Compara las líneas de pedido con su CSV. Tienen las mismas filas, pero ¿suman lo mismo?
 
@@ -136,7 +160,9 @@ con.sql(f"""
         """).show()
     ```
 
-    Busca la causa en los tipos del paso 1 y repite la suma con `order_item_subtotal::DECIMAL(10,2)`. ¿Están mal los datos o el tipo con el que se guardaron?
+    1. Busca la causa en los tipos del paso 1 y repite la suma con `order_item_subtotal::DECIMAL(10,2)`.
+
+    1. ¿Están mal los datos o el tipo con el que se guardaron? Justifica la respuesta y decide si lo corregirías en la fase de ingesta o en la de transformación.
 
 3. Guarda las seis tablas en *Parquet*, tal como llegan de MySQL, y compara el tamaño con el de los CSV:
 
@@ -153,13 +179,13 @@ con.sql(f"""
 
     ¿En qué tablas no compensa? No corrijas todavía el tipo de los importes: en ELT, el dato en crudo se guarda como llega y se corrige al transformarlo.
 
-4. Escribe la ficha del origen en una celda *Markdown*. La ampliaremos durante el curso:
+4. Escribe la ficha del origen, que ampliaremos durante el curso, en una celda *Markdown*, con:
     - Tablas, número de filas y clave de cada una.
     - Problemas encontrados y en qué fase del ciclo de vida los corregirías.
     - Columnas con datos personales. ¿Cuáles compartirías con otro departamento y cuáles no?
-    - De los dos orígenes, ¿cuál usarías para cargar los datos cada día?
+    - De los dos orígenes (la base de datos transaccional y los archivos CSV), ¿cuál usarías para cargar los datos cada día?
 
-!!! example "Para ir más allá"
+!!! abstract "Para ir más allá"
     - Compara el resto de tablas con `EXCEPT`. Cuatro son idénticas y en `products` no coincide ninguna fila. Además del precio, hay otra columna que cambia. ¿Cuál es?
     - Prepara una versión de los clientes que se pueda compartir, tal como se explica en [Seudonimizar al exportar](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar).
 
