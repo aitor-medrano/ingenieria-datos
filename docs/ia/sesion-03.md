@@ -15,7 +15,7 @@ A partir de las tablas de origen, un asistente propone un esquema en estrella en
 
 ## Pruébalo
 
-Dale a tu asistente los nombres de las seis tablas y sus columnas, y pídele:
+Descarga [`retail_db.sql`](retail_db.sql){ download="retail_db.sql" }, el esquema de las seis tablas de origen (es el mismo fichero que en la cápsula de la sesión 2). Adjúntalo a tu asistente, o pega su contenido, y pídele:
 
 ```text
 Diseña un esquema en estrella para analizar las ventas de esta tienda.

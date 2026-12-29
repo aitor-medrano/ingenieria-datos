@@ -17,14 +17,18 @@ El asistente suele acertar con la sintaxis. Lo que no conoce es el negocio: qué
 
 ## Pruébalo
 
-Dale a tu asistente los nombres de las seis tablas y sus columnas, sin explicarle nada más, y pídele:
+Descarga [`retail_db.sql`](retail_db.sql){ download="retail_db.sql" }, que contiene las sentencias `CREATE TABLE` de las seis tablas, sin ningún dato. Adjúntalo a tu asistente, o pega su contenido, y pídele lo siguiente sin explicarle nada más:
 
 ```text
 Escribe una consulta para DuckDB que calcule los ingresos de cada mes y su
 variación porcentual respecto al mes anterior.
 ```
 
-Ejecútala y compara el resultado con el del [caso 1](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) de los apuntes.
+Ejecútala en `retail.duckdb` y compara el resultado con el del [caso 1](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) de los apuntes.
+
+!!! tip "Con tus propias bases de datos"
+
+    En DuckDB puedes obtener las sentencias `CREATE TABLE` de cualquier base de datos con `SELECT sql FROM duckdb_tables();`.
 
 ## Qué revisar
 
