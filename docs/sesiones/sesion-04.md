@@ -5,15 +5,15 @@ description: "De HDFS a S3: buckets, claves y prefijos, acceso con Python y Duck
 
 # Sesión 4. Almacenamiento de objetos
 
-En esta sesión sacamos los datos del disco del portátil y los llevamos a un almacén de objetos compatible con S3. Los subimos con Python, los consultamos con DuckDB sin descargarlos y medimos qué ocurre cuando los repartimos en demasiados ficheros.
+En esta sesión sacamos los datos del disco del portátil y los llevamos a un almacén de objetos compatible con *S3*. Los subimos con *Python*, los consultamos con *DuckDB* sin descargarlos y medimos qué ocurre cuando los repartimos en demasiados ficheros.
 
 ## Objetivos
 
 Al terminar la sesión, serás capaz de:
 
-- Explicar qué problema resolvió HDFS y por qué hoy se separan el cómputo y el almacenamiento.
+- Explicar qué problema resolvió *HDFS* y por qué hoy se separan el cómputo y el almacenamiento.
 - Distinguir un objeto de un fichero, y un prefijo de una carpeta.
-- Subir y consultar objetos con `boto3` y DuckDB, sin escribir credenciales en el código.
+- Subir y consultar objetos con `boto3` y *DuckDB*, sin escribir credenciales en el código.
 - Particionar un conjunto de datos y comprobar qué ficheros lee una consulta.
 
 ## Dónde estamos
@@ -34,9 +34,9 @@ La sesión está planificada para 3h de duración, con tiempo para la lectura y 
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 25 min | Del disco a HDFS y de HDFS a los objetos |
-| 40 min | *Buckets*, claves y zonas del lago: subir datos con Python |
-| 40 min | DuckDB sobre S3 y particionado |
+| 25 min | Del disco a *HDFS* y de *HDFS* a los objetos |
+| 40 min | *Buckets*, claves y zonas del lago: subir datos con *Python* |
+| 40 min | *DuckDB* sobre *S3* y particionado |
 | 75 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-04.md) es opcional y no cuenta en las 3 h.
@@ -53,29 +53,29 @@ Entra en la consola, en <http://localhost:9001>, con `minioadmin` y `minioadmin1
 
 Para la actividad necesitas los ficheros *Parquet* de las tres sesiones anteriores, que deben estar en `/workspace/notebooks/proyecto`: las seis tablas de la tienda, `referencia` y las tres tablas de la estrella que guardaste en la [actividad de la sesión 3](sesion-03.md#actividad-de-la-sesion).
 
-!!! info "MinIO y Silo"
-    El servicio se llama `minio`, pero el stack usa Silo, un *fork* que mantiene la misma API. Los apuntes explican [por qué se cambió](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio).
+!!! info "*MinIO* y *Silo*"
+    El servicio se llama `minio`, pero el *stack* usa *Silo*, un *fork* que mantiene la misma API. Los apuntes explican [por qué se cambió](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio).
 
 ## Orden de lectura
 
-Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después.
+Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después. En la columna "Cuaderno" tienes el código de los apuntes, para seguir la sesión sin copiar y pegar.
 
-Comenzaremos con el problema que resolvió HDFS, repartir los datos entre varias máquinas, y con los motivos por los que hoy se separan el cómputo y el almacenamiento. De HDFS nos quedamos con las ideas, sin ejecutar los comandos. A continuación, veremos qué es un objeto y cómo se organiza el lago en tres zonas, y subiremos ficheros con *Python*. Finalmente, conectaremos *DuckDB* con el almacén para consultar los datos sin descargarlos, y los particionaremos para leer solo los ficheros necesarios.
+Comenzaremos con el problema que resolvió *HDFS*, repartir los datos entre varias máquinas, y con los motivos por los que hoy se separan el cómputo y el almacenamiento. De *HDFS* nos quedamos con las ideas, sin ejecutar los comandos. A continuación, veremos qué es un objeto y cómo se organiza el lago en tres zonas, y subiremos ficheros con *Python*. Finalmente, conectaremos *DuckDB* con el almacén para consultar los datos sin descargarlos, y los particionaremos para leer solo los ficheros necesarios.
 
-| Apuntes | En la sesión | Para profundizar |
-| --- | --- | --- |
-| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos), [HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs), solo las ideas, y [de HDFS al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando HDFS](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema Hadoop](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) |
-| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [MinIO y Python](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo S3A](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [S3 en AWS](https://aitor-medrano.github.io/iabd/cloud/s3.html) |
-| [DuckDB con MinIO](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [El secreto de conexión](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) y [particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) |
+| Apuntes | En la sesión | Para profundizar | Cuaderno |
+| --- | --- | --- | --- |
+| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos), [*HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs), solo las ideas, y [de *HDFS* al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando *HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema *Hadoop*](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) | |
+| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [*MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
+| [*DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [El secreto de conexión](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) y [particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
 
 ## Ideas clave
 
-1. HDFS reparte cada fichero en bloques y guarda varias copias en máquinas distintas. El fallo de un disco deja de ser un problema grave.
-2. HDFS une cómputo y almacenamiento en las mismas máquinas. Al separarlos, cada parte crece cuando hace falta y varios motores leen la misma copia.
+1. *HDFS* reparte cada fichero en bloques y guarda varias copias en máquinas distintas. El fallo de un disco deja de ser un problema grave.
+2. *HDFS* une cómputo y almacenamiento en las mismas máquinas. Al separarlos, cada parte crece cuando hace falta y varios motores leen la misma copia.
 3. Un objeto es una clave, un contenido y unos metadatos. Las carpetas que muestra la consola son prefijos de esa clave.
-4. Un objeto no se modifica ni se renombra: se escribe de nuevo. Por eso existen los formatos de tabla como Iceberg, que veremos en la sesión 8.
+4. Un objeto no se modifica ni se renombra: se escribe de nuevo. Por eso existen los formatos de tabla como *Iceberg*, que veremos en la sesión 8.
 5. El lago se organiza en zonas: los datos llegan a `raw-data` y no se tocan, se trabajan en `processed` y se sirven desde `warehouse`.
-6. Programamos contra la API de S3. El mismo código sirve para el stack y para AWS si cambiamos la dirección y las credenciales.
+6. Programamos contra la API de *S3*. El mismo código sirve para el *stack* y para *AWS* si cambiamos la dirección y las credenciales.
 7. Particionar evita leer ficheros, siempre que filtremos por la columna de partición. Si las particiones son demasiado pequeñas, el resultado empeora.
 
 ## Actividad de la sesión
@@ -122,7 +122,7 @@ con.sql(f"""
 
     La tabla de clientes lleva nombres y direcciones. ¿Quién debería poder leer ese *bucket*?
 
-2. Con DuckDB, lee los pedidos de `raw-data` y escribe en `processed` una copia particionada por año y mes. Tendrás que crear las dos columnas en la consulta:
+2. Con *DuckDB*, lee los pedidos de `raw-data` y escribe en `processed` una copia particionada por año y mes. Tendrás que crear las dos columnas en la consulta:
 
     ```sql
     COPY (
@@ -173,13 +173,13 @@ con.sql(f"""
 
 !!! tip "Traslado al aula"
     - RA y CE: RABDA.2 (CEBDA.2d) y RABDA.3 (CEBDA.3d).
-    - Secuenciación: con el alumnado, la sesión completa ocupa unas 8 h, porque incluye la práctica con HDFS. Si hay que recortar, mantén las ideas de HDFS y dedica el tiempo a S3.
-    - Actividades para el alumnado: las de [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html#actividades). Las tres primeras trabajan HDFS y las dos últimas, el almacenamiento de objetos.
+    - Secuenciación: con el alumnado, la sesión completa ocupa unas 8 h, porque incluye la práctica con *HDFS*. Si hay que recortar, mantén las ideas de *HDFS* y dedica el tiempo a *S3*.
+    - Actividades para el alumnado: las de [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html#actividades). Las tres primeras trabajan *HDFS* y las dos últimas, el almacenamiento de objetos.
 
     Errores típicos:
 
     - Usar `localhost:9000` desde el cuaderno. Dentro del contenedor, la dirección es `minio:9000`.
-    - Olvidar `URL_STYLE 'path'` en el secreto de DuckDB.
+    - Olvidar `URL_STYLE 'path'` en el secreto de *DuckDB*.
     - Pensar que renombrar una carpeta es inmediato, cuando hay que copiar y borrar cada objeto.
     - Particionar por una columna con muchos valores distintos.
     - Modificar los datos de `raw-data`.
