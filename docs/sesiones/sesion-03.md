@@ -35,9 +35,9 @@ La sesión está planificada para 3h de duración, con tiempo para la lectura y 
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 35 min | De OLTP a OLAP, los cuatro pasos de Kimball y el grano |
+| 35 min | De OLTP a OLAP, el grano y los cuatro pasos de Kimball |
 | 45 min | Dimensiones, tabla de hechos y esquema en estrella |
-| 30 min | Dimensiones que cambian: SCD tipo 1 y tipo 2 |
+| 30 min | Dimensiones que cambian: SCD tipos 1, 2 y 3 |
 | 70 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-03.md) es opcional y no cuenta en las 3 h.
@@ -50,22 +50,22 @@ Usamos la misma receta que en la semana 1:
 docker compose --profile fuentes up -d
 ```
 
-Para la actividad necesitas la base de datos `/workspace/notebooks/proyecto/retail.duckdb`, con las seis tablas de la tienda y la tabla `referencia` que creaste en la [actividad de la sesión 2](sesion-02.md#actividad-de-la-sesion).
+Para la actividad necesitas la base de datos `/workspace/notebooks/proyecto/retail.duckdb`, con las seis tablas de la tienda y la tabla `referencia` que creaste en la [actividad de la sesión 2](sesion-02.md#actividad-de-la-sesion). Los apuntes trabajan en otra base de datos, `modelado-dimensional/retail_db.duckdb`, así que puedes seguirlos sin tocar la del proyecto.
 
 !!! warning "Un solo cuaderno a la vez"
     DuckDB solo permite que un proceso escriba en el fichero. Si el cuaderno de la sesión 2 sigue abierto, reinicia su *kernel* antes de comenzar.
 
 ## Orden de lectura
 
-Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después.
+Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después. En la columna "Cuaderno" tienes todo el código de los apuntes, para seguir la sesión sin copiar y pegar.
 
-Comenzaremos comparando un modelo pensado para escribir con otro pensado para analizar, y veremos los cuatro pasos que se siguen para diseñarlo, deteniéndonos en el grano, que es la decisión que condiciona todas las demás. A continuación, construiremos las dimensiones de producto y de cliente y la tabla de hechos, y las uniremos en un esquema en estrella. Finalmente, veremos qué hacer cuando un dato de una dimensión cambia, siguiendo paso a paso el ejemplo de tres clientes.
+Comenzaremos comparando un modelo pensado para escribir con otro pensado para analizar, y nos detendremos en el grano, que es la decisión que condiciona todas las demás, antes de ver los cuatro pasos que se siguen para diseñarlo. A continuación, construiremos las dimensiones de producto y de cliente y la tabla de hechos, comprobaremos la carga y las uniremos en un esquema en estrella. Finalmente, veremos qué hacer cuando un dato de una dimensión cambia, primero con un solo cliente y después, paso a paso, con tres.
 
-| Apuntes | En la sesión | Para profundizar |
-| --- | --- | --- |
-| [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html) | [De OLTP a OLAP](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#de-oltp-a-olap), [los cuatro pasos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-proceso-de-diseno-en-cuatro-pasos) y [el grano](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-grano) | [Tipos de métrica](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tipos-de-metrica) y [métricas semiaditivas](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#snapshots-y-metricas-semiaditivas) |
-| [Dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#creando-las-dimensiones) y [hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos) | [Producto](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-producto), [cliente](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-cliente), [tabla de hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos) y [esquema en estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#esquema-en-estrella) | [La dimensión de fecha](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y [estrella o copo de nieve](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#estrella-vs-copo-de-nieve) |
-| [Dimensiones lentamente cambiantes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#dimensiones-lentamente-cambiantes) | [SCD tipo 2 paso a paso](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-paso-a-paso) | [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales) y [arquitectura de bus](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#arquitectura-de-bus) |
+| Apuntes | En la sesión | Para profundizar | Cuaderno |
+| --- | --- | --- | --- |
+| [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html) | [De OLTP a OLAP](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#de-oltp-a-olap), [hechos y dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-y-dimensiones), [el grano](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-grano), [tipos de métrica](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tipos-de-metrica) y [los cuatro pasos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-proceso-de-diseno-en-cuatro-pasos) | [Métricas semiaditivas](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#snapshots-y-metricas-semiaditivas) | [modelado-dimensional.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/modelado-dimensional.ipynb) |
+| [Dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#creando-las-dimensiones) y [hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos) | [Producto](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-producto), [cliente](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-cliente), [tabla de hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos), [un pedido, del origen a la estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#un-pedido-del-origen-a-la-estrella), [control de calidad](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad) y [esquema en estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#esquema-en-estrella) | [La dimensión de fecha](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha), [la dimensión degenerada](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-degenerada), [hechos detallados y agregados](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-detallados-y-agregados) y [estrella o copo de nieve](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#estrella-vs-copo-de-nieve) | |
+| [Dimensiones lentamente cambiantes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#dimensiones-lentamente-cambiantes) | [Tipo 1 y tipo 3](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-mismo-cambio-con-tipo-1-y-tipo-3) y [SCD tipo 2 paso a paso](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-paso-a-paso) | [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales) y [arquitectura de bus](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#arquitectura-de-bus) | |
 
 ## Ideas clave
 
@@ -73,8 +73,8 @@ Comenzaremos comparando un modelo pensado para escribir con otro pensado para an
 2. El grano dice qué representa una fila de la tabla de hechos. Se decide antes que las columnas, y todas las filas lo comparten.
 3. Los hechos guardan lo que medimos y las dimensiones, el contexto por el que filtramos y agrupamos.
 4. Un `JOIN` que no encuentra pareja elimina filas sin avisar. Con `LEFT JOIN` y un miembro desconocido, la venta sigue contando.
-5. La estrella se elige porque se entiende mejor. En un motor columnar apenas se nota en la velocidad.
-6. Una SCD tipo 1 sobrescribe el dato y pierde la historia. Una tipo 2 guarda cada versión con sus fechas de vigencia.
+5. La estrella se elige porque se entiende mejor: hay menos combinaciones que escribir y no hace falta conocer las tablas del origen.
+6. Una SCD tipo 1 sobrescribe el dato y pierde la historia. Una tipo 2 guarda cada versión con sus fechas de vigencia, y una tipo 3, solo el valor anterior.
 7. Toda carga termina con un control: filas, importe total y filas sin dimensión.
 
 ## Actividad de la sesión
@@ -105,7 +105,7 @@ con.sql("SHOW TABLES").show()
 
     `EXCEPT` solo mira en un sentido. ¿Qué error no detectaría?
 
-4. Prepara un control de la carga que puedas repetir. En una sola fila debe mostrar las líneas de `order_items`, las líneas de `fact_ventas`, cuántas apuntan al producto desconocido y el importe total.
+4. Prepara un [control de la carga](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad) que puedas repetir. En una sola fila debe mostrar las líneas de `order_items`, las líneas de `fact_ventas`, cuántas apuntan al producto desconocido y el importe total.
 
 5. Añade una venta de un producto que no existe, vuelve a crear `fact_ventas` y repite el control. ¿Qué ha cambiado?
 
@@ -130,7 +130,7 @@ con.sql("SHOW TABLES").show()
 
 !!! abstract "Para ir más allá"
     - Crea [`dim_fecha`](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y averigua qué día de la semana se ingresa más.
-    - Construye `dim_cliente_hist` con el [histórico de clientes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales). Compara los ingresos de cada provincia según dónde vivía el cliente al comprar y según dónde vive ahora. ¿Cambia el total? ¿Qué provincia varía más?
+    - Construye `dim_cliente_hist` con el [histórico de clientes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales). Compara los ingresos de cada provincia según dónde vivía el cliente al comprar y según dónde vive ahora. Si reutilizas el código de los apuntes, usa la conexión al proyecto y carga antes el histórico, que está en `/sample-data/retail_db/retail_db_clientes_historico.csv`. ¿Cambia el total? ¿Qué provincia varía más?
 
 !!! example "¿Y con IA? (opcional, 15-20 min)"
     Pide a un asistente que diseñe el esquema en estrella y discute con él el grano que propone. Está en la cápsula [Discutir un modelo con un asistente](../ia/sesion-03.md).
@@ -138,14 +138,15 @@ con.sql("SHOW TABLES").show()
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA01 (a, c, d) y RA.BDA05 (d).
-    - Secuenciación: el grano y la primera estrella, antes que la SCD tipo 2. El ejemplo con tres clientes permite ver todas las filas en pantalla antes de pasar a los datos reales.
-    - Actividades para el alumnado: las de [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#actividades). La primera, modelar las devoluciones, se resuelve en papel y sirve para comprobar si han entendido el grano.
+    - RA y CE: RA.BDA01 (c, d) y RA.BDA05 (d).
+    - Secuenciación: el grano y la primera estrella, antes que la SCD tipo 2. En los apuntes, el corte natural entre un día y otro está justo antes de las dimensiones lentamente cambiantes. El ejemplo con tres clientes permite ver todas las filas en pantalla antes de pasar a los datos reales.
+    - Actividades para el alumnado: las de [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#actividades). La primera, revisar un informe preparado por una IA, sirve para comprobar si han entendido el grano, y repite con otros datos la prueba del producto que no existe. Las dos primeras se pueden hacer al terminar la estrella. La tercera necesita la SCD tipo 2 y la cuarta, las métricas semiaditivas.
 
     Errores típicos:
 
     - Elegir las columnas antes de declarar el grano.
     - Responder con la media por línea, 199,32, cuando preguntan por el ticket medio, 597,63.
+    - Sumar los pedidos de cada departamento, 123.323, para obtener el total de pedidos, 57.431.
     - Usar `JOIN` al crear una dimensión y perder 264 productos sin darse cuenta.
     - Sumar precios unitarios o existencias de varios días.
     - Reprocesar una extracción antigua en una SCD tipo 2.
