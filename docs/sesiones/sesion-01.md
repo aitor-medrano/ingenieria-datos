@@ -195,7 +195,7 @@ con.sql(f"""
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.ETL01 (a, e), RA.ETL06 (b, c, d), RA.ETL07 (b, c, e) y RA.BDA01 \(c).
+    - RA y CE: RAETL.1 (CEETL.1a y CEETL.1e), RAETL.6 (CEETL.6b, CEETL.6c y CEETL.6d), RAETL.7 (CEETL.7b, CEETL.7c y CEETL.7e) y RABDA.1 (CEBDA.1c).
     - Secuenciación: con el alumnado, estos contenidos ocupan unas 8 h, 4 h de ciclo de vida y 4 h de formatos. Reserva además tiempo para instalar el stack.
     - Actividades para el alumnado: las del [ciclo de vida](https://aitor-medrano.github.io/iabd/de/ciclo.html#actividades) y las de [formatos](https://aitor-medrano.github.io/iabd/de/formatos.html#actividades).
 

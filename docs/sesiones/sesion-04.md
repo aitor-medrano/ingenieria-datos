@@ -172,7 +172,7 @@ con.sql(f"""
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA02 (d) y RA.BDA03 (d).
+    - RA y CE: RABDA.2 (CEBDA.2d) y RABDA.3 (CEBDA.3d).
     - Secuenciación: con el alumnado, la sesión completa ocupa unas 8 h, porque incluye la práctica con HDFS. Si hay que recortar, mantén las ideas de HDFS y dedica el tiempo a S3.
     - Actividades para el alumnado: las de [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html#actividades). Las tres primeras trabajan HDFS y las dos últimas, el almacenamiento de objetos.
 

@@ -67,6 +67,12 @@ Comenzaremos comparando un modelo pensado para escribir con otro pensado para an
 | [Dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#creando-las-dimensiones) y [hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos) | [Producto](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-producto), [cliente](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-cliente), [tabla de hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos), [un pedido, del origen a la estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#un-pedido-del-origen-a-la-estrella), [control de calidad](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad) y [esquema en estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#esquema-en-estrella) | [La dimensión de fecha](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha), [la dimensión degenerada](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-degenerada), [hechos detallados y agregados](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-detallados-y-agregados) y [estrella o copo de nieve](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#estrella-vs-copo-de-nieve) | |
 | [Dimensiones lentamente cambiantes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#dimensiones-lentamente-cambiantes) | [Tipo 1 y tipo 3](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-mismo-cambio-con-tipo-1-y-tipo-3) y [SCD tipo 2 paso a paso](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-paso-a-paso) | [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales) y [arquitectura de bus](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#arquitectura-de-bus) | |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-03.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-03.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 3" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. Un modelo normalizado facilita escribir. Un modelo dimensional facilita preguntar, a cambio de repetir algunos datos.
@@ -138,7 +144,7 @@ con.sql("SHOW TABLES").show()
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA01 (c, d) y RA.BDA05 (d).
+    - RA y CE: RABDA.1 (CEBDA.1c y CEBDA.1d) y RABDA.5 (CEBDA.5d).
     - Secuenciación: el grano y la primera estrella, antes que la SCD tipo 2. En los apuntes, el corte natural entre un día y otro está justo antes de las dimensiones lentamente cambiantes. El ejemplo con tres clientes permite ver todas las filas en pantalla antes de pasar a los datos reales.
     - Actividades para el alumnado: las de [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#actividades). La primera, revisar un informe preparado por una IA, sirve para comprobar si han entendido el grano, y repite con otros datos la prueba del producto que no existe. Las dos primeras se pueden hacer al terminar la estrella. La tercera necesita la SCD tipo 2 y la cuarta, las métricas semiaditivas.
 

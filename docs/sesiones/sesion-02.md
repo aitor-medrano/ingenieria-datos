@@ -64,6 +64,12 @@ Comenzaremos con un caso que no cabe en una hoja de cálculo, para entender qué
 | [Agrupar y combinar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-2-agrupar-y-combinar) | [Combinaciones y agregaciones](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#combinaciones-y-agregaciones) y [CTE](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cte) | [Agregaciones multinivel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregaciones-multinivel) y [pivotar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#pivotar) | El mismo |
 | [Funciones de ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-3-funciones-de-ventana) | [Sintaxis](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sintaxis), [*ranking*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#funciones-de-ranking) y [desplazamiento](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#desplazamiento) | [Agregados como ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregados-como-ventana) y [caso 1: analítica de ventas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) | El mismo |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-02.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-02.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 2" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. DuckDB se ejecuta dentro de nuestro proceso, sin servidor. Es a la analítica lo que SQLite a las aplicaciones.
@@ -177,7 +183,7 @@ for tabla, columna in [("products", "product_price"),
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.SBD03 (a).
+    - RA y CE: RASBD.3 (CESBD.3a).
     - Secuenciación: con el alumnado, SQL analítico ocupa unas 8 h. Los tres niveles de los apuntes (fila a fila, agrupar y ventanas) marcan el orden.
     - Actividades para el alumnado: las de [SQL analítico](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#actividades), que usan un conjunto de datos distinto.
 
