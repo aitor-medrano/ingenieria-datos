@@ -101,6 +101,18 @@ con.sql("SHOW TABLES").show()
 
 2. Crea `dim_producto`, `dim_cliente` y `fact_ventas` con el código de los apuntes. Incluye el miembro desconocido en las dos dimensiones.
 
+    Más adelante tendrás que volver a crear `fact_ventas` varias veces, así que guarda su código en una función:
+
+    ```python
+    def crear_hechos():
+        con.sql("""
+            CREATE OR REPLACE TABLE fact_ventas AS
+            ...
+        """)
+
+    crear_hechos()
+    ```
+
 3. Calcula los ingresos por departamento con la estrella y compáralos con la referencia de la sesión 2. Si no hay diferencias, la consulta no devuelve ninguna fila:
 
     ```sql
@@ -111,17 +123,28 @@ con.sql("SHOW TABLES").show()
 
     `EXCEPT` solo mira en un sentido. ¿Qué error no detectaría?
 
-4. Prepara un [control de la carga](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad) que puedas repetir. En una sola fila debe mostrar las líneas de `order_items`, las líneas de `fact_ventas`, cuántas apuntan al producto desconocido y el importe total.
+4. Prepara un [control de la carga](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad) dentro de otra función, para repetirlo después de cada cambio. En una sola fila debe mostrar las líneas de `order_items`, las líneas de `fact_ventas`, cuántas apuntan al producto desconocido y el importe total:
+
+    ```python
+    def control():
+        con.sql("""
+            SELECT ...
+        """).show()
+
+    control()
+    ```
 
 5. Añade una venta de un producto que no existe, vuelve a crear `fact_ventas` y repite el control. ¿Qué ha cambiado?
 
-    ```sql
-    INSERT INTO order_items VALUES (172199, 1, 9999, 1, 100.0, 100.0);
+    ```python
+    con.sql("INSERT INTO order_items VALUES (172199, 1, 9999, 1, 100.0, 100.0)")
+    crear_hechos()
+    control()
     ```
 
-6. Cambia los dos `LEFT JOIN` de `fact_ventas` por `JOIN`, vuelve a crearla y repite el control. ¿Qué venta falta? ¿Te habría avisado DuckDB?
+6. Cambia los dos `LEFT JOIN` de `crear_hechos()` por `JOIN`, ejecuta de nuevo las dos funciones y compara el control con el anterior. ¿Qué venta falta? ¿Te habría avisado DuckDB?
 
-7. Deja los datos como estaban: borra la línea, vuelve a crear `fact_ventas` con `LEFT JOIN` y comprueba el control. Después, guarda la estrella en el proyecto, porque la subiremos al lago en la sesión 4:
+7. Deja los datos como estaban: borra la línea, recupera los `LEFT JOIN` en `crear_hechos()`, vuelve a crear la tabla y comprueba el control. Después, guarda la estrella en el proyecto, porque la subiremos al lago en la sesión 4:
 
     ```python
     con.sql("DELETE FROM order_items WHERE order_item_id = 172199")
