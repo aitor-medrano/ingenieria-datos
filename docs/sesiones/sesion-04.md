@@ -68,6 +68,12 @@ Comenzaremos con el problema que resolvió *HDFS*, repartir los datos entre vari
 | [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [*MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
 | [*DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [El secreto de conexión](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) y [particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-04.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-04.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 4" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. *HDFS* reparte cada fichero en bloques y guarda varias copias en máquinas distintas. El fallo de un disco deja de ser un problema grave.
