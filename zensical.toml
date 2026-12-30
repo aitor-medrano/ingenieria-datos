@@ -82,7 +82,7 @@ features = [
   "navigation.top",
   "navigation.tracking",
   "search.highlight",
-  # "toc.follow",
+  "toc.follow",
   # "toc.integrate",
 ]
 
@@ -156,3 +156,7 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+# Vista previa al pasar el ratón por los enlaces a estas páginas
+[[project.markdown_extensions.zensical.extensions.preview.configurations]]
+targets.include = ["sesiones/*", "ia/*", "extras/*"]

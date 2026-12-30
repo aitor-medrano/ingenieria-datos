@@ -40,14 +40,55 @@ Durante el curso construiremos este recorrido completo. En ELT cargamos primero 
 
 El curso tiene una duración de 35 h, repartidas en cinco semanas con una carga estimada de 6 h, repartidas en dos sesiones de 3 h, y una última semana de 5 h para resolver dudas y terminar el proyecto del curso (el cual se desarrollará a lo largo de las sesiones).
 
-| Semana | Fechas | Sesiones |
-| --- | --- | --- |
-| 1 | 1-5 feb | [1. Stack, ciclo de vida y formatos](sesiones/sesion-01.md) <br /> [2. SQL analítico con DuckDB](sesiones/sesion-02.md) |
-| 2 | 8-12 feb | [3. Modelado dimensional](sesiones/sesion-03.md) · [4. Almacenamiento de objetos](sesiones/sesion-04.md) |
-| 3 | 15-19 feb | [5. Extracción y carga con dlt](sesiones/sesion-05.md) · [6. Transformación con dbt](sesiones/sesion-06.md) |
-| 4 | 22-26 feb | [7. Calidad y orquestación con Airflow](sesiones/sesion-07.md) · [8. Lakehouse con Iceberg](sesiones/sesion-08.md) |
-| 5 | 1-5 mar | [9. Spark: fundamentos, DataFrames y fuentes](sesiones/sesion-09.md) · [10. Medallion con Spark](sesiones/sesion-10.md) |
-| 6 | 8-12 mar | Dudas y ejercicio guiado (5 h) |
+<div class="grid cards" markdown>
+
+-   :lucide-container: Semana 1 · 1-5 feb
+
+    ---
+
+    [1. Stack, ciclo de vida y formatos](sesiones/sesion-01.md)
+
+    [2. SQL analítico con DuckDB](sesiones/sesion-02.md)
+
+-   :lucide-star: Semana 2 · 8-12 feb
+
+    ---
+
+    [3. Modelado dimensional](sesiones/sesion-03.md)
+
+    [4. Almacenamiento de objetos](sesiones/sesion-04.md)
+
+-   :lucide-workflow: Semana 3 · 15-19 feb
+
+    ---
+
+    [5. Extracción y carga con dlt](sesiones/sesion-05.md)
+
+    [6. Transformación con dbt](sesiones/sesion-06.md)
+
+-   :lucide-snowflake: Semana 4 · 22-26 feb
+
+    ---
+
+    [7. Calidad y orquestación con Airflow](sesiones/sesion-07.md)
+
+    [8. Lakehouse con Iceberg](sesiones/sesion-08.md)
+
+-   :lucide-zap: Semana 5 · 1-5 mar
+
+    ---
+
+    [9. Spark: fundamentos, DataFrames y fuentes](sesiones/sesion-09.md)
+
+    [10. Medallion con Spark](sesiones/sesion-10.md)
+
+-   :lucide-message-circle-question: Semana 6 · 8-12 mar
+
+    ---
+
+    Dudas y ejercicio guiado (5 h)
+
+</div>
 
 ## Requisitos
 
