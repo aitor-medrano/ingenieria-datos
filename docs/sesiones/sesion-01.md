@@ -35,14 +35,14 @@ Al terminar la sesión, serás capaz de:
 
 En cada sesión hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad se hace mediante un cuaderno *Jupyter* que deberás crear en `/workspace/notebooks`, que está en el contenedor `lab`. El traslado al aula es una guía para adaptar la sesión a tu alumnado.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. 
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 40 min, y el resto queda de margen. 
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 30 min | Stack Docker: recetas, prueba de humo y fallos típicos |
+| 25 min | Stack Docker: recetas, prueba de humo y fallos típicos |
 | 25 min | Ciclo de vida del dato, ETL frente a ELT y arquitecturas |
-| 50 min | Formatos: filas frente a columnas y Parquet |
-| 75 min | Actividad |
+| 45 min | Formatos: filas frente a columnas y Parquet |
+| 65 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-01.md) es opcional y no cuenta en las 3 h.
 
@@ -74,9 +74,9 @@ Las lecturas de la sesión están en tres páginas de los apuntes: [Stack Docker
 
 | Bloque | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
-| Stack Docker: recetas, prueba de humo y fallos típicos (30 min) | Stack Docker: [recetas](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#recetas), [pruebas de humo](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#pruebas-de-humo) y [FAQ](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#faq) | | |
+| Stack Docker: recetas, prueba de humo y fallos típicos (25 min) | Stack Docker: [recetas](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#recetas), [pruebas de humo](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#pruebas-de-humo) y [FAQ](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#faq) | | |
 | Ciclo de vida del dato, ETL frente a ELT y arquitecturas (25 min) | Ciclo de vida del dato: [fases del ciclo de vida](https://aitor-medrano.github.io/iabd/de/ciclo.html#fases-del-ciclo-de-vida), [ETL vs ELT](https://aitor-medrano.github.io/iabd/de/ciclo.html#etl-vs-elt) y [lakehouse de nodo único](https://aitor-medrano.github.io/iabd/de/ciclo.html#arquitectura-de-referencia-lakehouse-de-nodo-unico)<br>Stack Docker: [arquitectura del bloque](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#arquitectura-del-bloque) | Ciclo de vida del dato: [arquitecturas de datos](https://aitor-medrano.github.io/iabd/de/ciclo.html#arquitecturas-de-datos) y [estado actual de la industria](https://aitor-medrano.github.io/iabd/de/ciclo.html#estado-actual-de-la-industria)<br>Stack Docker: [los contenedores](https://aitor-medrano.github.io/iabd/de/stack-docker-de.html#los-contenedores) | |
-| Formatos: filas frente a columnas y Parquet (50 min) | Formatos de datos: [filas vs columnas](https://aitor-medrano.github.io/iabd/de/formatos.html#filas-vs-columnas)<br>[Parquet](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet): [formato](https://aitor-medrano.github.io/iabd/de/formatos.html#formato_1), [Parquet y Pandas](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet-y-pandas) y [Parquet y DuckDB](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet-y-duckdb) | [Seudonimizar al exportar](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar), [datos anidados](https://aitor-medrano.github.io/iabd/de/formatos.html#datos-anidados), [leyendo menos datos](https://aitor-medrano.github.io/iabd/de/formatos.html#leyendo-menos-datos), [Avro](https://aitor-medrano.github.io/iabd/de/formatos.html#avro) y [compresión](https://aitor-medrano.github.io/iabd/de/formatos.html#compresion) | [formatos.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/formatos.ipynb) |
+| Formatos: filas frente a columnas y Parquet (45 min) | Formatos de datos: [filas vs columnas](https://aitor-medrano.github.io/iabd/de/formatos.html#filas-vs-columnas)<br>[Parquet](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet): [formato](https://aitor-medrano.github.io/iabd/de/formatos.html#formato_1), [Parquet y Pandas](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet-y-pandas) y [Parquet y DuckDB](https://aitor-medrano.github.io/iabd/de/formatos.html#parquet-y-duckdb)<br>[Leyendo menos datos](https://aitor-medrano.github.io/iabd/de/formatos.html#leyendo-menos-datos): [*pushdown*](https://aitor-medrano.github.io/iabd/de/formatos.html#pushdown) | [Seudonimizar al exportar](https://aitor-medrano.github.io/iabd/de/formatos.html#seudonimizar-al-exportar), [datos anidados](https://aitor-medrano.github.io/iabd/de/formatos.html#datos-anidados), [particionado](https://aitor-medrano.github.io/iabd/de/formatos.html#particionado), [Avro](https://aitor-medrano.github.io/iabd/de/formatos.html#avro) y [compresión](https://aitor-medrano.github.io/iabd/de/formatos.html#compresion) | [formatos.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/formatos.ipynb) |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-01.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -98,6 +98,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 ## Actividad de la sesión
 
 Empezamos el proyecto del curso: vamos a construir la plataforma de datos de `retail_db`, una tienda de artículos deportivos. Antes de construir nada hay que conocer los orígenes. La tienda guarda sus datos en *MySQL*, y además nos ha pasado una copia en CSV. Y llega la primera pregunta que queremos resolver: ¿son los mismos datos?
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-01.ipynb` y conéctate a los dos orígenes. *DuckDB* puede [leer directamente de *MySQL*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), como veremos con más detalle en la sesión 2:
 
@@ -126,6 +128,17 @@ con.sql(f"""
         con.sql("SHOW TABLES FROM tienda").show()
         ...
         ```
+
+        ??? tip "Pista"
+            ```python
+            TABLAS = ["departments", "categories", "products", "customers", "orders", "order_items"]
+
+            for tabla in TABLAS:
+                filas = con.sql(f"SELECT count(*) FROM tienda.{tabla}").fetchone()[0]
+                print(tabla, filas)
+            ```
+
+            Las restricciones no aparecen en `SHOW TABLES`. Las verás en los dos apartados siguientes.
 
     1. Mira también los tipos de `order_items` y sus claves ajenas.
 
@@ -163,6 +176,13 @@ con.sql(f"""
 
     1. Busca la causa en los tipos del paso 1 y repite la suma con `order_item_subtotal::DECIMAL(10,2)`.
 
+        ??? tip "Pista"
+            Cambia solo la segunda columna del bucle anterior:
+
+            ```sql
+            sum(order_item_subtotal::DECIMAL(10,2)) AS total
+            ```
+
     1. ¿Están mal los datos o el tipo con el que se guardaron? Justifica la respuesta y decide si lo corregirías en la fase de ingesta o en la de transformación.
 
 3. Guarda las seis tablas en *Parquet*, tal como llegan de MySQL, y compara el tamaño con el de los CSV:
@@ -181,7 +201,14 @@ con.sql(f"""
     ¿En qué tablas no compensa? No corrijas todavía el tipo de los importes: en ELT, el dato en crudo se guarda como llega y se corrige al transformarlo.
 
 4. Escribe la ficha del origen, que ampliaremos durante el curso, en una celda *Markdown*, con:
-    - Tablas, número de filas y clave de cada una.
+    - Tablas, número de filas y clave de cada una. Puedes partir de esta tabla:
+
+        | Tabla | Filas | Clave | Problemas encontrados | Datos personales |
+        | --- | --- | --- | --- | --- |
+        | `departments` | 6 | `department_id` |  | No |
+        | `categories` |  |  |  |  |
+        | ... |  |  |  |  |
+
     - Problemas encontrados y en qué fase del ciclo de vida los corregirías.
     - Columnas con datos personales. ¿Cuáles compartirías con otro departamento y cuáles no?
     - De los dos orígenes (la base de datos transaccional y los archivos CSV), ¿cuál usarías para cargar los datos cada día?

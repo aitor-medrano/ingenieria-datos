@@ -31,14 +31,14 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, y se hace en un cuaderno *Jupyter* nuevo, dentro de `/workspace/notebooks`.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 45 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 35 min | De OLTP a OLAP, el grano y los cuatro pasos de Kimball |
-| 45 min | Dimensiones, tabla de hechos y esquema en estrella |
-| 30 min | Dimensiones que cambian: SCD tipos 1, 2 y 3 |
-| 70 min | Actividad |
+| 30 min | De OLTP a OLAP, el grano y los cuatro pasos de Kimball |
+| 50 min | Dimensiones, tabla de hechos y esquema en estrella |
+| 25 min | Dimensiones que cambian: SCD tipos 1, 2 y 3 |
+| 60 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-03.md) es opcional y no cuenta en las 3 h.
 
@@ -59,15 +59,15 @@ Para la actividad necesitas la base de datos `/workspace/notebooks/proyecto/reta
 
 Igual que en las sesiones anteriores, la columna "En la sesión" indica los apartados que se van a leer y comentar, y la columna "Para profundizar", los que conviene leer después. En la columna "Cuaderno" tienes todo el código de los apuntes, para seguir la sesión sin copiar y pegar.
 
-Comenzaremos comparando un modelo pensado para escribir con otro pensado para analizar, y nos detendremos en el grano, que es la decisión que condiciona todas las demás, antes de ver los cuatro pasos que se siguen para diseñarlo. A continuación, construiremos las dimensiones de producto y de cliente y la tabla de hechos, comprobaremos la carga y las uniremos en un esquema en estrella. Finalmente, veremos qué hacer cuando un dato de una dimensión cambia, primero con un solo cliente y después, paso a paso, con tres.
+Comenzaremos comparando un modelo pensado para escribir con otro pensado para analizar, y nos detendremos en el grano, que es la decisión que condiciona todas las demás, antes de ver los cuatro pasos que se siguen para diseñarlo. A continuación, construiremos las dimensiones de producto, fecha y cliente y la tabla de hechos, comprobaremos la carga y las uniremos en un esquema en estrella. Finalmente, veremos qué hacer cuando un dato de una dimensión cambia, primero con un solo cliente y después, paso a paso, con tres.
 
 Todas las lecturas de la sesión están en la misma página de los apuntes, [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html). Cada fila de la tabla es uno de los bloques del [plan de la sesión](#plan-de-la-sesion), con los apartados que le corresponden:
 
 | Bloque | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
-| De OLTP a OLAP, el grano y los cuatro pasos de Kimball (35 min) | [De OLTP a OLAP](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#de-oltp-a-olap), completo<br>[Hechos y dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-y-dimensiones): [el grano](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-grano), [tipos de métrica](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tipos-de-metrica) y [el proceso de diseño en cuatro pasos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-proceso-de-diseno-en-cuatro-pasos) | [*Snapshots* y métricas semiaditivas](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#snapshots-y-metricas-semiaditivas) | [modelado-dimensional.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/modelado-dimensional.ipynb) |
-| Dimensiones, tabla de hechos y esquema en estrella (45 min) | [Creando las dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#creando-las-dimensiones): [producto](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-producto) y [cliente](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-cliente)<br>[Tabla de hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos): [un pedido, del origen a la estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#un-pedido-del-origen-a-la-estrella) y [control de calidad](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad)<br>[Esquema en estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#esquema-en-estrella) | [La dimensión de fecha](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha), [la dimensión degenerada](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-degenerada), [hechos detallados y agregados](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-detallados-y-agregados) y [estrella vs copo de nieve](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#estrella-vs-copo-de-nieve) | El mismo |
-| Dimensiones que cambian: SCD tipos 1, 2 y 3 (30 min) | [Dimensiones lentamente cambiantes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#dimensiones-lentamente-cambiantes): [el mismo cambio, con tipo 1 y tipo 3](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-mismo-cambio-con-tipo-1-y-tipo-3) y [SCD tipo 2 paso a paso](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-paso-a-paso) | [Analizar la historia: *as-was* y *as-is*](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#analizar-la-historia-as-was-y-as-is), [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales) y [arquitectura de bus](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#arquitectura-de-bus) | El mismo |
+| De OLTP a OLAP, el grano y los cuatro pasos de Kimball (30 min) | [De OLTP a OLAP](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#de-oltp-a-olap), completo<br>[Hechos y dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-y-dimensiones): [el grano](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-grano), [tipos de métrica](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tipos-de-metrica) y [el proceso de diseño en cuatro pasos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-proceso-de-diseno-en-cuatro-pasos) | [*Snapshots* y métricas semiaditivas](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#snapshots-y-metricas-semiaditivas) | [modelado-dimensional.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/modelado-dimensional.ipynb) |
+| Dimensiones, tabla de hechos y esquema en estrella (50 min) | [Creando las dimensiones](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#creando-las-dimensiones): [producto](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-producto), [fecha](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y [cliente](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-cliente)<br>[Tabla de hechos](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#tabla-de-hechos): [un pedido, del origen a la estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#un-pedido-del-origen-a-la-estrella) y [control de calidad](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#control-de-calidad)<br>[Esquema en estrella](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#esquema-en-estrella) | [La dimensión degenerada](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-degenerada), [hechos detallados y agregados](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#hechos-detallados-y-agregados) y [estrella vs copo de nieve](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#estrella-vs-copo-de-nieve) | El mismo |
+| Dimensiones que cambian: SCD tipos 1, 2 y 3 (25 min) | [Dimensiones lentamente cambiantes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#dimensiones-lentamente-cambiantes): [el mismo cambio, con tipo 1 y tipo 3](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#el-mismo-cambio-con-tipo-1-y-tipo-3) y [SCD tipo 2 paso a paso](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-paso-a-paso) | [Analizar la historia: *as-was* y *as-is*](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#analizar-la-historia-as-was-y-as-is), [SCD tipo 2 sobre datos reales](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales) y [arquitectura de bus](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#arquitectura-de-bus) | El mismo |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-03.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -89,6 +89,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 
 Seguimos con el proyecto. Ya sabemos cuánto ingresa cada departamento, pero para obtenerlo hubo que combinar cuatro tablas. Ahora construimos una estrella que lo haga más sencillo y comprobamos que no hemos perdido nada por el camino.
 
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
+
 Crea el cuaderno `/workspace/notebooks/sesion-03.ipynb` y abre la base de datos del proyecto:
 
 ```python
@@ -101,19 +103,71 @@ con.sql("SHOW TABLES").show()
 
 1. Antes de escribir código, declara en una celda *Markdown* el grano de la tabla de hechos con una frase. ¿Se podría guardar en ella el total del pedido?
 
-2. Crea `dim_producto`, `dim_cliente` y `fact_ventas` con el código de los apuntes. Incluye el miembro desconocido en las dos dimensiones.
+2. Crea `dim_producto`, `dim_cliente` y `fact_ventas`.
 
-    Más adelante tendrás que volver a crear `fact_ventas` varias veces, así que guarda su código en una función:
+    1. Las dimensiones son las de los apuntes, con su miembro desconocido. Ejecuta el código y localiza qué hace que no se pierda ningún producto:
 
-    ```python
-    def crear_hechos():
+        ```python
         con.sql("""
-            CREATE OR REPLACE TABLE fact_ventas AS
-            ...
+            CREATE OR REPLACE TABLE dim_producto AS
+            SELECT row_number() OVER (ORDER BY p.product_id) AS producto_sk,
+                   p.product_id AS producto_id,
+                   p.product_name AS nombre,
+                   COALESCE(c.category_name, '(sin asignar)') AS categoria,
+                   COALESCE(d.department_name, '(sin asignar)') AS departamento,
+                   p.product_price AS precio_catalogo
+            FROM products p
+            LEFT JOIN categories c ON c.category_id   = p.product_category_id
+            LEFT JOIN departments d ON d.department_id = c.category_department_id
+        """)
+        con.sql("""
+            INSERT INTO dim_producto
+            VALUES (-1, -1, '(desconocido)', '(desconocido)', '(desconocido)', 0)
         """)
 
-    crear_hechos()
-    ```
+        con.sql("""
+            CREATE OR REPLACE TABLE dim_cliente AS
+            SELECT row_number() OVER (ORDER BY customer_id) AS cliente_sk,
+                   customer_id AS cliente_id,
+                   customer_fname || ' ' || customer_lname AS nombre,
+                   customer_city AS ciudad,
+                   customer_state AS provincia
+            FROM customers
+        """)
+        con.sql("""
+            INSERT INTO dim_cliente VALUES (-1, -1, '(desconocido)', '(desconocido)', '(desconocido)')
+        """)
+        ```
+
+    1. Más adelante tendrás que volver a crear `fact_ventas` varias veces, así que su código va en una función. Completa las dos combinaciones con las dimensiones, de forma que no se pierda ninguna venta:
+
+        ```python
+        def crear_hechos():
+            con.sql("""
+                CREATE OR REPLACE TABLE fact_ventas AS
+                SELECT oi.order_item_id AS linea_id,
+                       o.order_id AS pedido_id,
+                       COALESCE(dc.cliente_sk,  -1) AS cliente_sk,
+                       COALESCE(dp.producto_sk, -1) AS producto_sk,
+                       CAST(o.order_date AS DATE) AS fecha_id,
+                       o.order_status AS estado,
+                       oi.order_item_quantity AS cantidad,
+                       oi.order_item_subtotal AS importe,
+                       oi.order_item_product_price AS precio_unitario
+                FROM orders o
+                JOIN order_items oi ON oi.order_item_order_id = o.order_id
+                ... dim_producto dp ON ...
+                ... dim_cliente  dc ON ...
+            """)
+
+        crear_hechos()
+        ```
+
+        ??? tip "Pista"
+            ```sql
+            LEFT JOIN dim_producto dp ON dp.producto_id = oi.order_item_product_id
+            LEFT JOIN dim_cliente  dc ON dc.cliente_id  = o.order_customer_id
+            ```
 
 3. Calcula los ingresos por departamento con la estrella y compáralos con la referencia de la sesión 2. Si no hay diferencias, la consulta no devuelve ninguna fila:
 
@@ -122,6 +176,14 @@ con.sql("SHOW TABLES").show()
     EXCEPT
     FROM referencia;
     ```
+
+    ??? tip "Pista"
+        ```sql
+        SELECT dp.departamento, sum(f.importe) AS ingresos
+        FROM fact_ventas f
+        JOIN dim_producto dp ON dp.producto_sk = f.producto_sk
+        GROUP BY ALL
+        ```
 
     `EXCEPT` solo mira en un sentido. ¿Qué error no detectaría?
 
@@ -135,6 +197,17 @@ con.sql("SHOW TABLES").show()
 
     control()
     ```
+
+    La primera vez deben salir 172.198 líneas en las dos primeras columnas, ninguna sin producto y un importe de 34.322.619,93.
+
+    ??? tip "Pista"
+        ```sql
+        SELECT (SELECT count(*) FROM order_items)  AS lineas_origen,
+               count(*)                            AS lineas_hecho,
+               count(*) FILTER (producto_sk = ...) AS sin_producto,
+               sum(...)                            AS importe
+        FROM fact_ventas
+        ```
 
 5. Añade una venta de un producto que no existe, vuelve a crear `fact_ventas` y repite el control. ¿Qué ha cambiado?
 
@@ -160,7 +233,7 @@ con.sql("SHOW TABLES").show()
     - De los datos de un cliente, ¿en cuáles conservarías la historia y en cuáles basta con el último valor?
 
 !!! abstract "Para ir más allá"
-    - Crea [`dim_fecha`](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y averigua qué día de la semana se ingresa más.
+    - Crea en el proyecto [`dim_fecha`](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#la-dimension-de-fecha) y averigua qué día de la semana se ingresa más.
     - Construye `dim_cliente_hist` con el [histórico de clientes](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html#scd-tipo-2-sobre-datos-reales). Compara los ingresos de cada provincia según dónde vivía el cliente al comprar y según dónde vive ahora. Si reutilizas el código de los apuntes, usa la conexión al proyecto y carga antes el histórico, que está en `/sample-data/retail_db/retail_db_clientes_historico.csv`. ¿Cambia el total? ¿Qué provincia varía más?
 
 !!! example "¿Y con IA? (opcional, 15-20 min)"

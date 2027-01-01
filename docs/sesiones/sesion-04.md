@@ -30,14 +30,14 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, y se hace en un cuaderno *Jupyter* nuevo, dentro de `/workspace/notebooks`.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 40 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 25 min | Del disco a *HDFS* y de *HDFS* a los objetos |
-| 40 min | *Buckets*, claves y zonas del lago: subir datos con *Python* |
-| 40 min | *DuckDB* sobre *S3* y particionado |
-| 75 min | Actividad |
+| 20 min | Del disco a *HDFS* y de *HDFS* a los objetos |
+| 35 min | *Buckets*, claves y zonas del lago: subir datos con *Python* |
+| 35 min | *DuckDB* sobre *S3* y particionado |
+| 70 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-04.md) es opcional y no cuenta en las 3 h.
 
@@ -66,9 +66,9 @@ Todas las lecturas de la sesión están en la misma página de los apuntes, [Alm
 
 | Bloque | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
-| Del disco a *HDFS* y de *HDFS* a los objetos (25 min) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos)<br>[*HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs): [bloques](https://aitor-medrano.github.io/iabd/de/object-storage.html#bloques), [replicación y tolerancia a fallos](https://aitor-medrano.github.io/iabd/de/object-storage.html#replicacion-y-tolerancia-a-fallos), [*namenode* y *datanodes*](https://aitor-medrano.github.io/iabd/de/object-storage.html#arquitectura-namenode-y-datanodes) y [*data locality*](https://aitor-medrano.github.io/iabd/de/object-storage.html#data-locality)<br>[De *HDFS* al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando *HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema *Hadoop*](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) | |
-| *Buckets*, claves y zonas del lago: subir datos con *Python* (40 min) | [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos): [el modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [*S3* y *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio) y [claves de acceso](https://aitor-medrano.github.io/iabd/de/object-storage.html#claves-de-acceso)<br>[Caso 1: cargando datos en *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-1-cargando-datos-en-minio), completo<br>[Caso 2: *MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python), completo | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
-| *DuckDB* sobre *S3* y particionado (40 min) | [Caso 3: conectando *DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio), completo<br>[Caso 4: particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos), completo | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
+| Del disco a *HDFS* y de *HDFS* a los objetos (20 min) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos)<br>[*HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs): [bloques](https://aitor-medrano.github.io/iabd/de/object-storage.html#bloques), [replicación y tolerancia a fallos](https://aitor-medrano.github.io/iabd/de/object-storage.html#replicacion-y-tolerancia-a-fallos), [*namenode* y *datanodes*](https://aitor-medrano.github.io/iabd/de/object-storage.html#arquitectura-namenode-y-datanodes) y [*data locality*](https://aitor-medrano.github.io/iabd/de/object-storage.html#data-locality)<br>[De *HDFS* al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando *HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema *Hadoop*](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) | |
+| *Buckets*, claves y zonas del lago: subir datos con *Python* (35 min) | [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos): [el modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [*S3* y *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio) y [claves de acceso](https://aitor-medrano.github.io/iabd/de/object-storage.html#claves-de-acceso)<br>[Caso 1: cargando datos en *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-1-cargando-datos-en-minio), completo<br>[Caso 2: *MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python), completo | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
+| *DuckDB* sobre *S3* y particionado (35 min) | [Caso 3: conectando *DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio), completo<br>[Caso 4: particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos), completo | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-04.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -89,6 +89,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 ## Actividad de la sesión
 
 Hasta ahora el proyecto vive en una carpeta de nuestro equipo. Lo llevamos al almacén de objetos y lo repartimos por zonas, para que otras herramientas puedan leerlo.
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-04.ipynb` y prepara los dos clientes que vamos a usar. Las credenciales están en las variables de entorno del contenedor `lab`:
 
@@ -128,6 +130,13 @@ con.sql(f"""
     ...
     ```
 
+    ??? tip "Pista"
+        ```python
+        respuesta = s3.list_objects_v2(Bucket="raw-data", Prefix="proyecto/")
+        for obj in respuesta["Contents"]:
+            print(obj["Key"], obj["Size"])
+        ```
+
 2. Con *DuckDB*, lee los pedidos de `raw-data` y escribe en `processed` una copia particionada por año y mes. Tendrás que crear las dos columnas en la consulta:
 
     ```sql
@@ -137,6 +146,12 @@ con.sql(f"""
     TO 's3://processed/proyecto/orders_mes'
     (FORMAT parquet, PARTITION_BY (anyo, mes), OVERWRITE_OR_IGNORE);
     ```
+
+    ??? tip "Pista"
+        ```sql
+        SELECT *, year(order_date) AS anyo, month(order_date) AS mes
+        FROM 's3://raw-data/proyecto/orders.parquet'
+        ```
 
     Búscala en la consola. ¿Cuántas carpetas ves? ¿Existen de verdad?
 
@@ -175,6 +190,17 @@ con.sql(f"""
     con.sql("FROM ingresos EXCEPT FROM 's3://warehouse/proyecto/referencia.parquet'").show()
     con.sql("FROM 's3://warehouse/proyecto/referencia.parquet' EXCEPT FROM ingresos").show()
     ```
+
+    ??? tip "Pista"
+        Es la consulta de la sesión 3, con las rutas del almacén en lugar de las tablas:
+
+        ```sql
+        SELECT dp.departamento, sum(f.importe) AS ingresos
+        FROM 's3://warehouse/proyecto/fact_ventas.parquet' f
+        JOIN 's3://warehouse/proyecto/dim_producto.parquet' dp
+          ON ...
+        GROUP BY ALL
+        ```
 
     ¿Hace falta que `dim_cliente` lleve el nombre del cliente en esta zona?
 

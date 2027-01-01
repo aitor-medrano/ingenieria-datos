@@ -31,14 +31,14 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en la sesión anterior, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, y se hace en un cuaderno *Jupyter* nuevo, dentro de `/workspace/notebooks`.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 40 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 45 min | DuckDB: cuándo basta con él, carga de datos y SQL amigable |
+| 40 min | DuckDB: cuándo basta con él, carga de datos y SQL amigable |
 | 30 min | Agrupar y combinar: agregaciones y CTE |
-| 35 min | Funciones de ventana: *ranking* y desplazamiento |
-| 70 min | Actividad |
+| 30 min | Funciones de ventana: *ranking* y desplazamiento |
+| 60 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-02.md) es opcional y no cuenta en las 3 h.
 
@@ -62,9 +62,9 @@ Todas las lecturas de la sesión están en la misma página de los apuntes, [SQL
 
 | Bloque | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
-| DuckDB: cuándo basta con él, carga de datos y SQL amigable (45 min) | [Caso 0: cuando los datos no caben en Excel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-0-cuando-los-datos-no-caben-en-excel), completo<br>[DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#duckdb): [primeros pasos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#primeros-pasos), [cargando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), [guardando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#guardando-datos) y [SQL amigable](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sql-amigable) | [Manejando ficheros grandes](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | [sql-analitico.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/sql-analitico.ipynb) |
+| DuckDB: cuándo basta con él, carga de datos y SQL amigable (40 min) | [Caso 0: cuando los datos no caben en Excel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-0-cuando-los-datos-no-caben-en-excel), completo<br>[DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#duckdb): [primeros pasos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#primeros-pasos), [cargando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cargando-datos), [guardando datos](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#guardando-datos) y [SQL amigable](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sql-amigable) | [Cuando la detección automática no basta](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cuando-la-deteccion-automatica-no-basta), [expresiones más cómodas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#expresiones-mas-comodas), con su autoevaluación, y [manejando ficheros grandes](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | [sql-analitico.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/sql-analitico.ipynb) |
 | Agrupar y combinar: agregaciones y CTE (30 min) | [Nivel 2: agrupar y combinar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-2-agrupar-y-combinar): [combinaciones y agregaciones](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#combinaciones-y-agregaciones) y [CTE](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#cte) | [Agregaciones multinivel](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregaciones-multinivel) y [pivotar](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#pivotar) | El mismo |
-| Funciones de ventana: *ranking* y desplazamiento (35 min) | [Nivel 3: funciones de ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-3-funciones-de-ventana): [sintaxis](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sintaxis), [funciones de *ranking*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#funciones-de-ranking) y [desplazamiento](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#desplazamiento) | [Agregados como ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregados-como-ventana) y [caso 1: analítica de ventas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) | El mismo |
+| Funciones de ventana: *ranking* y desplazamiento (30 min) | [Nivel 3: funciones de ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#nivel-3-funciones-de-ventana): [sintaxis](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#sintaxis), [funciones de *ranking*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#funciones-de-ranking) y [desplazamiento](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#desplazamiento) | [Agregados como ventana](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#agregados-como-ventana) y [caso 1: analítica de ventas](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#caso-1-analitica-de-ventas) | El mismo |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-02.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -84,6 +84,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 ## Actividad de la sesión
 
 Continuamos el proyecto del curso. En la sesión 1 conocimos los orígenes y guardamos una primera copia. Ahora respondemos a la pregunta que nos acompañará hasta el final: ¿cuánto ingresa cada departamento?
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-02.ipynb` y carga los ficheros en una base de datos persistente. Es el momento de corregir el tipo de los importes, que dejamos pendiente:
 
@@ -127,11 +129,47 @@ for tabla, columna in [("products", "product_price"),
     # └──────────────┴───────────────┘
     ```
 
+    ??? tip "Pista"
+        Cada línea de pedido tiene un producto, cada producto una categoría y cada categoría un departamento. Completa las dos combinaciones que faltan:
+
+        ```sql
+        SELECT d.department_name AS departamento,
+               sum(oi.order_item_subtotal) AS ingresos
+        FROM order_items oi
+        JOIN products p    ON p.product_id = oi.order_item_product_id
+        JOIN categories c  ON ...
+        JOIN departments d ON ...
+        GROUP BY ALL
+        ```
+
 2. Antes de dar por bueno el resultado, comprueba que la suma de todos los departamentos coincide con el total de `order_items`.
 
     1. ¿Coinciden? ¿Por qué?
 
+        ??? tip "Pista"
+            ```python
+            con.sql("""
+                SELECT (SELECT sum(ingresos) FROM referencia)             AS suma_departamentos,
+                       (SELECT sum(order_item_subtotal) FROM order_items) AS total_lineas
+            """).show()
+            ```
+
     1. En la sesión 1 vimos que hay productos con una categoría que no existe. ¿Por qué no han afectado al total?
+
+        ??? tip "Pista"
+            Comprueba si se ha vendido alguno:
+
+            ```python
+            con.sql("""
+                SELECT count(DISTINCT p.product_id) AS productos_sin_departamento,
+                       count(oi.order_item_id)      AS lineas_vendidas
+                FROM products p
+                LEFT JOIN categories c   ON c.category_id = p.product_category_id
+                LEFT JOIN departments d  ON d.department_id = c.category_department_id
+                LEFT JOIN order_items oi ON oi.order_item_product_id = p.product_id
+                WHERE d.department_id IS NULL
+            """).show()
+            ```
 
     1. ¿Qué pasaría si mañana se vendiera uno de esos productos? ¿Preferirías que la consulta lo descartara o que lo mostrara aparte? Justifica la respuesta.
 
@@ -146,6 +184,21 @@ for tabla, columna in [("products", "product_price"),
 
     !!! tip "Agrupa antes en una CTE"
         DuckDB todavía no permite combinar `QUALIFY` con `GROUP BY ALL` en la misma consulta. Calcula primero los ingresos por cliente en una CTE y aplica el *ranking* después.
+
+    ??? tip "Pista"
+        ```sql
+        WITH por_cliente AS (
+            SELECT o.order_customer_id AS cliente,
+                   sum(oi.order_item_subtotal) AS ingresos
+            FROM orders o
+            JOIN order_items oi ON oi.order_item_order_id = o.order_id
+            GROUP BY ALL
+        )
+        SELECT rank() OVER (ORDER BY ...) AS puesto, cliente, ingresos
+        FROM por_cliente
+        QUALIFY ...
+        ORDER BY puesto
+        ```
 
 5. Amplía la ficha del origen en una celda *Markdown*:
     - Qué hemos contado como ingreso. ¿Incluye los pedidos cancelados?
