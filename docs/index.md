@@ -86,7 +86,7 @@ El curso tiene una duración de 35 h, repartidas en cinco semanas con una carga 
 
     ---
 
-    Dudas y ejercicio guiado (5 h)
+    Dudas y finalización de proyecto (5 h)
 
     Extra: [Ventas en tiempo real con Kafka](extras/kafka.md)
 
