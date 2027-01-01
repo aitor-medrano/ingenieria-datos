@@ -30,20 +30,20 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, ahora con *Spark* en lugar de *DuckDB*.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 45 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 45 min | Qué es *Spark*: arquitectura, ejecución perezosa, *jobs*, *stages* y *tasks* |
+| 35 min | Qué es *Spark*: arquitectura, ejecución perezosa, *jobs*, *stages* y *tasks* |
 | 35 min | *DataFrames* y *Spark SQL* |
 | 30 min | Conectar con *MySQL* y con el catálogo |
-| 70 min | Actividad |
+| 65 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-09.md) es opcional y no cuenta en las 3 h.
 
 ## Antes de empezar
 
-Detén la receta de la sesión anterior y arranca `spark`, que incluye *Spark*, *Polaris*, *MinIO*, *MySQL* y *MongoDB*. La primera vez tarda más, porque hay que construir la imagen:
+Detén la receta de la sesión anterior y arranca `spark`, que incluye *Spark*, *Polaris*, *MinIO*, *MySQL* y *MongoDB*. La primera vez tarda bastante más, porque hay que construir la imagen, así que conviene hacerlo antes de la sesión:
 
 ```bash
 docker compose --profile lab --profile polaris down
@@ -62,11 +62,13 @@ Igual que en las sesiones anteriores, la columna "En la sesión" indica los apar
 
 Comenzaremos con el problema que resuelve *Spark* y con la comparación entre sus tiempos y los de *DuckDB*. A continuación, veremos cómo divide el trabajo y cómo se observa en la *Spark UI*. Finalmente, repasaremos las operaciones más habituales con *DataFrames*, leeremos *MySQL* en paralelo y abriremos las tablas del catálogo.
 
-| Apuntes | En la sesión | Para profundizar |
+Las lecturas de la sesión están en cuatro páginas de los apuntes: [Fundamentos de Apache Spark](https://aitor-medrano.github.io/iabd/spark/spark.html), [Spark DataFrames y Spark SQL](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html), [Uso avanzado de Spark DataFrames](https://aitor-medrano.github.io/iabd/spark/agregaciones.html) y [Fuentes, destinos y catálogo](https://aitor-medrano.github.io/iabd/spark/catalog.html). Cada fila de la tabla es uno de los bloques del [plan de la sesión](#plan-de-la-sesion), con la página y los apartados que le corresponden:
+
+| Bloque | En la sesión | Para profundizar |
 | --- | --- | --- |
-| [Fundamentos de Spark](https://aitor-medrano.github.io/iabd/spark/spark.html) | [Por qué y cuándo usarlo](https://aitor-medrano.github.io/iabd/spark/spark.html#por-que-y-cuando-usar-spark), [caso 1: DuckDB y Spark](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-1-la-misma-consulta-en-duckdb-y-en-spark), [arquitectura](https://aitor-medrano.github.io/iabd/spark/spark.html#arquitectura), [ejecución perezosa](https://aitor-medrano.github.io/iabd/spark/spark.html#ejecucion-perezosa) y [*job*, *stage* y *task*](https://aitor-medrano.github.io/iabd/spark/spark.html#job-stage-y-task) | [Caso 2: la Spark UI](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-2-jobs-stages-y-tasks-en-la-spark-ui) y [caso 3: un clúster](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-3-un-cluster-standalone) |
-| [DataFrames](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html) | [Datos y esquemas](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#datos-y-esquemas), [la API de DataFrames](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#dataframe-api) y [usando SQL](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#usando-sql) | [Trabajando con datos sucios](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#trabajando-con-datos-sucios) |
-| [Fuentes y catálogo](https://aitor-medrano.github.io/iabd/spark/catalog.html) | [Leyendo en paralelo](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-en-paralelo), [leyendo el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-el-lago) y [escribiendo en el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#escribiendo-en-el-lago) | [Empujando los filtros](https://aitor-medrano.github.io/iabd/spark/catalog.html#empujando-los-filtros) y [Spark y MongoDB](https://aitor-medrano.github.io/iabd/spark/catalog.html#spark-mongodb) |
+| Qué es *Spark*: arquitectura, ejecución perezosa, *jobs*, *stages* y *tasks* (35 min) | Fundamentos de Apache Spark: [por qué y cuándo usar Spark](https://aitor-medrano.github.io/iabd/spark/spark.html#por-que-y-cuando-usar-spark)<br>[Caso 1: la misma consulta en DuckDB y en Spark](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-1-la-misma-consulta-en-duckdb-y-en-spark), completo<br>[Arquitectura](https://aitor-medrano.github.io/iabd/spark/spark.html#arquitectura): [aplicaciones Spark](https://aitor-medrano.github.io/iabd/spark/spark.html#aplicaciones-spark), [ejecución perezosa](https://aitor-medrano.github.io/iabd/spark/spark.html#ejecucion-perezosa) y [*job*, *stage* y *task*](https://aitor-medrano.github.io/iabd/spark/spark.html#job-stage-y-task)<br>[Caso 2: *jobs*, *stages* y *tasks* en la Spark UI](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-2-jobs-stages-y-tasks-en-la-spark-ui): [las transformaciones no ejecutan nada](https://aitor-medrano.github.io/iabd/spark/spark.html#las-transformaciones-no-ejecutan-nada) y [la acción lanza los *jobs*](https://aitor-medrano.github.io/iabd/spark/spark.html#la-accion-lanza-los-jobs) | [Leer no siempre es perezoso](https://aitor-medrano.github.io/iabd/spark/spark.html#leer-no-siempre-es-perezoso) y [caso 3: un clúster *standalone*](https://aitor-medrano.github.io/iabd/spark/spark.html#caso-3-un-cluster-standalone) |
+| *DataFrames* y *Spark SQL* (35 min) | Spark DataFrames y Spark SQL: [DataFrame API](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#dataframe-api), con [proyectando](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#proyectando), [trabajando con columnas](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#trabajando-con-columnas) y [filtrando](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#filtrando)<br>[Usando SQL](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#usando-sql): [vistas temporales](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#vistas-temporales)<br>Uso avanzado de Spark DataFrames: [agrupando](https://aitor-medrano.github.io/iabd/spark/agregaciones.html#agrupando) y [*joins* mediante la API](https://aitor-medrano.github.io/iabd/spark/agregaciones.html#mediante-la-api) | [Datos y esquemas](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#datos-y-esquemas) y [trabajando con datos sucios](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#trabajando-con-datos-sucios) |
+| Conectar con *MySQL* y con el catálogo (30 min) | Fuentes, destinos y catálogo: [Spark JDBC](https://aitor-medrano.github.io/iabd/spark/catalog.html#spark-jdbc), con [leyendo datos](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-datos) y [leyendo en paralelo](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-en-paralelo)<br>[Spark SQL Catalog](https://aitor-medrano.github.io/iabd/spark/catalog.html#spark-sql-catalog): [leyendo el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-el-lago) y [escribiendo en el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#escribiendo-en-el-lago) | [Empujando los filtros](https://aitor-medrano.github.io/iabd/spark/catalog.html#empujando-los-filtros), [Spark MongoDB](https://aitor-medrano.github.io/iabd/spark/catalog.html#spark-mongodb), [viajando en el tiempo](https://aitor-medrano.github.io/iabd/spark/catalog.html#viajando-en-el-tiempo) y [tablas de metadatos](https://aitor-medrano.github.io/iabd/spark/catalog.html#tablas-de-metadatos) |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-09.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -87,6 +89,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 ## Actividad de la sesión
 
 La tienda prevé crecer y nos preguntan si deberíamos pasar el proyecto a *Spark*. Antes de contestar, vamos a obtener el informe con él, comprobar que da el mismo resultado y mirar cómo ha repartido el trabajo.
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-09.ipynb` en el *JupyterLab* de *Spark*:
 
@@ -110,6 +114,11 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
 
     1. Cuenta las filas de `lago.proyecto_bronze.orders` y las de `lago.proyecto_silver.pedidos`. ¿Con cuál de las dos calcularías los ingresos? ¿Qué obtendrías con la otra?
 
+        ```python
+        print("bronze.orders: ", spark.table("lago.proyecto_bronze.orders").count())
+        print("silver.pedidos:", spark.table("lago.proyecto_silver.pedidos").count())
+        ```
+
 2. Calcula los ingresos por departamento con *Spark SQL*.
 
     1. Adapta la consulta que publicaste en *gold* en la sesión 8. Cambia muy poco:
@@ -122,6 +131,18 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
             ...
         """)
         ```
+
+        ??? tip "Pista"
+            ```sql
+            SELECT d.department_name AS departamento,
+                   sum(CAST(i.order_item_subtotal AS DECIMAL(10,2))) AS ingresos
+            FROM lago.proyecto_bronze.order_items i
+            JOIN lago.proyecto_silver.pedidos o     ON o.pedido_id = i.order_item_order_id
+            JOIN lago.proyecto_bronze.products p    ON p.product_id = i.order_item_product_id
+            JOIN lago.proyecto_bronze.categories c  ON c.category_id = p.product_category_id
+            JOIN lago.proyecto_bronze.departments d ON d.department_id = c.category_department_id
+            GROUP BY d.department_name
+            ```
 
     1. ¿Cuánto ha tardado esa celda? ¿Se ha calculado ya algo? Ejecuta `informe.show()` y vuelve a mirar el tiempo.
 
@@ -139,15 +160,26 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
 
         ```python
         lineas = spark.table("lago.proyecto_bronze.order_items")
+        pedidos = spark.table("lago.proyecto_silver.pedidos")
         productos = spark.table("lago.proyecto_bronze.products")
-        ...
+        categorias = spark.table("lago.proyecto_bronze.categories")
+        departamentos = spark.table("lago.proyecto_bronze.departments")
 
         informe_df = (lineas
+            .join(pedidos, F.col("pedido_id") == F.col("order_item_order_id"))
             .join(productos, F.col("product_id") == F.col("order_item_product_id"))
             ...
             .groupBy(F.col("department_name").alias("departamento"))
             .agg(...))
         ```
+
+        ??? tip "Pista"
+            ```python
+                .join(categorias, F.col("category_id") == F.col("product_category_id"))
+                .join(departamentos, F.col("department_id") == F.col("category_department_id"))
+                .groupBy(F.col("department_name").alias("departamento"))
+                .agg(F.sum(F.col("order_item_subtotal").cast("decimal(10,2)")).alias("ingresos")))
+            ```
 
     1. ¿Cuál de las dos versiones te resulta más clara? ¿Cuál enseñarías primero a tu alumnado?
 
@@ -159,7 +191,7 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
         informe_df.explain()
         ```
 
-    1. Abre la *Spark UI* y busca la última ejecución. ¿Cuántos *stages* tiene? ¿Qué *stage* lee más datos?
+    1. Abre la *Spark UI* y busca la última ejecución en las pestañas *Jobs* y *Stages*. ¿Cuántos *stages* tiene? ¿Qué *stage* lee más datos?
 
     1. Vuelve a medir `informe.show()` y compáralo con el tiempo del punto 2. ¿Por qué ha bajado, si la consulta es la misma?
 
@@ -201,11 +233,24 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
     1. Calcula los pedidos y los ingresos de cada mes a partir de `proyecto_silver.pedidos` y las líneas, y guárdalos:
 
         ```python
-        por_mes = ...
+        por_mes = (pedidos
+            .join(lineas, F.col("pedido_id") == F.col("order_item_order_id"))
+            .groupBy(F.date_trunc("month", "fecha").cast("date").alias("mes"))
+            .agg(... .alias("pedidos"),
+                 ... .alias("ingresos")))
         por_mes.writeTo("lago.proyecto_gold.ingresos_por_mes").using("iceberg").createOrReplace()
         ```
 
+        ??? tip "Pista"
+            Cada pedido aparece una vez por línea, así que hay que contarlo sin repetir: `F.countDistinct("pedido_id")`. Los ingresos se suman como en el paso 3.
+
     1. Comprueba que la suma de todos los meses es la misma que la de la referencia. ¿Por qué deben coincidir?
+
+        ??? tip "Pista"
+            ```python
+            spark.table("lago.proyecto_gold.ingresos_por_mes").agg(F.sum("ingresos")).show()
+            referencia.agg(F.sum("ingresos")).show()
+            ```
 
 7. Amplía la ficha del origen en una celda *Markdown*:
     - ¿Pasarías hoy este proyecto a *Spark*? Justifícalo con lo que has medido.

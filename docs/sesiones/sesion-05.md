@@ -30,13 +30,13 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso, y se hace con un *script* de *Python* y un cuaderno *Jupyter* nuevo.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 40 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 30 min | Patrones de ingesta: carga completa, incremental e idempotencia |
-| 35 min | dlt: el primer *pipeline* y la carga incremental |
-| 40 min | Credenciales y extracción desde MySQL |
+| 20 min | Patrones de ingesta: carga completa, incremental e idempotencia |
+| 30 min | dlt: el primer *pipeline* y la carga incremental |
+| 35 min | Credenciales y extracción desde MySQL |
 | 75 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-05.md) es opcional y no cuenta en las 3 h.
@@ -64,11 +64,13 @@ Igual que en las sesiones anteriores, la columna "En la sesión" indica los apar
 
 Comenzaremos con las ideas que comparten todas las herramientas de ingesta: por qué se carga el dato en crudo, qué diferencia hay entre traerlo todo o solo lo nuevo, y cómo conseguir que repetir una carga no duplique filas. A continuación, veremos cómo resuelve *dlt* esos problemas con un ejemplo de pocas filas. Finalmente, sacaremos las credenciales del código y extraeremos los pedidos de *MySQL*, que es el caso que continúa la actividad.
 
-| Apuntes | En la sesión | Para profundizar |
+Todas las lecturas de la sesión están en la misma página de los apuntes, [Extracción y carga con dlt](https://aitor-medrano.github.io/iabd/de/dlt.html). Cada fila de la tabla es uno de los bloques del [plan de la sesión](#plan-de-la-sesion), con los apartados que le corresponden:
+
+| Bloque | En la sesión | Para profundizar |
 | --- | --- | --- |
-| [Patrones de ingesta](https://aitor-medrano.github.io/iabd/de/dlt.html#patrones-de-ingesta) | [EL antes que T](https://aitor-medrano.github.io/iabd/de/dlt.html#el-antes-que-t), [carga completa e incremental](https://aitor-medrano.github.io/iabd/de/dlt.html#full-load-vs-carga-incremental) e [idempotencia](https://aitor-medrano.github.io/iabd/de/dlt.html#idempotencia) | [*Backfills*](https://aitor-medrano.github.io/iabd/de/dlt.html#backfills) y [API y paginación](https://aitor-medrano.github.io/iabd/de/dlt.html#apis-y-paginacion) |
-| [dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#dlt) | [Hola dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#hola-dlt) y [carga incremental idempotente](https://aitor-medrano.github.io/iabd/de/dlt.html#carga-incremental-idempotente) | [Caso 1: usando un API](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-1-usando-un-api) |
-| [Extraer de una base de datos](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-3-extrayendo-de-una-base-de-datos-relacional) | [Configuración y credenciales](https://aitor-medrano.github.io/iabd/de/dlt.html#configuracion-y-credenciales), [caso 3: MySQL](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-3-extrayendo-de-una-base-de-datos-relacional) y [cargando varias tablas](https://aitor-medrano.github.io/iabd/de/dlt.html#cargando-varias-tablas) | [Caso 2: carga en MinIO](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-2-carga-en-minio), [caso 4: MongoDB](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-4-extrayendo-de-una-base-de-datos-documental) y [alternativas a dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#alternativas-a-dlt) |
+| Patrones de ingesta: carga completa, incremental e idempotencia (20 min) | [EL antes que T](https://aitor-medrano.github.io/iabd/de/dlt.html#el-antes-que-t)<br>[Patrones de ingesta](https://aitor-medrano.github.io/iabd/de/dlt.html#patrones-de-ingesta): [*full load* vs carga incremental](https://aitor-medrano.github.io/iabd/de/dlt.html#full-load-vs-carga-incremental) e [idempotencia](https://aitor-medrano.github.io/iabd/de/dlt.html#idempotencia) | [*Backfills*](https://aitor-medrano.github.io/iabd/de/dlt.html#backfills) y [APIs y paginación](https://aitor-medrano.github.io/iabd/de/dlt.html#apis-y-paginacion) |
+| dlt: el primer *pipeline* y la carga incremental (30 min) | [dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#dlt): [hola dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#hola-dlt) y [carga incremental idempotente](https://aitor-medrano.github.io/iabd/de/dlt.html#carga-incremental-idempotente) | [Caso 1: usando un API](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-1-usando-un-api) |
+| Credenciales y extracción desde MySQL (35 min) | [Configuración y credenciales](https://aitor-medrano.github.io/iabd/de/dlt.html#configuracion-y-credenciales)<br>[Caso 3: extrayendo de una base de datos relacional](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-3-extrayendo-de-una-base-de-datos-relacional), completo | [Caso 2: carga en MinIO](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-2-carga-en-minio), [caso 4: extrayendo de una base de datos documental](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-4-extrayendo-de-una-base-de-datos-documental) y [alternativas a dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#alternativas-a-dlt) |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-05.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -90,6 +92,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 
 Al terminar la sesión 4 anotamos los pasos que habría que repetir a mano si entraran pedidos nuevos. Hoy eliminamos el primero, la copia de las tablas de *MySQL*. El resultado será un *script* que deja los datos en crudo en una base de datos nueva, `retail_elt.duckdb`, sobre la que trabajaremos con *dbt* en la sesión 6.
 
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
+
 Abre un terminal en *JupyterLab* (*File → New → Terminal*) y sitúate en la carpeta del proyecto:
 
 ```bash
@@ -97,7 +101,21 @@ cd /workspace/notebooks/proyecto
 mkdir -p .dlt
 ```
 
-1. Guarda en `.dlt/secrets.toml` la conexión con *MySQL*. Usa el usuario `iabd`, con contraseña `iabd`, que solo puede leer y modificar las filas de la tienda. Después, completa el *script* `carga.py` para que lleve las seis tablas a *DuckDB*, al esquema `raw`, y las sustituya por completo en cada ejecución:
+1. Guarda en `.dlt/secrets.toml` la conexión con *MySQL*. El usuario `iabd` solo puede leer y modificar las filas de la tienda:
+
+    ```bash
+    cat > .dlt/secrets.toml <<'EOF'
+    [sources.sql_database.credentials]
+    drivername = "mysql+pymysql"
+    username = "iabd"
+    password = "iabd"
+    host = "mysql-retail"
+    port = 3306
+    database = "retail_db"
+    EOF
+    ```
+
+    Después, crea en la misma carpeta el *script* `carga.py` y complétalo para que lleve las seis tablas a *DuckDB*, al esquema `raw`, y las sustituya por completo en cada ejecución:
 
     ```python
     import dlt
@@ -105,7 +123,8 @@ mkdir -p .dlt
 
     pipeline = dlt.pipeline(
         pipeline_name="retail_elt",
-        ...
+        destination=...,
+        dataset_name=...,
     )
 
     fuente = sql_database(
@@ -119,6 +138,11 @@ mkdir -p .dlt
     ```
 
     Ejecútalo con `python carga.py`. Se creará el fichero `retail_elt.duckdb`, con el nombre del *pipeline*.
+
+    La tabla `order_items` debe tener 172.198 filas.
+
+    ??? tip "Pista"
+        El destino es `"duckdb"`, el *dataset* es el esquema donde se crean las tablas, `"raw"`, y la forma de escritura que vacía la tabla antes de cargarla es `"replace"`.
 
     !!! tip "Avisos sobre el tipo FLOAT"
         Aparecen tres avisos `unknown data type FLOAT`, uno por cada columna con importes. La carga termina bien. Lo revisamos en el siguiente paso.
@@ -143,7 +167,30 @@ mkdir -p .dlt
     FROM '/workspace/notebooks/proyecto/referencia.parquet';
     ```
 
+    ??? tip "Pista"
+        Es la consulta de la sesión 2, con el esquema `raw` y el tipo corregido:
+
+        ```sql
+        SELECT d.department_name AS departamento,
+               sum(oi.order_item_subtotal::DECIMAL(10,2)) AS ingresos
+        FROM raw.order_items oi
+        JOIN raw.products p    ON p.product_id = oi.order_item_product_id
+        JOIN raw.categories c  ON c.category_id = p.product_category_id
+        JOIN raw.departments d ON d.department_id = c.category_department_id
+        GROUP BY ALL
+        ```
+
 3. Cierra la conexión con `con.close()` y vuelve a ejecutar `carga.py`. ¿Cuántas filas tiene ahora `raw.order_items`? ¿Y `raw._dlt_loads`? ¿Qué habría pasado con `append`?
+
+    ??? tip "Pista"
+        ```python
+        con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
+        con.sql("""
+            SELECT (SELECT count(*) FROM raw.order_items) AS lineas,
+                   (SELECT count(*) FROM raw._dlt_loads)  AS cargas
+        """).show()
+        con.close()
+        ```
 
 4. Ahora probamos una carga incremental de los pedidos, en un *pipeline* aparte para no tocar el del proyecto. En el cuaderno:
 
@@ -176,13 +223,27 @@ mkdir -p .dlt
     cargar_pedidos()
     ```
 
+    Esta función enseña lo que ha quedado en el destino:
+
+    ```python
+    def destino():
+        with duckdb.connect("prueba_incremental.duckdb", read_only=True) as con:
+            con.sql("""
+                SELECT count(*) AS pedidos, max(order_id) AS ultimo,
+                       max(order_status) FILTER (order_id = 2) AS estado_pedido_2
+                FROM raw.orders
+            """).show()
+
+    destino()
+    ```
+
     En otro terminal de tu equipo, desde la carpeta del *stack*, abre un cliente de *MySQL*:
 
     ```bash
     docker compose exec mysql-retail mysql -u iabd -piabd retail_db
     ```
 
-    Haz los cambios de uno en uno. Después de cada uno, llama a `cargar_pedidos()` y anota cuántas filas trae y qué hay en `prueba_incremental.duckdb`:
+    Haz los cambios de uno en uno:
 
     ```sql
     -- a) Sin cambios
@@ -198,7 +259,16 @@ mkdir -p .dlt
     DELETE FROM orders WHERE order_id > 68883;
     ```
 
-    Antes de llamar a la función, predice el resultado. ¿En qué casos deja de coincidir el destino con el origen? ¿Ha fallado alguna ejecución?
+    Antes de cada uno, predice cuántas filas se cargarán. Después, ejecuta `cargar_pedidos()` y `destino()`, y completa la tabla:
+
+    | Cambio | Predicción | Filas cargadas | ¿Coincide el destino con el origen? |
+    | --- | --- | --- | --- |
+    | a) Ninguno |  |  |  |
+    | b) Pedido nuevo |  |  |  |
+    | c) Cambio de estado |  |  |  |
+    | d) Pedido borrado |  |  |  |
+
+    ¿Ha fallado alguna ejecución?
 
 5. Decide con qué estrategia se queda el proyecto, `replace` o `merge`, y justifícalo con lo que has visto, el tamaño de las tablas y las columnas que tiene el origen. ¿Qué columna le pedirías a quien mantiene la tienda para poder usar la otra?
 

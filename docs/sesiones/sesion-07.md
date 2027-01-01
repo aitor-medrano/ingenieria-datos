@@ -30,20 +30,20 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad continúa el proyecto del curso. Las consultas se hacen en un cuaderno, y el DAG es un fichero *Python* que se guarda en la carpeta del *stack*.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 45 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 30 min | Calidad del dato: perfilar, decidir y probar |
-| 45 min | Conceptos de *Airflow* y primer DAG |
-| 30 min | Orquestar la carga, la transformación y las pruebas |
-| 75 min | Actividad |
+| 35 min | Calidad del dato: perfilar, decidir y probar |
+| 35 min | Conceptos de *Airflow* y primer DAG |
+| 25 min | Orquestar la carga, la transformación y las pruebas |
+| 70 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-07.md) es opcional y no cuenta en las 3 h.
 
 ## Antes de empezar
 
-Si tienes otra receta en marcha, detenla. Después arranca `elt`, que incluye *Airflow*, el nodo `lab`, *MySQL* y *MinIO*. La primera vez tarda más, porque hay que construir la imagen de *Airflow*:
+Si tienes otra receta en marcha, detenla. Después arranca `elt`, que incluye *Airflow*, el nodo `lab`, *MySQL* y *MinIO*. La primera vez tarda bastante más, porque hay que construir la imagen de *Airflow*, así que conviene hacerlo antes de la sesión:
 
 ```bash
 docker compose --profile elt up -d --build
@@ -66,11 +66,15 @@ Igual que en las sesiones anteriores, la columna "En la sesión" indica los apar
 
 Comenzaremos por la calidad: qué dimensiones tiene, cómo se perfila una tabla y cómo se pasa de un hallazgo a una prueba, con su severidad. A continuación, veremos los conceptos de *Airflow* y los pondremos en marcha con un DAG de una sola tarea. Finalmente, seguiremos los casos 2 y 3, que encadenan *dlt* y *dbt* y añaden una puerta de calidad antes de publicar.
 
-| Apuntes | En la sesión | Para profundizar |
+El único código que hay que ejecutar durante la lectura es el del primer DAG. El resto se lee sin crear los ficheros, porque en la actividad lo aplicarás a tu proyecto.
+
+Las lecturas de la sesión están en dos páginas de los apuntes: [Calidad del dato](https://aitor-medrano.github.io/iabd/de/calidad.html) y [Orquestación con Airflow](https://aitor-medrano.github.io/iabd/de/airflow.html). Cada fila de la tabla es uno de los bloques del [plan de la sesión](#plan-de-la-sesion), con la página y los apartados que le corresponden:
+
+| Bloque | En la sesión | Para profundizar |
 | --- | --- | --- |
-| [Calidad del dato](https://aitor-medrano.github.io/iabd/de/calidad.html) | [Qué es la calidad del dato](https://aitor-medrano.github.io/iabd/de/calidad.html#que-es-la-calidad-del-dato), [perfilar antes de exigir](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-1-perfilar-antes-de-exigir), [probar las fuentes](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-2-probar-las-fuentes), [severidad y umbrales](https://aitor-medrano.github.io/iabd/de/calidad.html#severidad-y-umbrales) y [pruebas singulares](https://aitor-medrano.github.io/iabd/de/calidad.html#pruebas-singulares) | [Probar la lógica de los modelos](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-4-probar-la-logica-de-los-modelos), [la puerta de calidad](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-5-la-puerta-de-calidad) y [calidad fuera de dbt](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-6-calidad-fuera-de-dbt) |
-| [Airflow: conceptos](https://aitor-medrano.github.io/iabd/de/airflow.html#conceptos) | [DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#dag), [tareas y operadores](https://aitor-medrano.github.io/iabd/de/airflow.html#tareas-y-operadores), [ejecuciones y estados](https://aitor-medrano.github.io/iabd/de/airflow.html#ejecuciones-y-estados), [fecha lógica](https://aitor-medrano.github.io/iabd/de/airflow.html#programacion-y-fecha-logica), [idempotencia](https://aitor-medrano.github.io/iabd/de/airflow.html#idempotencia) y [caso 1](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-1-hola-airflow) | [Arquitectura](https://aitor-medrano.github.io/iabd/de/airflow.html#arquitectura) y [backfill](https://aitor-medrano.github.io/iabd/de/airflow.html#backfill) |
-| [Airflow: orquestar el pipeline](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-2-orquestando-el-pipeline-elt) | [El DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#el-dag), [una sola escritura a la vez](https://aitor-medrano.github.io/iabd/de/airflow.html#una-sola-escritura-a-la-vez), [cuando algo falla](https://aitor-medrano.github.io/iabd/de/airflow.html#cuando-algo-falla) y [el *quality gate*](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-3-el-quality-gate) | [Assets](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-extra-programacion-orientada-a-datos-con-assets) |
+| Calidad del dato: perfilar, decidir y probar (35 min) | Calidad del dato: [qué es la calidad del dato](https://aitor-medrano.github.io/iabd/de/calidad.html#que-es-la-calidad-del-dato)<br>[Caso 1: perfilar antes de exigir](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-1-perfilar-antes-de-exigir), completo<br>[Caso 2: probar las fuentes](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-2-probar-las-fuentes): [severidad y umbrales](https://aitor-medrano.github.io/iabd/de/calidad.html#severidad-y-umbrales)<br>[Caso 3: reglas de negocio](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-3-reglas-de-negocio): [pruebas singulares](https://aitor-medrano.github.io/iabd/de/calidad.html#pruebas-singulares) | [Frescura](https://aitor-medrano.github.io/iabd/de/calidad.html#frescura), [caso 4: probar la lógica de los modelos](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-4-probar-la-logica-de-los-modelos), [caso 5: la puerta de calidad](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-5-la-puerta-de-calidad) y [caso 6: calidad fuera de dbt](https://aitor-medrano.github.io/iabd/de/calidad.html#caso-6-calidad-fuera-de-dbt) |
+| Conceptos de *Airflow* y primer DAG (35 min) | Orquestación con Airflow: [conceptos](https://aitor-medrano.github.io/iabd/de/airflow.html#conceptos): [DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#dag), [tareas y operadores](https://aitor-medrano.github.io/iabd/de/airflow.html#tareas-y-operadores), [ejecuciones y estados](https://aitor-medrano.github.io/iabd/de/airflow.html#ejecuciones-y-estados), [programación y fecha lógica](https://aitor-medrano.github.io/iabd/de/airflow.html#programacion-y-fecha-logica) e [idempotencia](https://aitor-medrano.github.io/iabd/de/airflow.html#idempotencia)<br>[Caso 1: hola Airflow](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-1-hola-airflow): [un DAG con una tarea](https://aitor-medrano.github.io/iabd/de/airflow.html#un-dag-con-una-tarea), [viéndolo en la interfaz](https://aitor-medrano.github.io/iabd/de/airflow.html#viendolo-en-la-interfaz) y [ejecutando el DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#ejecutando-el-dag) | [Arquitectura](https://aitor-medrano.github.io/iabd/de/airflow.html#arquitectura), [momentos e intervalos](https://aitor-medrano.github.io/iabd/de/airflow.html#momentos-e-intervalos), [añadiendo una segunda tarea](https://aitor-medrano.github.io/iabd/de/airflow.html#anadiendo-una-segunda-tarea), [probando sin el *scheduler*](https://aitor-medrano.github.io/iabd/de/airflow.html#probando-sin-el-scheduler) y [*backfill*](https://aitor-medrano.github.io/iabd/de/airflow.html#backfill) |
+| Orquestar la carga, la transformación y las pruebas (25 min) | Orquestación con Airflow: [caso 2, orquestando el *pipeline* ELT](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-2-orquestando-el-pipeline-elt): [el DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#el-dag), [una sola escritura a la vez](https://aitor-medrano.github.io/iabd/de/airflow.html#una-sola-escritura-a-la-vez) y [cuando algo falla](https://aitor-medrano.github.io/iabd/de/airflow.html#cuando-algo-falla)<br>[Caso 3: el *quality gate*](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-3-el-quality-gate): [publicando en MinIO](https://aitor-medrano.github.io/iabd/de/airflow.html#publicando-en-minio) | [Caso extra: programación orientada a datos con *assets*](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-extra-programacion-orientada-a-datos-con-assets) |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-07.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -91,6 +95,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 ## Actividad de la sesión
 
 En la sesión 6 una venta de un producto inexistente acabó en el informe, dentro de `(desconocido)`, y ninguna prueba avisó. Vamos a evitar que vuelva a ocurrir: decidiremos qué se comprueba, publicaremos el informe solo cuando sea correcto y dejaremos que *Airflow* haga todo el recorrido.
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-07.ipynb`:
 
@@ -127,7 +133,30 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
 
     1. ¿Se ha vendido alguno de esos productos? Escribe la consulta que lo averigua. La respuesta cambia lo que harás después.
 
-    1. ¿Todos los pedidos tienen líneas? Si no es así, ¿dirías que es un error de los datos o un comportamiento normal de la tienda? ¿A quién se lo preguntarías?
+        ??? tip "Pista"
+            ```python
+            con.sql("""
+                SELECT count(DISTINCT p.product_id) AS productos_con_problemas,
+                       count(i.order_item_id)       AS lineas_vendidas
+                FROM raw.products p
+                LEFT JOIN raw.categories c  ON c.category_id = p.product_category_id
+                LEFT JOIN raw.departments d ON d.department_id = c.category_department_id
+                LEFT JOIN raw.order_items i ON i.order_item_product_id = p.product_id
+                WHERE d.department_id IS NULL OR p.product_price = 0
+            """).show()
+            ```
+
+    1. Cuenta los pedidos que no tienen líneas y los productos con precio 0:
+
+        ```python
+        con.sql("""
+            SELECT (SELECT count(*) FROM raw.orders
+                    ANTI JOIN raw.order_items ON order_item_order_id = order_id) AS pedidos_sin_lineas,
+                   (SELECT count(*) FROM raw.products WHERE product_price = 0)   AS productos_precio_0
+        """).show()
+        ```
+
+        Un pedido sin líneas, ¿dirías que es un error de los datos o un comportamiento normal de la tienda? ¿A quién se lo preguntarías?
 
 2. Decide qué hacer con cada hallazgo y completa la tabla en una celda *Markdown*. Hay tres opciones: no hacer nada, avisar o detener el *pipeline*. Justifica cada una por el efecto que tendría en el informe.
 
@@ -158,6 +187,40 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
                             severity: ...
         ```
 
+        La de las categorías es igual, sobre `category_department_id` y con `departments` como destino.
+
+        ??? tip "Pista"
+            Así queda la lista de tablas del fichero:
+
+            ```yaml
+                  - name: departments
+                  - name: categories
+                    columns:
+                      - name: category_department_id
+                        data_tests:
+                          - relationships:
+                              arguments:
+                                to: source('src_retail_db', 'departments')
+                                field: department_id
+                              config:
+                                severity: ...
+                  - name: products
+                    columns:
+                      - name: product_category_id
+                        data_tests:
+                          - relationships:
+                              arguments:
+                                to: source('src_retail_db', 'categories')
+                                field: category_id
+                              config:
+                                severity: ...
+                  - name: customers
+                  - name: orders
+                  - name: order_items
+            ```
+
+            La severidad puede ser `warn` o `error`.
+
     1. Crea la carpeta `tests` y, dentro, la prueba singular `ventas_con_departamento.sql`. Debe devolver las líneas de `fact_ventas` cuyo producto está en el departamento `(sin asignar)` o `(desconocido)`:
 
         ```sql
@@ -165,6 +228,12 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
         from {{ ref('fact_ventas') }} v
         ...
         ```
+
+        ??? tip "Pista"
+            ```sql
+            join {{ ref('dim_producto') }} p on ...
+            where p.departamento in (...)
+            ```
 
     1. Ejecuta las pruebas y mira con qué código termina la orden. ¿Por qué será importante ese número para *Airflow*?
 
@@ -178,6 +247,15 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
 
     1. Copia el *script* [`publicar.py` de los apuntes](https://aitor-medrano.github.io/iabd/de/airflow.html#publicando-en-minio) en `/workspace/notebooks/proyecto/publicar.py` y adáptalo: la base de datos es `retail_elt.duckdb`, el destino es `s3://warehouse/proyecto` y solo hay que publicar `ingresos_por_departamento`.
 
+        ??? tip "Pista"
+            Solo cambian las tres constantes del principio:
+
+            ```python
+            BD = "/workspace/notebooks/proyecto/retail_elt.duckdb"
+            DESTINO = "s3://warehouse/proyecto"
+            MARTS = ["ingresos_por_departamento"]
+            ```
+
     1. Ejecútalo desde un terminal de `lab` y comprueba que el fichero está en *MinIO*:
 
         ```bash
@@ -189,34 +267,61 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
 
 5. Escribe el DAG. Crea el fichero `airflow/dags/proyecto_retail.py` en la carpeta del *stack*, desde tu equipo.
 
-    1. Parte del [DAG de los apuntes](https://aitor-medrano.github.io/iabd/de/airflow.html#el-dag), cambia el nombre de la función por `proyecto_retail` y usa estas rutas:
+    1. Este DAG es el [de los apuntes](https://aitor-medrano.github.io/iabd/de/airflow.html#el-dag), con las rutas del proyecto. `carga.py` busca sus credenciales y su base de datos en la carpeta desde la que se ejecuta, y por eso cada tarea indica la suya en `cwd`. Completa `probar`, `publicar` y el orden:
 
         ```python
+        from datetime import timedelta
+
+        import pendulum
+        from airflow.providers.standard.operators.bash import BashOperator
+        from airflow.sdk import CronTriggerTimetable, dag
+
         PROYECTO = "/workspace/notebooks/proyecto"
         DBT = "/workspace/dbt/proyecto_retail"
         PERFIL = "/workspace/dbt/iabd"
-        ```
 
-    1. La tarea `extraer` lanza `carga.py`. El *script* busca sus credenciales y su base de datos en la carpeta desde la que se ejecuta, así que hay que indicarla en `cwd`:
-
-        ```python
-        extraer = BashOperator(
-            task_id="extraer",
-            bash_command="$ELT_BIN/python carga.py",
-            cwd=PROYECTO,
+        @dag(
+            schedule=CronTriggerTimetable("0 6 * * *", timezone="Europe/Madrid"),
+            start_date=pendulum.datetime(2027, 2, 1, tz="Europe/Madrid"),
+            catchup=False,
+            max_active_runs=1,
+            default_args={
+                "retries": 1,
+                "retry_delay": timedelta(seconds=30),
+                "pool": "duckdb",
+            },
+            tags=["proyecto"],
         )
+        def proyecto_retail():
+            extraer = BashOperator(
+                task_id="extraer",
+                bash_command="$ELT_BIN/python carga.py",
+                cwd=PROYECTO,
+            )
+
+            transformar = BashOperator(
+                task_id="transformar",
+                bash_command=f"$ELT_BIN/dbt run --profiles-dir {PERFIL}",
+                cwd=DBT,
+            )
+
+            probar = ...
+
+            publicar = ...
+
+            extraer >> ...
+
+        proyecto_retail()
         ```
 
-    1. Completa las tareas `transformar`, `probar` y `publicar`, y encadénalas. ¿Cuál de ellas no debería reintentarse?
+        ??? tip "Pista"
+            `probar` es como `transformar`, con `dbt test`, y `publicar` es como `extraer`, con `publicar.py`. El orden se escribe con `>>`:
 
-        ```python
-        transformar = BashOperator(
-            task_id="transformar",
-            bash_command=f"$ELT_BIN/dbt run --profiles-dir {PERFIL}",
-            cwd=DBT,
-        )
-        ...
-        ```
+            ```python
+            extraer >> transformar >> probar >> publicar
+            ```
+
+    1. ¿Cuál de las cuatro tareas no debería reintentarse? Añádele `retries=0`.
 
     1. Comprueba que *Airflow* lo ha leído sin errores:
 
@@ -264,6 +369,15 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
     1. Lánzalo y compáralo con tu predicción. ¿Qué diferencia hay entre `failed` y `upstream_failed`?
 
     1. Consulta el informe en los dos sitios: en `retail_elt.duckdb` y en lo publicado en *MinIO*. ¿Cuál de los dos es correcto? ¿Qué habría visto dirección si leyera directamente de la base de datos?
+
+        ??? tip "Pista"
+            ```python
+            trabajo = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
+            trabajo.sql("SELECT departamento, ingresos FROM ingresos_por_departamento").show()
+            trabajo.close()
+
+            con.sql(f"SELECT departamento, ingresos FROM '{PUBLICADO}'").show()
+            ```
 
     1. Borra la línea y vuelve a lanzar el DAG completo. ¿Habría bastado con repetir la tarea `probar`?
 

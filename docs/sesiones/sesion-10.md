@@ -30,14 +30,14 @@ Al terminar la sesión, serás capaz de:
 
 Igual que en las sesiones anteriores, hay un bloque de teoría, una actividad y un bloque de traslado al aula. La actividad termina el proyecto del curso, así que ocupa algo más de tiempo.
 
-La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad.
+La sesión está planificada para 3h de duración, con tiempo para la lectura y la propuesta de actividad. Los bloques suman 2 h y 40 min, y el resto queda de margen.
 
 | Tiempo | Qué hacemos |
 | --- | --- |
-| 25 min | El contrato de cada capa, idempotencia y calidad |
+| 20 min | El contrato de cada capa, idempotencia y calidad |
 | 35 min | *Bronze* y *silver*: lotes, reglas y cuarentena |
 | 25 min | *Gold*: escribir, auditar y publicar |
-| 95 min | Actividad |
+| 80 min | Actividad |
 
 La cápsula [¿Y con IA?](../ia/sesion-10.md) es opcional y no cuenta en las 3 h.
 
@@ -59,11 +59,13 @@ Igual que en las sesiones anteriores, la columna "En la sesión" indica los apar
 
 Comenzaremos con el contrato de cada capa y con las dos propiedades que buscamos: que repetir una carga no cambie nada y que cada error se detecte donde corresponde. A continuación, veremos cómo se carga un lote en *bronze* y cómo pasan los pedidos a *silver*, con su cuarentena. Finalmente, seguiremos la publicación en *gold* con ramas de *Iceberg* y lo que ocurre al llegar un segundo lote.
 
-| Apuntes | En la sesión | Para profundizar |
+Todas las lecturas de la sesión están en la misma página de los apuntes, [Medallion con Spark e Iceberg](https://aitor-medrano.github.io/iabd/spark/medallion.html). Cada fila de la tabla es uno de los bloques del [plan de la sesión](#plan-de-la-sesion), con los apartados que le corresponden:
+
+| Bloque | En la sesión | Para profundizar |
 | --- | --- | --- |
-| [Medallion: diseño](https://aitor-medrano.github.io/iabd/spark/medallion.html#diseno-por-capas) | [El contrato de cada capa](https://aitor-medrano.github.io/iabd/spark/medallion.html#el-contrato-de-cada-capa), [idempotencia](https://aitor-medrano.github.io/iabd/spark/medallion.html#idempotencia) y [calidad por capa](https://aitor-medrano.github.io/iabd/spark/medallion.html#calidad-por-capa) | [Resumen: los patrones del lago](https://aitor-medrano.github.io/iabd/spark/medallion.html#resumen-los-patrones-del-lago) |
-| [Bronze y silver](https://aitor-medrano.github.io/iabd/spark/medallion.html#bronze-cargar-sin-duplicar) | [Cargar sin duplicar](https://aitor-medrano.github.io/iabd/spark/medallion.html#bronze-cargar-sin-duplicar), [pedidos con cuarentena](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-pedidos-con-cuarentena) y [las líneas de pedido](https://aitor-medrano.github.io/iabd/spark/medallion.html#las-lineas-de-pedido) | [Clientes con historia](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-clientes-con-historia) |
-| [Gold](https://aitor-medrano.github.io/iabd/spark/medallion.html#gold-publicar-solo-lo-que-cuadra) | [Escribir, auditar y publicar con ramas](https://aitor-medrano.github.io/iabd/spark/medallion.html#write-audit-publish-con-ramas) y [un segundo lote](https://aitor-medrano.github.io/iabd/spark/medallion.html#un-segundo-lote) | [Mantenimiento](https://aitor-medrano.github.io/iabd/spark/medallion.html#mantenimiento) y [optimización](https://aitor-medrano.github.io/iabd/spark/optimizacion.html) |
+| El contrato de cada capa, idempotencia y calidad (20 min) | [Diseño por capas](https://aitor-medrano.github.io/iabd/spark/medallion.html#diseno-por-capas): [el contrato de cada capa](https://aitor-medrano.github.io/iabd/spark/medallion.html#el-contrato-de-cada-capa), [idempotencia](https://aitor-medrano.github.io/iabd/spark/medallion.html#idempotencia) y [calidad por capa](https://aitor-medrano.github.io/iabd/spark/medallion.html#calidad-por-capa) | [Resumen: los patrones del lago](https://aitor-medrano.github.io/iabd/spark/medallion.html#resumen-los-patrones-del-lago) |
+| *Bronze* y *silver*: lotes, reglas y cuarentena (35 min) | [*Bronze*: cargar sin duplicar](https://aitor-medrano.github.io/iabd/spark/medallion.html#bronze-cargar-sin-duplicar): [extraer un lote](https://aitor-medrano.github.io/iabd/spark/medallion.html#extraer-un-lote) y [sustituir el lote, no añadirlo](https://aitor-medrano.github.io/iabd/spark/medallion.html#sustituir-el-lote-no-anadirlo)<br>[*Silver*: pedidos con cuarentena](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-pedidos-con-cuarentena): [la tabla y las reglas](https://aitor-medrano.github.io/iabd/spark/medallion.html#la-tabla-y-las-reglas), [la cuarentena](https://aitor-medrano.github.io/iabd/spark/medallion.html#la-cuarentena), [`MERGE INTO` con Spark SQL](https://aitor-medrano.github.io/iabd/spark/medallion.html#merge-into-con-spark-sql) y [las líneas de pedido](https://aitor-medrano.github.io/iabd/spark/medallion.html#las-lineas-de-pedido) | [Las extracciones de clientes](https://aitor-medrano.github.io/iabd/spark/medallion.html#las-extracciones-de-clientes) y [*silver*: clientes con historia](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-clientes-con-historia) |
+| *Gold*: escribir, auditar y publicar (25 min) | [*Gold*: publicar solo lo que cuadra](https://aitor-medrano.github.io/iabd/spark/medallion.html#gold-publicar-solo-lo-que-cuadra): [*write-audit-publish* con ramas](https://aitor-medrano.github.io/iabd/spark/medallion.html#write-audit-publish-con-ramas)<br>[Un segundo lote](https://aitor-medrano.github.io/iabd/spark/medallion.html#un-segundo-lote): [cambios en el origen](https://aitor-medrano.github.io/iabd/spark/medallion.html#cambios-en-el-origen) y [procesando el lote](https://aitor-medrano.github.io/iabd/spark/medallion.html#procesando-el-lote) | [El resultado](https://aitor-medrano.github.io/iabd/spark/medallion.html#el-resultado), [el *pipeline* completo](https://aitor-medrano.github.io/iabd/spark/medallion.html#el-pipeline-completo), [repetir no cambia nada](https://aitor-medrano.github.io/iabd/spark/medallion.html#repetir-no-cambia-nada), [mantenimiento](https://aitor-medrano.github.io/iabd/spark/medallion.html#mantenimiento) y [optimización](https://aitor-medrano.github.io/iabd/spark/optimizacion.html) |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-10.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -86,6 +88,8 @@ Los elementos más importantes vienen resumidos en las [diapositivas de la sesi�
 Cerramos el proyecto. Cargaremos las líneas de pedido por lotes, separaremos las que no cumplen las reglas y publicaremos los ingresos por departamento solo si cuadran con lo que ha llegado. Después recibiremos un segundo lote, con ventas correctas y erróneas.
 
 Los pedidos llegan hasta el 24 de julio de 2014, así que haremos como si el primer lote se extrajera el día 25 y el segundo, el 26.
+
+Si un paso te lleva más de cinco minutos, abre su pista. Lo importante es entender el resultado, no escribir todo el código.
 
 Crea el cuaderno `/workspace/notebooks/sesion-10.ipynb`:
 
@@ -112,11 +116,11 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
     spark.sql(f"DROP TABLE IF EXISTS {tabla} PURGE")
 ```
 
-1. Escribe el contrato antes que el código. Completa la tabla en una celda *Markdown*:
+1. Escribe el contrato antes que el código. Completa la tabla en una celda *Markdown*. La primera fila sirve de ejemplo:
 
     | Capa | Qué guarda | Cómo se escribe | Qué se comprueba |
     | --- | --- | --- | --- |
-    | `proyecto_bronze.lineas` | | | |
+    | `proyecto_bronze.lineas` | Cada extracción completa, con su lote | Se sustituye la partición del lote | Nada |
     | `proyecto_silver.lineas` | | | |
     | `proyecto_silver.cuarentena` | | | |
     | `proyecto_gold.ventas_departamento` | | | |
@@ -135,6 +139,13 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
             else:
                 lineas.writeTo(f"{BRONZE}.lineas").partitionedBy("_lote").create()
         ```
+
+        ??? tip "Pista"
+            `overwritePartitions()` sustituye solo las particiones que aparecen en los datos nuevos:
+
+            ```python
+            lineas.writeTo(f"{BRONZE}.lineas").overwritePartitions()
+            ```
 
     1. Cárgalo dos veces seguidas y cuenta las filas de cada `_lote`. ¿Qué habría pasado con `append()`?
 
@@ -189,6 +200,13 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
                      ...))
         ```
 
+        ??? tip "Pista"
+            ```python
+            .when(F.col("cantidad") <= 0, "cantidad no positiva")
+            .when(F.abs(F.col("importe") - F.col("cantidad") * F.col("precio")) > 0.01,
+                  "importe incoherente")
+            ```
+
     1. ¿Por qué el `join` con los productos es `left`? ¿Qué filas perderías con el normal, y quién se daría cuenta?
 
     1. Comprueba cuántas filas del primer lote falla cada regla. ¿Es lo que esperabas después de perfilar los datos en la sesión 7?
@@ -223,6 +241,9 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
         cargar_silver("2014-07-25")
         ```
 
+        ??? tip "Pista"
+            La clave de una línea es `linea_id`, así que la condición es `s.linea_id = b.linea_id`. Después de cargar el lote, *silver* debe tener 172.198 líneas.
+
     1. ¿Por qué se guarda la fila rechazada como JSON, en lugar de guardar solo su identificador?
 
 5. Publica en *gold* solo si las cuentas cuadran.
@@ -256,6 +277,15 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
             return recibido == publicado + apartado
         ```
 
+        ??? tip "Pista"
+            ```python
+            recibido = (spark.table(f"{BRONZE}.lineas").where(F.col("_lote") == lote)
+                .agg(F.sum(F.col("order_item_subtotal").cast("decimal(10,2)"))).first()[0])
+
+            publicado = (spark.table(f"{GOLD}.ventas_departamento.branch_auditoria")
+                .agg(F.sum("ingresos")).first()[0])
+            ```
+
     1. Une los dos pasos y publica el primer lote:
 
         ```python
@@ -270,7 +300,13 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
         publicar("2014-07-25")
         ```
 
-    1. Compara `ventas_departamento` con `referencia.parquet` en los dos sentidos, como en la sesión 9. Este es el último motor con el que la comprobamos.
+    1. Compara `ventas_departamento` con `referencia.parquet` en los dos sentidos, como en la sesión 9. Este es el último motor con el que la comprobamos:
+
+        ```python
+        ventas = spark.table(f"{GOLD}.ventas_departamento")
+        referencia = spark.read.parquet(f"{PROYECTO}/referencia.parquet")
+        print(ventas.exceptAll(referencia).count(), referencia.exceptAll(ventas).count())
+        ```
 
 6. Recibe el segundo lote.
 
@@ -305,9 +341,19 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
         publicar("2014-07-26")
         ```
 
-    1. Suma los ingresos en `ventas_departamento` y en `ventas_departamento.branch_auditoria`. ¿Qué ha visto dirección mientras tanto?
+    1. Suma los ingresos en la tabla y en la rama:
+
+        ```python
+        for tabla in ["ventas_departamento", "ventas_departamento.branch_auditoria"]:
+            print(tabla, spark.table(f"{GOLD}.{tabla}").agg(F.sum("ingresos")).first()[0])
+        ```
+
+        ¿Qué ha visto dirección mientras tanto?
 
     1. Repáralo sin volver a leer *MySQL*. ¿Qué capa te lo permite?
+
+        ??? tip "Pista"
+            *Bronze* conserva el lote completo. Basta con repetir dos de las tres funciones.
 
     1. Cuando termines, borra las ventas de prueba:
 
