@@ -68,6 +68,12 @@ Comenzaremos con el problema que resuelve *Spark* y con la comparación entre su
 | [DataFrames](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html) | [Datos y esquemas](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#datos-y-esquemas), [la API de DataFrames](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#dataframe-api) y [usando SQL](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#usando-sql) | [Trabajando con datos sucios](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#trabajando-con-datos-sucios) |
 | [Fuentes y catálogo](https://aitor-medrano.github.io/iabd/spark/catalog.html) | [Leyendo en paralelo](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-en-paralelo), [leyendo el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#leyendo-el-lago) y [escribiendo en el lago](https://aitor-medrano.github.io/iabd/spark/catalog.html#escribiendo-en-el-lago) | [Empujando los filtros](https://aitor-medrano.github.io/iabd/spark/catalog.html#empujando-los-filtros) y [Spark y MongoDB](https://aitor-medrano.github.io/iabd/spark/catalog.html#spark-mongodb) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-09.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-09.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 9" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. *Spark* reparte el trabajo entre varias máquinas. Si los datos caben en una, ese reparto suele costar más de lo que ahorra.
@@ -216,7 +222,7 @@ spark = SparkSession.builder.appName("sesion-09").getOrCreate()
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA02 (b) y RA.SBD01 (b, c).
+    - RA y CE: RABDA.2 (CEBDA.2b) y RASBD.1 (CESBD.1b y CESBD.1c).
     - Secuenciación: esta sesión resume tres de los apuntes, que con el alumnado ocupan varias semanas. Conviene empezar por *Spark SQL*, que ya conocen, y pasar después a los *DataFrames*. La lectura de *MySQL* en paralelo puede ir en una sesión propia.
     - Actividades para el alumnado: las de [Fundamentos de Spark](https://aitor-medrano.github.io/iabd/spark/spark.html#actividades), [DataFrames](https://aitor-medrano.github.io/iabd/spark/dataframeAPI.html#actividades) y [Fuentes y catálogo](https://aitor-medrano.github.io/iabd/spark/catalog.html#actividades). La pregunta de si merece la pena pasar a *Spark* da para un debate con datos medidos por cada grupo.
 

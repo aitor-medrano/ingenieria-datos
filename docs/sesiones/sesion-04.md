@@ -64,9 +64,12 @@ Comenzaremos con el problema que resolvió *HDFS*, repartir los datos entre vari
 
 | Apuntes | En la sesión | Para profundizar | Cuaderno |
 | --- | --- | --- | --- |
-| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos), [*HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#hdfs), solo las ideas, y [de *HDFS* al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando *HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema *Hadoop*](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) | |
-| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [por qué tres *buckets*](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [*MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
-| [*DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | [El secreto de conexión](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) y [particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
+| [Almacenamiento distribuido](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-distribuido) | [Por qué repartir los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-repartir-los-datos), [bloques](https://aitor-medrano.github.io/iabd/de/object-storage.html#bloques), [replicación y tolerancia a fallos](https://aitor-medrano.github.io/iabd/de/object-storage.html#replicacion-y-tolerancia-a-fallos), [*namenode* y *datanodes*](https://aitor-medrano.github.io/iabd/de/object-storage.html#arquitectura-namenode-y-datanodes), [*data locality*](https://aitor-medrano.github.io/iabd/de/object-storage.html#data-locality) y [de *HDFS* al almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#de-hdfs-al-almacenamiento-de-objetos) | [Probando *HDFS*](https://aitor-medrano.github.io/iabd/de/object-storage.html#probando-hdfs) y [ecosistema *Hadoop*](https://aitor-medrano.github.io/iabd/de/object-storage.html#ecosistema-hadoop) | |
+| [Almacenamiento de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#almacenamiento-de-objetos) | [El modelo de objetos](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-modelo-de-objetos), [*S3* y *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#s3-minio) y [claves de acceso](https://aitor-medrano.github.io/iabd/de/object-storage.html#claves-de-acceso) | [El protocolo *S3A*](https://aitor-medrano.github.io/iabd/de/object-storage.html#el-protocolo-s3a) y [*S3* en *AWS*](https://aitor-medrano.github.io/iabd/cloud/s3.html) | |
+| [Caso 1: cargando datos en *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-1-cargando-datos-en-minio) | [Por qué tres *buckets* y no uno](https://aitor-medrano.github.io/iabd/de/object-storage.html#por-que-tres-buckets-y-no-uno) y [subiendo los datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#subiendo-los-datos) | | [object-storage.ipynb](https://aitor-medrano.github.io/iabd/de/jupyter/object-storage.ipynb) |
+| [Caso 2: *MinIO* y *Python*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-2-minio-y-python) | El caso completo | | El mismo |
+| [Caso 3: conectando *DuckDB* con *MinIO*](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-3-conectando-duckdb-con-minio) | El caso completo | [Ficheros grandes con *DuckDB*](https://aitor-medrano.github.io/iabd/de/sql-analitico.html#manejando-ficheros-grandes) | El mismo |
+| [Caso 4: particionando datos](https://aitor-medrano.github.io/iabd/de/object-storage.html#caso-4-particionando-datos) | El caso completo | | El mismo |
 
 Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-04.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
 
@@ -116,7 +119,7 @@ con.sql(f"""
 !!! warning "Usa el prefijo `proyecto/`"
     Todas las claves de la actividad empiezan por `proyecto/`. Así no se mezclan estos ficheros con los de los apuntes, que se vuelven a usar en otras sesiones.
 
-1. Sube a la zona de aterrizaje las seis tablas de la sesión 1, sin modificarlas, y lista las claves que se han creado:
+1. Sube a la zona de aterrizaje las seis tablas de la sesión 1, sin modificarlas, y lista las claves que se han creado (junto al tamaño de los objetos). El código de subida es como este:
 
     ```python
     for tabla in ["departments", "categories", "products",
@@ -125,8 +128,6 @@ con.sql(f"""
                        "raw-data", f"proyecto/{tabla}.parquet")
     ...
     ```
-
-    La tabla de clientes lleva nombres y direcciones. ¿Quién debería poder leer ese *bucket*?
 
 2. Con *DuckDB*, lee los pedidos de `raw-data` y escribe en `processed` una copia particionada por año y mes. Tendrás que crear las dos columnas en la consulta:
 
@@ -152,20 +153,41 @@ con.sql(f"""
 
     Añade `EXPLAIN ANALYZE` delante de cada una y busca `Total Files Read` en el resultado. ¿Cuántos ficheros lee cada consulta? ¿A qué se debe la diferencia?
 
-4. Sube a `warehouse`, la zona desde la que se sirven los datos, las tres tablas de la estrella y la referencia. Después, vuelve a calcular los ingresos por departamento y compáralos con la referencia, sin usar ningún fichero local:
+    Prueba también a escribir la partición en la ruta, con `orders_mes/anyo=2014/mes=1/*.parquet` y sin `WHERE`. ¿Obtienes lo mismo? Para consultar el primer trimestre, ¿usarías la ruta o el `WHERE`?
 
-    ```sql
-    SELECT ...
-    FROM 's3://warehouse/proyecto/fact_ventas.parquet' f
-    ...
-    EXCEPT
-    FROM 's3://warehouse/proyecto/referencia.parquet';
+4. Sube a `warehouse`, la zona desde la que se sirven los datos, las tres tablas de la estrella y la referencia.
+
+    ```python
+    for tabla in ["dim_producto", "dim_cliente", "fact_ventas", "referencia"]:
+        s3.upload_file(f"{PROYECTO}/{tabla}.parquet",
+                       "warehouse", f"proyecto/{tabla}.parquet")
+    ```
+
+    Después, vuelve a calcular los ingresos por departamento y compáralos con la referencia, sin usar ningún fichero local:
+
+    ```python
+    con.sql("""
+        CREATE OR REPLACE TEMP VIEW ingresos AS
+        SELECT ...
+        FROM 's3://warehouse/proyecto/fact_ventas.parquet' f
+        ...
+    """)
+    con.sql("FROM ingresos ORDER BY ingresos DESC").show()
+    con.sql("FROM ingresos EXCEPT FROM 's3://warehouse/proyecto/referencia.parquet'").show()
+    con.sql("FROM 's3://warehouse/proyecto/referencia.parquet' EXCEPT FROM ingresos").show()
     ```
 
     ¿Hace falta que `dim_cliente` lleve el nombre del cliente en esta zona?
 
 5. Amplía la ficha del origen en una celda *Markdown*:
     - Qué has guardado en cada zona y quién debería poder leerlo.
+
+        | Zona | Qué contiene | Quién la lee |
+        | --- | --- | --- |
+        | `raw-data` |  |  |
+        | `processed` |  |  |
+        | `warehouse` |  |  |
+
     - Los pasos que has dado a mano desde la sesión 1 para llegar hasta aquí. ¿Cuáles tendrías que repetir mañana si entran pedidos nuevos? Es lo que automatizaremos con *dlt*, *dbt* y *Airflow*.
 
 !!! abstract "Para ir más allá"

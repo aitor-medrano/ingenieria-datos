@@ -65,6 +65,12 @@ Comenzaremos con el contrato de cada capa y con las dos propiedades que buscamos
 | [Bronze y silver](https://aitor-medrano.github.io/iabd/spark/medallion.html#bronze-cargar-sin-duplicar) | [Cargar sin duplicar](https://aitor-medrano.github.io/iabd/spark/medallion.html#bronze-cargar-sin-duplicar), [pedidos con cuarentena](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-pedidos-con-cuarentena) y [las líneas de pedido](https://aitor-medrano.github.io/iabd/spark/medallion.html#las-lineas-de-pedido) | [Clientes con historia](https://aitor-medrano.github.io/iabd/spark/medallion.html#silver-clientes-con-historia) |
 | [Gold](https://aitor-medrano.github.io/iabd/spark/medallion.html#gold-publicar-solo-lo-que-cuadra) | [Escribir, auditar y publicar con ramas](https://aitor-medrano.github.io/iabd/spark/medallion.html#write-audit-publish-con-ramas) y [un segundo lote](https://aitor-medrano.github.io/iabd/spark/medallion.html#un-segundo-lote) | [Mantenimiento](https://aitor-medrano.github.io/iabd/spark/medallion.html#mantenimiento) y [optimización](https://aitor-medrano.github.io/iabd/spark/optimizacion.html) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-10.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-10.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 10" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. Cada capa tiene un contrato: qué guarda, cómo se escribe y qué se comprueba. Y solo lee de la anterior.
@@ -324,7 +330,7 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA03 (a, b) y RA.BDA05 (b).
+    - RA y CE: RABDA.3 (CEBDA.3a y CEBDA.3b) y RABDA.5 (CEBDA.5b).
     - Secuenciación: con el alumnado, la sesión completa ocupa unas 6 h. El contrato del punto 1 merece tiempo propio, sin ordenador. Si hay que recortar, la publicación con ramas puede quedar como demostración.
     - Actividades para el alumnado: las de [Medallion con Spark](https://aitor-medrano.github.io/iabd/spark/medallion.html#actividades). También funciona que cada grupo prepare un lote con errores para otro, y que el que lo recibe tenga que explicar qué se ha apartado y por qué.
 

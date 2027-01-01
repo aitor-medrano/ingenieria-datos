@@ -71,6 +71,12 @@ Comenzaremos con lo que le falta a un *data lake* hecho solo de ficheros y con l
 | [Caso 1: la capa bronze](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#caso-1-la-capa-bronze-con-pyiceberg) | Todo el caso, con [el viaje en el tiempo](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#viajando-en-el-tiempo) | [Caso 0: hola Iceberg](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#caso-0-hola-iceberg) |
 | [Caso 2: la capa silver](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#caso-2-la-capa-silver-con-duckdb) | [Aplicando cambios con MERGE](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#aplicando-cambios-con-merge) | [Comparando con copy-on-write](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#comparando-con-copy-on-write) y [caso 3: evolución sin reescribir](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#caso-3-evolucion-sin-reescribir) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-08.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-08.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 8" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. *Iceberg* no es un motor ni un formato de fichero. Es una capa de metadatos que dice qué ficheros *Parquet* forman la tabla en cada momento.
@@ -280,7 +286,7 @@ con.execute(f"ATTACH '{PROYECTO}/retail_elt.duckdb' AS elt (READ_ONLY)")
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA03 (a, b) y RA.BDA01 (c, d).
+    - RA y CE: RABDA.3 (CEBDA.3a y CEBDA.3b) y RABDA.1 (CEBDA.1c y CEBDA.1d).
     - Secuenciación: con el alumnado, la sesión completa ocupa unas 5 h. Los conceptos se entienden mejor si abren la carpeta de la tabla en *MinIO* antes y después de cada cambio. Si hay que recortar, el caso 3 puede quedar como ampliación.
     - Actividades para el alumnado: las de [Lakehouse con Iceberg](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html#actividades). La publicación equivocada del punto 6 también funciona por parejas: una persona estropea la tabla y la otra tiene que averiguar qué ha pasado y recuperarla.
 

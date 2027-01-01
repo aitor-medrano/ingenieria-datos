@@ -72,6 +72,12 @@ Comenzaremos por la calidad: qué dimensiones tiene, cómo se perfila una tabla 
 | [Airflow: conceptos](https://aitor-medrano.github.io/iabd/de/airflow.html#conceptos) | [DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#dag), [tareas y operadores](https://aitor-medrano.github.io/iabd/de/airflow.html#tareas-y-operadores), [ejecuciones y estados](https://aitor-medrano.github.io/iabd/de/airflow.html#ejecuciones-y-estados), [fecha lógica](https://aitor-medrano.github.io/iabd/de/airflow.html#programacion-y-fecha-logica), [idempotencia](https://aitor-medrano.github.io/iabd/de/airflow.html#idempotencia) y [caso 1](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-1-hola-airflow) | [Arquitectura](https://aitor-medrano.github.io/iabd/de/airflow.html#arquitectura) y [backfill](https://aitor-medrano.github.io/iabd/de/airflow.html#backfill) |
 | [Airflow: orquestar el pipeline](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-2-orquestando-el-pipeline-elt) | [El DAG](https://aitor-medrano.github.io/iabd/de/airflow.html#el-dag), [una sola escritura a la vez](https://aitor-medrano.github.io/iabd/de/airflow.html#una-sola-escritura-a-la-vez), [cuando algo falla](https://aitor-medrano.github.io/iabd/de/airflow.html#cuando-algo-falla) y [el *quality gate*](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-3-el-quality-gate) | [Assets](https://aitor-medrano.github.io/iabd/de/airflow.html#caso-extra-programacion-orientada-a-datos-con-assets) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-07.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-07.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 7" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. Primero se perfila y después se exige. Una prueba escrita sin mirar los datos suele fallar por un motivo que ya se conocía.
@@ -280,7 +286,7 @@ con = duckdb.connect(f"{PROYECTO}/retail_elt.duckdb", read_only=True)
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA04 (a, b, c, e) y RA.BDA02 (c).
+    - RA y CE: RABDA.4 (CEBDA.4a, CEBDA.4b, CEBDA.4c y CEBDA.4e) y RABDA.2 (CEBDA.2c).
     - Secuenciación: con el alumnado conviene separarla en dos, unas 3 h de calidad y otras 5 h de *Airflow*. La calidad puede ir justo después de *dbt*, porque usa el mismo proyecto. Antes de orquestar el *pipeline*, deja que lo ejecuten a mano varias veces.
     - Actividades para el alumnado: las de [Calidad del dato](https://aitor-medrano.github.io/iabd/de/calidad.html#actividades) y las de [Airflow](https://aitor-medrano.github.io/iabd/de/airflow.html#actividades). La tabla de decisiones del punto 2 funciona bien en grupos, porque no hay una única respuesta y tienen que defenderla.
 

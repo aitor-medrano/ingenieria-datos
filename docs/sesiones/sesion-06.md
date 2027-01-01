@@ -71,6 +71,12 @@ Comenzaremos con el problema que resuelve *dbt*, mantener un conjunto de consult
 | [Caso 1: creando la estrella](https://aitor-medrano.github.io/iabd/de/dbt.html#caso-1-creando-la-estrella) | [Fuentes de datos](https://aitor-medrano.github.io/iabd/de/dbt.html#fuentes-de-datos), [el primer modelo](https://aitor-medrano.github.io/iabd/de/dbt.html#el-primer-modelo), [`ref()`](https://aitor-medrano.github.io/iabd/de/dbt.html#creando-una-dimension-con-ref), [el hecho y el *mart*](https://aitor-medrano.github.io/iabd/de/dbt.html#el-hecho-y-el-mart) y [ejecutando el proyecto](https://aitor-medrano.github.io/iabd/de/dbt.html#ejecutando-el-proyecto) | [Caso 2: incorporando otra fuente](https://aitor-medrano.github.io/iabd/de/dbt.html#caso-2-incorporando-otra-fuente) |
 | [Caso 3: documentación y prueba](https://aitor-medrano.github.io/iabd/de/dbt.html#caso-3-documentacion-y-prueba) | [Describimos los modelos](https://aitor-medrano.github.io/iabd/de/dbt.html#describimos-los-modelos), [primeras pruebas](https://aitor-medrano.github.io/iabd/de/dbt.html#primeras-pruebas) y [el sitio de documentación](https://aitor-medrano.github.io/iabd/de/dbt.html#el-sitio-de-documentacion) | [Corregimos las pruebas](https://aitor-medrano.github.io/iabd/de/dbt.html#corregimos-las-pruebas) y [recapitulando](https://aitor-medrano.github.io/iabd/de/dbt.html#recapitulando) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-06.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-06.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 6" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. *dbt* no mueve datos. Envía sentencias SQL al motor que ya los tiene, en nuestro caso *DuckDB*.
@@ -204,7 +210,7 @@ cd /workspace/dbt/proyecto_retail
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA01 (d, e) y RA.BDA05 (b, d).
+    - RA y CE: RABDA.1 (CEBDA.1d y CEBDA.1e) y RABDA.5 (CEBDA.5b y CEBDA.5d).
     - Secuenciación: con el alumnado, la sesión completa ocupa unas 4 h. Conviene que antes hayan construido la estrella a mano, como en la sesión 3, para que reconozcan el SQL y se centren en lo que añade *dbt*. Si hay que recortar, el caso 2 puede quedar como ampliación.
     - Actividades para el alumnado: las de [Transformación con dbt](https://aitor-medrano.github.io/iabd/de/dbt.html#actividades). La primera pide completar los tres casos, así que cuenta con ese tiempo. La cuarta, documentar y probar las devoluciones, sirve para comprobar si han entendido el grano.
 

@@ -70,6 +70,12 @@ Comenzaremos con las ideas que comparten todas las herramientas de ingesta: por 
 | [dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#dlt) | [Hola dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#hola-dlt) y [carga incremental idempotente](https://aitor-medrano.github.io/iabd/de/dlt.html#carga-incremental-idempotente) | [Caso 1: usando un API](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-1-usando-un-api) |
 | [Extraer de una base de datos](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-3-extrayendo-de-una-base-de-datos-relacional) | [Configuración y credenciales](https://aitor-medrano.github.io/iabd/de/dlt.html#configuracion-y-credenciales), [caso 3: MySQL](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-3-extrayendo-de-una-base-de-datos-relacional) y [cargando varias tablas](https://aitor-medrano.github.io/iabd/de/dlt.html#cargando-varias-tablas) | [Caso 2: carga en MinIO](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-2-carga-en-minio), [caso 4: MongoDB](https://aitor-medrano.github.io/iabd/de/dlt.html#caso-4-extrayendo-de-una-base-de-datos-documental) y [alternativas a dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#alternativas-a-dlt) |
 
+Los elementos más importantes vienen resumidos en las [diapositivas de la sesión](../slides/slides-05.pdf). Conviene leerlas después de la sesión para repasar los conceptos.
+
+<iframe src="../slides/slides-05.pdf#navpanes=0&view=FitH"
+        title="Diapositivas de la sesión 5" loading="lazy"
+        style="width: 100%; aspect-ratio: 16 / 10; border: 0;"></iframe>
+
 ## Ideas clave
 
 1. La ingesta mueve el dato tal como llega. Si conservamos el original, siempre podemos volver a transformarlo.
@@ -219,7 +225,7 @@ mkdir -p .dlt
 ## En tu aula
 
 !!! tip "Traslado al aula"
-    - RA y CE: RA.BDA01 (b, d) y RA.SBD03 (a).
+    - RA y CE: RABDA.1 (CEBDA.1b y CEBDA.1d) y RASBD.3 (CESBD.3a).
     - Secuenciación: con el alumnado, la sesión completa ocupa unas 4 h. Empieza por el ejemplo de pocas filas, porque permite ver en pantalla qué ocurre en cada ejecución. Si hay que recortar, deja la API o *MongoDB* como ampliación.
     - Actividades para el alumnado: las de [Extracción y carga con dlt](https://aitor-medrano.github.io/iabd/de/dlt.html#actividades). Las tres primeras trabajan una API pública de terremotos y la última, los pedidos de *MySQL*.
 
