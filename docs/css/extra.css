@@ -29,3 +29,8 @@
     border-color: var(--md-default-fg-color--light);
   }
 }
+
+/* Pie de las imágenes: más ancho que los 24rem de Material */
+.md-typeset figcaption {
+  max-width: 36rem;
+}
