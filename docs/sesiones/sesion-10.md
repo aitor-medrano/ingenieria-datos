@@ -369,6 +369,7 @@ for tabla in [f"{BRONZE}.lineas", f"{SILVER}.lineas",
 !!! abstract "Para ir más allá"
     - Añade una regla que rechace las líneas de pedidos que no existen en `proyecto_silver.pedidos`. ¿Afecta a los lotes ya cargados?
     - Escribe un DAG de *Airflow* con las tres funciones, que reciba la fecha del lote como parámetro. ¿Qué tarea debería fallar cuando la auditoría no cuadra?
+    - Recibe las ventas en cuanto ocurren y termina con un gráfico. Está en el extra [Ventas en tiempo real con Kafka](../extras/kafka.md).
 
 !!! example "¿Y con IA? (opcional, 15-20 min)"
     Encarga a un agente un *pipeline* por capas y revísalo con el contrato que has escrito. Está en la cápsula [Un agente que construye el pipeline](../ia/sesion-10.md).

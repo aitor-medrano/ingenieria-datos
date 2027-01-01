@@ -44,6 +44,7 @@ nav = [
     { "10. Un agente que construye el pipeline" = "ia/sesion-10.md" },
   ] },
   { "Extras" = [
+    { "Ventas en tiempo real con Kafka" = "extras/kafka.md" },
     { "Consultar DuckDB desde un asistente con MCP" = "extras/mcp-duckdb.md" },
   ] },
 ]
